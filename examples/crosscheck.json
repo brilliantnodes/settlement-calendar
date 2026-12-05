@@ -1,0 +1,62 @@
+{
+ "run_at_utc": "2026-12-05 14:14",
+ "quantlib": "1.44",
+ "numpy": "2.5.5",
+ "seconds": 8.1,
+ "calendars": {
+  "F0": 9,
+  "F1": 12,
+  "F2": 8,
+  "NYSE": 83,
+  "TARGET": 46,
+  "UK": 67,
+  "TAIWAN": 60
+ },
+ "scope_of_claim": "date arithmetic on fixed holiday sets (no notices, scopes or as-of folds)",
+ "cases": 100000,
+ "checks": 163634,
+ "mismatches": 0,
+ "by_kind": {
+  "business_days_between": [
+   24900,
+   0
+  ],
+  "is_business_day": [
+   24803,
+   0
+  ],
+  "is_business_day/numpy": [
+   21082,
+   0
+  ],
+  "adjust/MODIFIED_FOLLOWING": [
+   6430,
+   0
+  ],
+  "business_days_between/numpy": [
+   21219,
+   0
+  ],
+  "adjust/MODIFIED_PRECEDING": [
+   6178,
+   0
+  ],
+  "adjust/PRECEDING": [
+   6215,
+   0
+  ],
+  "add_business_days": [
+   25152,
+   0
+  ],
+  "add_business_days/numpy": [
+   21333,
+   0
+  ],
+  "adjust/FOLLOWING": [
+   6322,
+   0
+  ]
+ },
+ "examples": []
+}

@@ -219,14 +219,14 @@ def add_business_days(src, cals: list, day: int, n: int, bit: int, as_of: int) -
 
 
 def business_days_between(src, cals: list, start: int, end: int, bit: int, as_of: int) -> int:
-    """Business days in [start, end) (QuantLib's default: first included, last excluded); negative if end < start."""
-    if end < start:
-        return -business_days_between(src, cals, end, start, bit, as_of)
+    """Business days in [start, end) (QuantLib's default: first included, last excluded). For end < start the
+    result is minus the business days in (end, start], as QuantLib and numpy count a reversed span."""
+    lo, hi, sign = (start, end, 1) if end >= start else (end + 1, start + 1, -1)
     n = 0
-    for d in range(start, end):
+    for d in range(lo, hi):
         if is_business_day(src, cals, d, bit, as_of):
             n += 1
-    return n
+    return sign * n
 
 
 def previous_business_days(src, cal: str, day: int, k: int, bit: int, as_of: int) -> int:

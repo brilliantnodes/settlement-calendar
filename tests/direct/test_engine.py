@@ -321,8 +321,8 @@ def brute_add(day, n, closed):
 
 
 def brute_between(a, b, closed):
-    if b < a:
-        return -brute_between(b, a, closed)
+    if b < a:  # a reversed span counts (b, a], as QuantLib and numpy do (review M8)
+        return -sum(1 for d in range(b + 1, a + 1) if brute_is_bd(d, closed))
     return sum(1 for d in range(a, b) if brute_is_bd(d, closed))
 
 
@@ -376,6 +376,9 @@ def test_between_conventions(E):
     assert E.business_days_between(s, ["A"], dn("2026-12-07"), dn("2026-12-14"), 1, 0) == 5
     assert E.business_days_between(s, ["A"], dn("2026-12-14"), dn("2026-12-07"), 1, 0) == -5
     assert E.business_days_between(s, ["A"], dn("2026-12-05"), dn("2026-12-07"), 1, 0) == 0
+    # reversed spans count (end, start]: from Monday 7th back to Saturday 5th is -1 (the Monday), not 0
+    assert E.business_days_between(s, ["A"], dn("2026-12-07"), dn("2026-12-05"), 1, 0) == -1
+    assert E.business_days_between(s, ["A"], dn("2026-12-07"), dn("2026-12-04"), 1, 0) == -1
 
 
 def test_add_zero_is_following(E):
