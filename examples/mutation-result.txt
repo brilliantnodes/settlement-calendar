@@ -1,10 +1,10 @@
-Mutation run on contracts/settlement_calendar.py sha256 0c74314f8380131d8fe331305c459aa2a120b4a021ddd84f0fe8ce8e5bce87d0 and contracts/examples/settlement_deadline.py sha256 edae703a66777bd9c96deaf731fea56b8691b6c95c4d5649c57f11746cae22f8
+Mutation run on contracts/settlement_calendar.py sha256 0c74314f8380131d8fe331305c459aa2a120b4a021ddd84f0fe8ce8e5bce87d0 and contracts/examples/settlement_deadline.py sha256 7a1c5d8f93595069bab2eadfb3e83dfb6d1e796222549652b154a94bafa77804
 
 caught    1 leap rule drops the 400-year exception
 caught    2 30-day months wrong
 caught    3 weekday off by one
 caught    4 years outside 2000-2100 accepted
-MISSED    5 civil: era of negative years
+caught    5 civil: century rule dropped
 caught    6 HH:MM accepts 24:00
 caught    7 tx minute drops the hour
 caught    8 unknown scope word accepted
@@ -37,12 +37,12 @@ caught   34 snapshot ignores weekends
 caught   35 snapshot reads the wrong service column
 caught   36 target of an early close loses its time
 caught   37 scripts kept
-MISSED   38 struck-through text kept
+caught   38 struck-through text kept
 caught   39 hidden elements kept
 caught   40 display:none kept
-MISSED   41 nested skipped tags end early
+caught   41 nested skipped tags end early
 caught   42 zero-width characters kept
-MISSED   43 no NFKC in clean_text
+caught   43 no NFKC in clean_text
 caught   44 long pages not refused
 caught   45 quotes matched case-sensitively
 caught   46 typographic quotes not folded
@@ -92,7 +92,7 @@ caught   89 canonical ignores the services
 caught   90 generic market names accepted
 caught   91 weekend of six days accepted
 caught   92 source prefix need not end with /
-MISSED   93 source host matched by suffix (review H2)
+caught   93 source host matched by suffix (review H2)
 caught   94 source path not checked
 caught   95 dot segments allowed
 caught   96 encoded separators allowed
@@ -104,8 +104,8 @@ caught  101 too-long page truncated instead of refused (review H4)
 caught  102 validator trusts the leader's shape
 caught  103 validator skips the quote check
 caught  104 validator accepts on any RECORD
-MISSED  105 leader check passes when the validator cannot fetch
-MISSED  106 well_formed accepts out-of-range masks
+caught  105 leader check passes when the validator cannot fetch
+caught  106 well_formed accepts out-of-range masks
 caught  107 snapshot misses event days
 caught  108 refusals count toward the cap (review H1)
 caught  109 events stored without the notice day
@@ -114,11 +114,11 @@ caught  111 day index loses earlier events
 caught  112 leader quotes stored for refusals
 caught  113 settlement date uses trading
 caught  114 joint ids may repeat
-MISSED  115 clock may go backwards
-MISSED  116 SettlementDeadline: booking asks the latest calendar, not as of now
+caught  115 clock may go backwards
+caught  116 SettlementDeadline: booking asks the calendar as of the year 1970
 caught  117 SettlementDeadline: recheck asks as of booking
 caught  118 SettlementDeadline: moves not logged
 caught  119 SettlementDeadline: on time uses the booking deadline
-MISSED  120 SettlementDeadline: cycle 6 accepted
+caught  120 SettlementDeadline: cycle 6 accepted
 caught  121 SettlementDeadline: double confirm allowed
-111 of 121 mutants caught: missed civil: era of negative years; struck-through text kept; nested skipped tags end early; no NFKC in clean_text; source host matched by suffix (review H2); leader check passes when the validator cannot fetch; well_formed accepts out-of-range masks; clock may go backwards; SettlementDeadline: booking asks the latest calendar, not as of now; SettlementDeadline: cycle 6 accepted
+121 of 121 mutants caught

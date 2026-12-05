@@ -1130,7 +1130,7 @@ Report every date the page states, even if it is in the past or far ahead: do no
 ANSWER with one JSON object and nothing else:
 {{"verdict": "RECORD", "market_quote": "...", "notice_date": "YYYY-MM-DD", "notice_date_quote": "...", "announced_time": "HH:MM", "announced_quote": "...",
  "events": [{{"date": "YYYY-MM-DD", "kind": "CLOSED", "scope": ["TRADING"], "close_time": null, "quote": "..."}}], "why": "one short sentence"}}
-- market_quote: a short passage copied exactly from the page that names the market or institution the decision is for.
+- market_quote: a short passage copied exactly from the page that names the market or institution the decision is for; it must contain one of the names listed under THE CALENDAR, written as the page writes it.
 - notice_date and notice_date_quote: the date the notice was issued and the exact text that states it, with its year.
 - announced_time and announced_quote: the clock time the notice was issued (24 h, local time as written) and the exact text stating it; null and "" if not stated.
 - events: the final decision per day (at most 4 days; one entry per day and service). kind is CLOSED, EARLY_CLOSE or CANCEL_CLOSURE (the day returns to normal hours). scope lists only the services the page says are affected that day. close_time is the early-close time (24 h "HH:MM") for EARLY_CLOSE, otherwise null. quote is the exact sentence of the page that states this day's decision; it must contain the date as written or the word that names the day (such as "tomorrow").
