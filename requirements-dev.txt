@@ -1,0 +1,4 @@
+genlayer-test==0.29.2
+genlayer-py==0.16.3
+pytest==9.2.0
+# the live tools (tools/live.py, tools/verify.py) use genlayer-py 0.19.2 in a separate venv

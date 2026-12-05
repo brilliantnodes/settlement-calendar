@@ -1,0 +1,2 @@
+# the Studio tools (tools/live.py, verify.py, probe.py, deploy_try.py, hand_step.py), in their own venv
+genlayer-py==0.19.2

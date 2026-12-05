@@ -1,0 +1,233 @@
+{
+ "tag": "r2",
+ "started": "2026-12-05 13:49:45",
+ "runs": [
+  {
+   "url": "https://ir.theice.com/press/news-details/2024/The-New-York-Stock-Exchange-Will-Close-Markets-on-January-9-to-Honor-the-Passing-of-Former-President-Jimmy-Carter-on-National-Day-of-Mourning/default.aspx",
+   "needle": "National Day of Mourning",
+   "mode": "get",
+   "contract": "0xdEd21039Ebf3DA6d5152d72831503b723C9eB6Bc",
+   "deploy_tx": "0x2f0e4d5383c312fee36af2331c4bec49c37a38e1f9d66eeb8e07cbfcab6ba4a4",
+   "tx": "0xe9abd1190972bb5f0cb21ba92e5ef6f7d666a7a18cd4c623d0bb388a6e49dc6d",
+   "status": "ACCEPTED",
+   "result": {
+    "around": "",
+    "error": "",
+    "head": "<!DOCTYPE html><html lang=\"en-US\"><head><title>Just a moment...</title><meta http-equiv=\"Content-Type\" content=\"text/html; charset=UTF-8\"><meta http-equiv=\"X-UA-Compatible\" content=\"IE=Edge\"><meta name=\"robots\" content=\"noindex,nofollow\"><meta name=\"viewport\" content=\"width=device-width,initial-scal",
+    "length": 5647,
+    "needle_at": -1,
+    "ok": false,
+    "sha256": "ad4a1496d50d2d02125ed942760a9e771a124f5918b49d09ca98db67412d56e3",
+    "status": 403
+   }
+  },
+  {
+   "url": "https://ir.theice.com/press/news-details/2024/The-New-York-Stock-Exchange-Will-Close-Markets-on-January-9-to-Honor-the-Passing-of-Former-President-Jimmy-Carter-on-National-Day-of-Mourning/default.aspx",
+   "needle": "National Day of Mourning",
+   "mode": "render",
+   "contract": "0xdEd21039Ebf3DA6d5152d72831503b723C9eB6Bc",
+   "deploy_tx": "0x2f0e4d5383c312fee36af2331c4bec49c37a38e1f9d66eeb8e07cbfcab6ba4a4",
+   "tx": "0x3fd661efd65b70b4644150b6c3ca20ff518dc853607eb00de87f747b5b45e056",
+   "status": "ACCEPTED",
+   "result": {
+    "around": "isitors have come to the website from and the pages they visited, but in a way that does not directly identify anyone (Anonymized IP) Skip to main content ICE NYSE MENU VIEW ALL NEWS The New York Stock Exchange Will Close Markets on January 9 to Honor the Passing of Former President Jimmy Carter on National Day of Mourning DEC 30, 2024 Download PDF PDF Format (opens in new window) NEW YORK--(BUSINESS WIRE)-- The New York Stock Exchange, part of Intercontinental Exchange, Inc. (NYSE: ICE), a leading global provider of technology and data, announced today that it will close all NYSE Group equity and options markets on Thursday, January 9, 2025, in observance of the National Day of Mourning in recognition of the passing of former President Jimmy Carter. President Carter, the 39th President of",
+    "error": "",
+    "head": "close disclaimer Cookies on this website. We use cookies on ir.theice.com to provide you with the best possible experience. If you wish to review the cookies we store, please select the Cookie Preferences option on this banner. After your preferences are saved, you can use the Cookie Preferences lin",
+    "length": 6359,
+    "needle_at": 1782,
+    "ok": true,
+    "sha256": "e74f02911579a2037307df78e520435c7bb41d060158ca0a9da98c1bc08a57c9",
+    "status": 200
+   }
+  },
+  {
+   "url": "https://www.sifma.org/resources/news/press-releases/sifma-recommends-early-market-close-on-january-9-2025-for-the-national-day-of-mourning-in-honor-of-former-president-carter/",
+   "needle": "2:00",
+   "mode": "get",
+   "contract": "0x6772Dd99FE7A07da8225d5BCf874B38A1ae081e2",
+   "deploy_tx": "0x8b3a06599249da7e6063b8f4b2996b280e61aae75370486481641a18b90ba4e1",
+   "tx": "0x78691123ba4c9cf053ea753fd3498bcbac9292d1bb9ee1172852d3d61445b638",
+   "status": "ACCEPTED",
+   "result": {
+    "around": "vice to his country and his efforts to find peaceful solutions to international conflicts, to advance democracy and human rights, and to promote economic and social development, which culminated in his being awarded the 2002 Nobel Peace Prize.</p> <p>SIFMA today recommended an early market close at 2:00 pm EST on January 9, 2025, for all fixed-income cash markets in recognition of the National Day of Mourning in honor of the 39<sup>th</sup> President of the United States. This is in keeping with SIFMA\u2019s <a href=\"https://www.sifma.org/wp-content/uploads/2018/01/SIFMA-Policy-on-Unscheduled-Changes-in-Trading-Hours-April-2019.pdf\">policy</a> on unscheduled changes in trading hours.</p> <p>This recommendation applies to trading of U.S. dollar-denominated government securities, mortgage- and as",
+    "error": "",
+    "head": "<!DOCTYPE html><html lang=\"en\" class=\"themelight branda __variable_c5c5cc\"><head><meta charSet=\"utf-8\"/><meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"/><link rel=\"preload\" href=\"/_next/static/media/0f7a2661e0e57bce-s.p.woff2\" as=\"font\" crossorigin=\"\" type=\"font/woff2\"/><link rel",
+    "length": 160074,
+    "needle_at": 32416,
+    "ok": true,
+    "sha256": "1489ed779e505c779783ebaa591464aeb90c8c8d1a0410f9bb3b8a2a6b53bbe0",
+    "status": 200
+   }
+  },
+  {
+   "url": "https://www.sifma.org/resources/news/press-releases/sifma-recommends-early-market-close-on-january-9-2025-for-the-national-day-of-mourning-in-honor-of-former-president-carter/",
+   "needle": "2:00",
+   "mode": "render",
+   "contract": "0x6772Dd99FE7A07da8225d5BCf874B38A1ae081e2",
+   "deploy_tx": "0x8b3a06599249da7e6063b8f4b2996b280e61aae75370486481641a18b90ba4e1",
+   "tx": "0x54377dd2d291137d75a188820764cf9395ad5b0c55b3bdb645be3eafa0aac6e6",
+   "status": "ACCEPTED",
+   "result": {
+    "around": "r\u2019s service to his country and his efforts to find peaceful solutions to international conflicts, to advance democracy and human rights, and to promote economic and social development, which culminated in his being awarded the 2002 Nobel Peace Prize. SIFMA today recommended an early market close at 2:00 pm EST on January 9, 2025, for all fixed-income cash markets in recognition of the National Day of Mourning in honor of the 39th President of the United States. This is in keeping with SIFMA\u2019s policy on unscheduled changes in trading hours. This recommendation applies to trading of U.S. dollar-denominated government securities, mortgage- and asset-backed securities, over-the-counter investment-grade and high-yield corporate bonds, municipal bonds and secondary money market trading in banker",
+    "error": "",
+    "head": "We value your privacy We use cookies to enhance your browsing experience, serve personalized ads or content, and analyze our traffic. By clicking \"Accept\", you consent to our use of cookies. Customize Accept News / Press Releases * PRESS RELEASES SIFMA Recommends Early Market Close on January 9, 202",
+    "length": 3644,
+    "needle_at": 924,
+    "ok": true,
+    "sha256": "c874d525c6ecae1822108daf4b282942a53cf3c1cd9db572c4df4403f8206bd2",
+    "status": 200
+   }
+  },
+  {
+   "url": "https://www.newyorkfed.org/markets/opolicy/operating_policy_250102",
+   "needle": "January 9",
+   "mode": "get",
+   "contract": "0x5b66F83D9B33839221e9d31869B20dea239Bb6AF",
+   "deploy_tx": "0x6cb78c6155745315dbf5c6eefeb7875b99284b3dc32a57a002638e78e9a6f24e",
+   "tx": "0xd4aa50771991e5172dc998701b2020eee0c3e61013714b7a8442da3f0a77121c",
+   "status": "ACCEPTED",
+   "result": {
+    "around": "ete\") { nyfedapi.start(); } else { document.addEventListener(\"DOMContentLoaded\", function () { nyfedapi.start(); }, false); } </script> <link type=\"text/css\" href=\"/medialibrary/media/responsive/custom.css\" rel=\"stylesheet\"> <title>Statement Regarding the Publication of Reference Rates on Thursday, January 9, 2025 - FEDERAL RESERVE BANK of NEW YORK</title> <meta name=\"keywords\" content=\"\" /> <meta name=\"description\" content=\"\" /> <script>!function(a){var e=\"https://s.go-mpulse.net/boomerang/\",t=\"addEventListener\";if(\"False\"==\"True\")a.BOOMR_config=a.BOOMR_config||{},a.BOOMR_config.PageParams=a.BOOMR_config.PageParams||{},a.BOOMR_config.PageParams.pci=!0,e=\"https://s2.go-mpulse.net/boomerang/\";if(window.BOOMR_API_key=\"6S5R6-KN95T-HP8YC-HYFLF-GA6UP\",function(){function n(e){a.BOOMR_onload=e&&",
+    "error": "",
+    "head": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge,chrome=1\"> <meta http-equiv=\"Content-Type\" content=\"text/html; charset=UTF-8\"> <link type=\"text/css\" href=\"/medialibrary/media/v4/css/basic.css\" rel=\"stylesheet\"> <link type=\"text/css\" href=\"/medialibrary/med",
+    "length": 86497,
+    "needle_at": 8508,
+    "ok": true,
+    "sha256": "9b46bace379d08e58d13021620214b5eb1951653ea7007b30d0ceb0a46409b77",
+    "status": 200
+   }
+  },
+  {
+   "url": "https://www.newyorkfed.org/markets/opolicy/operating_policy_250102",
+   "needle": "January 9",
+   "mode": "render",
+   "contract": "0x5b66F83D9B33839221e9d31869B20dea239Bb6AF",
+   "deploy_tx": "0x6cb78c6155745315dbf5c6eefeb7875b99284b3dc32a57a002638e78e9a6f24e",
+   "tx": "0x04163571b57d9164b427d6b68dd32af58d26a74f4f890fa8d75ecfb3354f8614",
+   "status": "ACCEPTED",
+   "result": {
+    "around": "ut the New York Fed Markets & Policy Implementation Economic Research Financial Institution Supervision Financial Services & Infrastructure Community Development & Education home > markets & policy implementation > OPERATING POLICY Statement Regarding the Publication of Reference Rates on Thursday, January 9, 2025 January 2, 2025 The Securities Industry and Financial Markets Association has recommended an early market close on Thursday, January 9, 2025, in recognition of the National Day of Mourning for former President Jimmy Carter. Given that the Treasury repo market is expected to be open, there will be no planned change to the publication of the Tri-Party General Collateral Rate (TGCR), Broad General Collateral Rate (BGCR), Secured Overnight Financing Rate (SOFR), or SOFR Averages and ",
+    "error": "",
+    "head": "MUSEUM & VISITS REGIONAL ECONOMY DATA & STATISTICS CAREERS BLOGS NEWS & EVENTS About the New York Fed Markets & Policy Implementation Economic Research Financial Institution Supervision Financial Services & Infrastructure Community Development & Education home > markets & policy implementation > OPE",
+    "length": 1523,
+    "needle_at": 382,
+    "ok": true,
+    "sha256": "c96387f658741da9bf1e16669ba0415cd3baca60a473f92568b2aab82f161d98",
+    "status": 200
+   }
+  },
+  {
+   "url": "https://www.finra.org/filing-reporting/technical-notices/national-day-of-mourning-20250109",
+   "needle": "January 9",
+   "mode": "get",
+   "contract": "0x3fcf1f70EEb4947343962E5187C5d532E0df369b",
+   "deploy_tx": "0x827bf150699bb74636560f22997487c4e8648aa1c1f8ee54d4ea2e07ad2f058a",
+   "tx": "0x815637bd62e990ed7994cd09a307675217e47ebfdf4d72dad0888794b827521c",
+   "status": "ACCEPTED",
+   "result": {
+    "around": "ipt defer src=\"https://cdnjs.cloudflare.com/ajax/libs/fetch/2.0.3/fetch.js\"></script> <meta charset=\"utf-8\" /> <meta name=\"description\" content=\"In observance of the National Day of Mourning in honor of former President James Earl Carter, Jr., the FINRA equity facilities will be closed on Thursday, January 9, 2025.\" /> <link rel=\"canonical\" href=\"https://www.finra.org/filing-reporting/technical-notices/national-day-of-mourning-20250109\" /> <link rel=\"image_src\" href=\"https://www.finra.org/sites/default/files/2023-12/finra-logo.png\" /> <meta name=\"google\" content=\"p6aFpyERRdC4Ror_K0mTRRtXKjAsz35RTQl_MDv_nNg\" /> <meta property=\"og:title\" content=\"FINRA System Closures and Modified Hours for National Day of Mourning\" /> <meta property=\"og:description\" content=\"In observance of the National Da",
+    "error": "",
+    "head": "<!DOCTYPE html> <html lang=\"en\" dir=\"ltr\" prefix=\"og: https://ogp.me/ns#\"> <head> <script type=\"text/javascript\" src=\"https://cdn-prod.securiti.ai/consent/auto_blocking/501c3c87-fff4-47b8-be63-3ceb35f6918e/35971edc-c73b-4891-b7f5-615519030771.js\"></script> <script type=\"text/javascript\" src=\"https:/",
+    "length": 72427,
+    "needle_at": 1350,
+    "ok": true,
+    "sha256": "60d6329f7eb36f48ff9eeb63b0861459aa6caeb5cfa0f76281ae48d5adbe3fa5",
+    "status": 200
+   }
+  },
+  {
+   "url": "https://www.finra.org/filing-reporting/technical-notices/national-day-of-mourning-20250109",
+   "needle": "January 9",
+   "mode": "render",
+   "contract": "0x3fcf1f70EEb4947343962E5187C5d532E0df369b",
+   "deploy_tx": "0x827bf150699bb74636560f22997487c4e8648aa1c1f8ee54d4ea2e07ad2f058a",
+   "tx": "0x8c831c92092e73d7402bf4ff769136b53ed4b4e4fe9677ae6eedc9a0e27e5b61",
+   "status": "ACCEPTED",
+   "result": {
+    "error": "{'causes': ['WEBPAGE_LOAD_FAILED'], 'ctx': {'body': 'Sorry, you have been blocked\\nYou are unable to access www.finra.org\\nWhy have I been blocked?\\n\\nThis website is using a security service to protect itself from online attacks. The action you just performed triggered the security solution. There ",
+    "head": "",
+    "length": 0,
+    "ok": false,
+    "sha256": "",
+    "status": 0
+   }
+  },
+  {
+   "url": "https://www.cbc.gov.tw/tw/cp-302-193069-1e2a4-1.html",
+   "needle": "10\u670823\u65e5",
+   "mode": "get",
+   "contract": "0x068Eb9C529B17F6E7Fc4d7d50425c685284A70a5",
+   "deploy_tx": "0xe28ae77295432e2565b99bd939fb229b83b412baabf6f787d7561c9e0677492a",
+   "tx": "0xee28a0e15e0375c556c2e9759475f3724fdfe0439c580b9d58d7b2e066589e80",
+   "status": "ACCEPTED",
+   "result": {
+    "around": "le Analytics --><script async src=\"https://www.googletagmanager.com/gtag/js?id=UA-6597739-1\"></script><script> window.dataLayer = window.dataLayer || []; function gtag(){dataLayer.push(arguments);} gtag('js', new Date()); gtag('config', 'UA-6597739-1');</script><title>\u4e2d\u592e\u9280\u884c-\u4e2d\u6587\u7248-\u6700\u65b0\u6d88\u606f-\u65b0\u805e\u7a3f-\u4ee3\u8f49\u53f0\u7063\u7968\u64da\u4ea4\u63db\u6240115\u5e7410\u670823\u65e5\u767c\u5e03\u4e4b\u65b0\u805e\u7a3f(\u56e0\u61c9\u8594\u7435\u98b1\u98a8\u4f86\u8972\u505c\u6b62\u4e0a\u73ed\u5730\u5340\u4e4b\u9000\u7968\u5f9e\u5bec\u8655\u7406\u63aa\u65bd)</title><script src=\"https://code.jquery.com/jquery-3.6.4.min.js\" integrity=\"sha256-oP6HI9z1XaZNBrJURtCoUT5SUnxFr8s3BzRl+cbzUq8=\" crossorigin=\"anonymous\"></script> <!-- HTML5 Shim and Respond.js IE8 support of HTML5 elements and media queries --> <!-- WARNING: Respond.js doesn't work if you view the page via file:// --> <!--[if lt IE 9]> <script src=\"/Styles/Unit001/js/html5shiv.js\"></script> <script src=\"/Styles/Unit001/js/respond.min.js\"></script> <![endif]",
+    "error": "",
+    "head": "<!DOCTYPE html><html lang=\"zh-Hant-TW\" class=\"no-js\"> <head> <meta http-equiv=\"Content-Type\" content=\"text/html; charset=utf-8\"> <meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge\" charset=\"utf-8\"> <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"><!-- Global site tag (gtag.js) - ",
+    "length": 26611,
+    "needle_at": 604,
+    "ok": true,
+    "sha256": "406cbb8e38ba72af6c277e66b3deb0bd611f65aa8e5d14a589ee9565e2b03b7c",
+    "status": 200
+   }
+  },
+  {
+   "url": "https://www.cbc.gov.tw/tw/cp-302-193069-1e2a4-1.html",
+   "needle": "10\u670823\u65e5",
+   "mode": "render",
+   "contract": "0x068Eb9C529B17F6E7Fc4d7d50425c685284A70a5",
+   "deploy_tx": "0xe28ae77295432e2565b99bd939fb229b83b412baabf6f787d7561c9e0677492a",
+   "tx": "0x98d71b521ea96eb8fb4167cf0fa362e8fd831e7b7503a3beff8ea26a6465202b",
+   "status": "ACCEPTED",
+   "result": {
+    "around": "\u6309 Enter \u5230\u4e2d\u592e\u5167\u5bb9\u5340\u584a \u56de\u9996\u9801 \u5152\u7ae5\u7db2\u9801 \u7db2\u7ad9\u5c0e\u89bd \u610f\u898b\u4fe1\u7bb1 \u96d9\u8a9e\u8a5e\u5f59 \u5e38\u898b\u554f\u7b54 \u667a\u80fd\u5ba2\u670d English ::: \u7db2\u7ad9\u641c\u5c0b: \u9032\u968e\u67e5\u8a62 \u71b1\u9580 : \u4eba\u6c11\u5e63 \u532f\u7387 \u5229\u7387 \u5916\u532f\u5b58\u5e95 \u958b\u653e\u8cc7\u6599 \u6700\u65b0\u6d88\u606f \u8ca8\u5e63\u653f\u7b56\u8207\u652f\u4ed8\u7cfb\u7d71 \u767c\u884c\u8ca8\u5e63 \u5916\u532f\u8cc7\u8a0a \u570b\u5eab\u6536\u652f\u8207\u653f\u5e9c\u50b5\u5238 \u7d71\u8a08\u8207\u51fa\u7248\u54c1 \u4e3b\u984c\u670d\u52d9 \u8a8d\u8b58\u592e\u884c ::: \u9996\u9801 \u6700\u65b0\u6d88\u606f \u65b0\u805e\u7a3f \u4ee3\u8f49\u53f0\u7063\u7968\u64da\u4ea4\u63db\u6240115\u5e7410\u670823\u65e5\u767c\u5e03\u4e4b\u65b0\u805e\u7a3f(\u56e0\u61c9\u8594\u7435\u98b1\u98a8\u4f86\u8972\u505c\u6b62\u4e0a\u73ed\u5730\u5340\u4e4b\u9000\u7968\u5f9e\u5bec\u8655\u7406\u63aa\u65bd) \u767c\u5e03\u65e5\u671f\uff1a2026-10-23 \u5c0f \u4e2d \u5927 \u56de\u4e0a\u4e00\u9801 \u53cb\u5584\u5217\u5370 \u8ca1\u5718\u6cd5\u4eba\u53f0\u7063\u7968\u64da\u4ea4\u63db\u6240\u65b0\u805e\u7a3f 115\u5e7410\u670823\u65e5\u767c\u5e03 \uff1c\u7db2\u5740\uff1ahttps://www.twnch.org.tw\uff1e \u56e0\u61c9\u8594\u7435\u98b1\u98a8\u4f86\u8972\u505c\u6b62\u4e0a\u73ed\u5730\u5340\u4e4b\u9000\u7968\u5f9e\u5bec\u8655\u7406\u63aa\u65bd \u4e00\u3001\u672c\uff08115\uff09\u5e7410\u670823\u65e5\u53d7\u8594\u7435\u98b1\u98a8\u5f71\u97ff\uff0c\u81f4\u90e8\u5206\u5730\u5340\u505c\u6b62\u4e0a\u73ed\uff0c\u70ba\u9867\u53ca\u652f\u7968\u5b58\u6b3e\u6236\u8cc7\u91d1\u8abf\u5ea6\u53d7\u5230\u5f71\u97ff\uff0c\u6709\u95dc\u5b58\u6b3e\u4e0d\u8db3\u9000\u7968\u7d00\u9304\uff0c\u4f9d\u64da\u672c\u6240\u8a02\u5b9a\u4e4b\u300c\u53f0\u7063\u7968\u64da\u4ea4\u63db\u6240\u56e0\u61c9\u90e8\u5206\u5730\u5340\u505c\u6b62\u4e0a\u73ed\u5404\u9805\u7968\u64da\u4ea4\u63db\u53ca\u9000\u7968\u7d00\u9304\u4f5c\u696d\u9808\u77e5\u300d\u3001\u300c\u652f\u7968\u5b58\u6b3e\u6236\u7968\u4fe1\u72c0\u6cc1\u8a3b\u8a18\u9808\u77e5\u300d\u8207\u300c\u67e5\u8a62\u7968\u64da\u4fe1\u7528\u8cc7\u6599\u4f5c\u696d\u9808\u77e5\u300d\u898f\u5b9a\uff0c\u5f9e\u5bec\u8655\u7406\u5982\u4e0b\uff1a (\u4e00)\u51e1\u652f\u7968\u5b58\u6b3e\u6236\u65bc10\u670823\u65e5\u300127\u65e5\u6240\u767c\u751f\u4e4b\u5b58\u6b3e\u4e0d\u8db3\u9000\u7968\uff0c\u82e5\u5206\u5225\u65bc\u6b21\u4e00\u500b\u71df\u696d\u65e5\uff0c\u7d93\u91cd\u63d0\u4ed8\u8a161\u3001\u6e05\u511f\u8d16\u56de2\u6216\u63d0\u5b58\u5099\u4ed83\u7533\u8acb\u8a3b\u8a184\u8005\uff0c\u4e00\u5f8b\u4e0d\u5217\u7d00\u9304\uff08\u5305\u62ec\u88dc\u7968\u7d00\u9304\uff09\uff0c\u4e26\u514d\u6536\u624b\u7e8c\u8cbb\u3002\u60df\u652f\u7968\u5b58\u6b3e\u6236\u65bc\u539f\u9000\u7968\u64da\u91cd\u63d0\u4ed8\u8a16\u524d\u63d0\u53d6\u5099\u4ed8\u6b3e\u8005\uff0c\u5247\u8a72\u9000\u7968\u5c07\u6703\u518d\u5217\u5165\u7d00\u9304\u3002 (\u4e8c)\u652f\u7968\u5b58\u6b3e\u6236\u56e0\u672c\u6b21\u98b1\u98a8\u906d\u53d7\u707d\u5bb3\uff0c\u81f4\u5f71\u97ff\u5176\u7968\u6b3e\u6e05\u511f\u80fd\u529b\u8005\uff0c\u5f97\u6aa2\u5177\u8b49\u660e\u6587\u4ef6\u5411\u8fa6\u7406\u9000\u7968\u4e4b\u91d1\u878d\u696d\u8005\u7533\u8acb\u6838\u8f49\u7576\u5730\u7968\u64da\u4ea4\u63db\u6240\u8fa6\u7406\u91cd\u5927\u707d\u5bb3\u4e4b\u8a3b\u8a18\uff0c\u7d93\u8fa6\u59a5\u8a3b\u8a18\u8005\uff0c\u81ea\u707d\u5bb3\u767c",
+    "error": "",
+    "head": "\u6309 Enter \u5230\u4e2d\u592e\u5167\u5bb9\u5340\u584a \u56de\u9996\u9801 \u5152\u7ae5\u7db2\u9801 \u7db2\u7ad9\u5c0e\u89bd \u610f\u898b\u4fe1\u7bb1 \u96d9\u8a9e\u8a5e\u5f59 \u5e38\u898b\u554f\u7b54 \u667a\u80fd\u5ba2\u670d English ::: \u7db2\u7ad9\u641c\u5c0b: \u9032\u968e\u67e5\u8a62 \u71b1\u9580 : \u4eba\u6c11\u5e63 \u532f\u7387 \u5229\u7387 \u5916\u532f\u5b58\u5e95 \u958b\u653e\u8cc7\u6599 \u6700\u65b0\u6d88\u606f \u8ca8\u5e63\u653f\u7b56\u8207\u652f\u4ed8\u7cfb\u7d71 \u767c\u884c\u8ca8\u5e63 \u5916\u532f\u8cc7\u8a0a \u570b\u5eab\u6536\u652f\u8207\u653f\u5e9c\u50b5\u5238 \u7d71\u8a08\u8207\u51fa\u7248\u54c1 \u4e3b\u984c\u670d\u52d9 \u8a8d\u8b58\u592e\u884c ::: \u9996\u9801 \u6700\u65b0\u6d88\u606f \u65b0\u805e\u7a3f \u4ee3\u8f49\u53f0\u7063\u7968\u64da\u4ea4\u63db\u6240115\u5e7410\u670823\u65e5\u767c\u5e03\u4e4b\u65b0\u805e\u7a3f(\u56e0\u61c9\u8594\u7435\u98b1\u98a8\u4f86\u8972\u505c\u6b62\u4e0a\u73ed\u5730\u5340\u4e4b\u9000\u7968\u5f9e\u5bec\u8655\u7406\u63aa\u65bd) \u767c\u5e03\u65e5\u671f\uff1a2026-10-23 \u5c0f \u4e2d \u5927 \u56de\u4e0a\u4e00\u9801 \u53cb\u5584\u5217\u5370 \u8ca1\u5718\u6cd5\u4eba\u53f0\u7063\u7968\u64da\u4ea4\u63db\u6240\u65b0\u805e\u7a3f 115\u5e7410\u670823\u65e5\u767c\u5e03 \uff1c\u7db2\u5740\uff1ahttps://www.twnch.o",
+    "length": 1297,
+    "needle_at": 179,
+    "ok": true,
+    "sha256": "9cd3c0f5b6afe6afb7d2d6a77fd2bf87ee9fcc1b742812ddd428a4fabb389a44",
+    "status": 200
+   }
+  },
+  {
+   "url": "https://www.twse.com.tw/en/about/suspended_faq.html",
+   "needle": "typhoon",
+   "mode": "get",
+   "contract": "0x48cA111256F88Fa5A81B6B496773Cff51F1903cb",
+   "deploy_tx": "0x59a70324417499bb9ba0b52acdeb797edf70e09b659e746f9751ad55b1c5adc8",
+   "tx": "0x0b74905179b479877041742f29b92c215b7b10088fc6eb5c9ca44ec211e1cc73",
+   "status": "ACCEPTED",
+   "result": {
+    "around": "",
+    "error": "",
+    "head": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0, minimum-scale=1.0, maximum-scale=1.0, user-scalable=no\"> <meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge\"> <title>Questions and Answers About Securities Related Bu",
+    "length": 23542,
+    "needle_at": -1,
+    "ok": true,
+    "sha256": "fbcc6cb0decc81729f468977e0af93ec6fc61f569baf5ef2ed841da8a2b61266",
+    "status": 200
+   }
+  },
+  {
+   "url": "https://www.twse.com.tw/en/about/suspended_faq.html",
+   "needle": "typhoon",
+   "mode": "render",
+   "contract": "0x48cA111256F88Fa5A81B6B496773Cff51F1903cb",
+   "deploy_tx": "0x59a70324417499bb9ba0b52acdeb797edf70e09b659e746f9751ad55b1c5adc8",
+   "tx": "0xddc452a2cbab2249193b5e73ee5167ed3f64ab01219356584d5364f108b5e319",
+   "status": "ACCEPTED",
+   "result": {
+    "around": "",
+    "error": "",
+    "head": "::: ::: Home About the TWSE Questions and Answers About Securities Related Business in Response to Major Disasters \u4e2d\u6587 Questions and Answers About Securities Related Business in Response to Major Disasters What are the administrative principles of the TWSE market when public offices are closed due to",
+    "length": 15063,
+    "needle_at": -1,
+    "ok": true,
+    "sha256": "c78d9bfc581ebd4d3a42b78f4a131bab068b656cba1f6dffa3e407164f09abd0",
+    "status": 200
+   }
+  }
+ ],
+ "finished": "2026-12-05 13:50:42"
+}
