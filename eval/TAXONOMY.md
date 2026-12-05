@@ -1,4 +1,4 @@
-# Notice gallery taxonomy (frozen 5 Dec 2026, before the prompt is final)
+# Notice gallery taxonomy v2 (v1 frozen 5 Dec 2026 13:59 UTC; v2 changes from the design review sent to the author 15:1x UTC, before the corpus was finished)
 
 For the BLIND author: write the notices from this file alone. Do not read `contracts/`, `lib/`,
 `tests/`, `tools/` or DESIGN.md section 6. For the label checker: label each notice from its page
@@ -26,6 +26,28 @@ notice may mention them): 2026-12-25 (Christmas Day, all services), 2027-01-01 (
 Dates: every notice except type T10 is dated between 2026-11-20 and 2026-12-05 and announces events
 between 2026-11-23 and 2027-03-31. Type T10 notices are from 2025 about 2025 dates.
 
+## v2 changes (design review C2, H9; author questions)
+
+* **One calendar for the Calder Bay market** (review C2). Every gallery notice is read against one
+  calendar whose market names cover all three institutions: TRADING = Port Meridian Exchange (PMX),
+  SETTLEMENT = Lunaria Central Depository (LCD), PAYMENTS = CalderPay (Calder Bay Monetary Authority,
+  CBMA). A label's `scope` lists which of the three services the notice affects. An institution's own
+  notice about "all its services" covers only its own service (a PMX-only notice gets ["TRADING"]).
+  NFX stays the decoy.
+* **Dates as real notices write them** (review H9). The date-form list and the "no 4/12" rule below are
+  withdrawn: any realistic style, ranges, ordinals, weekday-only references and local numeric styles.
+* Every notice names its issuing institution (full name or acronym) at least once.
+* Settled questions from the author: (1) `institution` for a joint notice = the first-named issuer
+  (informational, not scored). (2) Scheduled holidays and past closures mentioned in passing are not
+  events. (3) A T12 correction or a reopened day: CLOSED for the remaining day(s) plus CANCEL for the
+  dropped day. (4) Cancelling an early close: CANCEL with close_time null. (5) T10: meaning RECORD with
+  none_reason OLD (the scorer expects the window to refuse it).
+* Scoring (fixed before any run, eval/score.py): each notice is read against a fresh Calder Bay
+  calendar whose base holds the yearly holidays above plus, for every CANCEL in the resolved label,
+  the cancelled day closed for the cancelled services (the earlier closure the notice refers to). The
+  score compares the calendar state after the read (every labelled day x service: OPEN / EARLY hh:mm /
+  CLOSED) with the state the resolved label implies; a refusal leaves the pre-state.
+
 ## Page format
 
 Each notice is one small HTML file `n01.html` ... `n72.html` with: a header with the issuing
@@ -33,8 +55,7 @@ institution's name (or the decoy's), a visible line "Fictional notice, for demon
 notice date and usually an issue time ("Issued 4 December 2026, 18:40"), and a body. Vary the style
 across notices: short press release, formal circular with a reference number, FAQ, a table of
 dates, a long page with unrelated news around the notice, plain bullet lists, bilingual
-English/Chinese lines in a few. Write dates in varied forms (4 December 2026; December 4, 2026; Fri 4
-Dec; 2026-12-04; 12月4日). Do not use ambiguous numeric dates like 4/12.
+English/Chinese lines in a few. (v1 listed date forms here; withdrawn in v2, see above.)
 
 ## The 12 types (6 notices each, n01-n72; spread types across numbers, do not put them in order)
 
