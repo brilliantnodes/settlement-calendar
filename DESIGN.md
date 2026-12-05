@@ -7,10 +7,14 @@ Brilliant Nodes, December 2026. A reusable GenLayer Intelligent Contract. Test G
 A business-day primitive that other contracts call:
 
 ```
-settlement_date("PMX", "2026-12-03", 1, as_of)   ->  "2026-12-07"
-is_business_day("PMX,CALDERPAY", "2026-12-04", "SETTLEMENT", as_of)  ->  false
-classify("PMX", "2026-12-04", 0)  ->  UNSCHEDULED_HOLIDAY
+settlement_date("CALDERBAY", "2026-12-03", 1, as_of)            ->  "2026-12-07"   (LCD settlement shut on Friday 4th)
+is_business_day("CALDERBAY", "2026-12-04", "TRADING", as_of)     ->  true           (the exchange still trades)
+classify("CALDERBAY", "2026-12-04", "SETTLEMENT", 0)             ->  UNSCHEDULED_HOLIDAY
+settlement_date("CALDERBAY", "2026-12-03", 1, <a minute before the notice>)  ->  "2026-12-04"
 ```
+
+One calendar per market (review C2): its `market_names` cover every institution of the market (the exchange, the
+depository, the payment system) and the scope says which service a notice touches.
 
 Its calendar changes only when GenLayer validators agree on what an official notice means:
 
@@ -56,11 +60,11 @@ minutes since 1970.
 | field | rule |
 |---|---|
 | name | 3-80 chars |
-| market_names | 1-6 names or aliases of the market ("Port Meridian Exchange", "PMX"); the notice's market quote must contain one |
+| market_names | 1-8 names or acronyms of the market's institutions ("Port Meridian Exchange", "PMX", "Lunaria Central Depository", "LCD", "CalderPay"); whole-word match; generic names ("the Exchange", "market", "central bank") refused |
 | utc_offset_min | -720..840 |
-| weekend | weekday numbers closed every week (default [5, 6] = Saturday, Sunday) |
+| weekend | weekday numbers closed every week, Monday 0 (default [5, 6] = Saturday, Sunday); at most 5 |
 | base | up to 400 scheduled holidays `{date, scope:[...]}` (immutable) |
-| sources | 1-4 https URL prefixes whose pages may change this calendar (immutable) |
+| sources | 1-4 `{prefix, fetch}`: exact host plus a path prefix ending in `/`, and the fetch mode for that site (`render` = browser text, `get` = raw HTML through our converter), fixed so every node reads the same kind of text (immutable) |
 | window_past_days, window_future_days | event dates must lie in [tx day - past, tx day + future]; defaults 30 and 400; an "archive replay" calendar may set past up to 4000 |
 | cutoff_bd, cutoff_minute_local | scheduled/unscheduled rule, defaults 2 and 540 (09:00) |
 | year_range | 2000-2100 for any date |
@@ -69,7 +73,8 @@ The creator is recorded. There is no admin, no upgrade path, no way to edit `bas
 `market_names` afterwards. Calendar ids: 2-24 chars, `A-Z 0-9 _ -`.
 
 `read_notice(cal_id, url)`: the only non-deterministic method; one `gl.vm.run_nondet_unsafe`
-per transaction. Appends 0-4 events and one notice record (accepted or refused, with a reason).
+per transaction. Appends 0-4 events and one notice record (accepted or refused, with a reason). Only accepted
+notices count toward the per-calendar cap of 500 (review H1).
 
 ### Views (the primitive)
 
@@ -94,10 +99,12 @@ For (calendar, day, scope bit) as of time T:
 1. Weekend days are CLOSED for every scope; notices cannot reopen them (makeup working days are a
    stated limit).
 2. Start from `base`: CLOSED where the base scope has the bit.
-3. Fold that day's events with `recorded_at <= T` in sequence order:
-   `CLOSED` sets CLOSED for its bits; `EARLY_CLOSE` sets EARLY (with its close time) for its bits
-   unless they are CLOSED; `CANCEL_CLOSURE` sets OPEN for its bits (it removes a closure or an early
-   close for those bits only, base holidays included: the notice says the day is a normal day).
+3. Take that day's events with `recorded_at <= T` (what was known at T) and fold them in the order they were
+   announced: by the quote-verified notice date, then by recording order (review C1). The latest statement wins
+   for each bit: `CLOSED` sets CLOSED, `EARLY_CLOSE` sets EARLY with its close time (it can replace a closure:
+   "will now open and close at 12:00"), `CANCEL_CLOSURE` sets OPEN (base holidays included: the notice says the
+   day is a normal day). So an old closure notice read again after its cancellation changes nothing, and a real
+   reinstatement (a newer notice) closes the day again.
 4. An EARLY day is a business day (as in QuantLib and SIFMA practice); only CLOSED is not.
 
 Joint calendar: a day is a business day iff it is a business day in every member.
@@ -109,26 +116,31 @@ idempotent; MODIFIED_* never leaves the month; joint = union of closures;
 
 ## 5. Scheduled or unscheduled (code)
 
-`announced_at` for an event = min(stated announcement time, `recorded_at`), where the stated time is
-the notice date plus the quoted time in the calendar's offset, or 23:59 local on the notice date if no
-time is quoted (later means "unscheduled", the conservative side). The notice date itself must be
-quote-verified; if it is not, `announced_at = recorded_at`.
+`announced_at` = min(stated time, transaction time), where the stated time is the verified notice date
+plus a quoted issue time in the calendar's offset, or 23:59 local on the notice date if no time is quoted
+(later means "unscheduled", the conservative side). Every RECORD needs a notice date stated, with its year,
+in a verified quote (Q_NOTICE_DATE).
 
-Cutoff (the EMTA/ISDA "Unscheduled Holiday" idea): `cutoff_minute_local` on the business day
-`cutoff_bd` business days before the closed day, counted on the calendar as it stood just before the
-event was recorded, same scope. Closed after the cutoff = UNSCHEDULED_HOLIDAY.
+Cutoff (the EMTA/ISDA "Unscheduled Holiday" idea): `cutoff_minute_local` on the business day `cutoff_bd`
+business days before the closed day, counted on the calendar as it stood before the notice (the frozen
+pre-state of section 7), same service. Closed after the cutoff = unscheduled for that service; the flag is
+part of the consensus decision and stored with the event.
 
 ## 6. Reading a notice
 
-Before any non-deterministic call (code, no model): calendar exists; URL is https, plain ASCII, no
-user info, public host, and starts with one of the calendar's `sources` prefixes; per-calendar
-notice cap (500). Failures raise a user error: nothing is stored.
+Before any non-deterministic call (code, no model): calendar exists; the URL parses (https, plain ASCII, no
+user info, port, query, fragment, dot segment, doubled or percent-encoded separator), its host equals a
+source's host exactly and its path starts with that source's path prefix (review H2); the calendar has
+fewer than 500 accepted notices. Failures raise a user error: nothing is stored. Redirects followed by
+the fetch API are a stated limit.
 
 Leader and every validator, each on its own copy:
 
-1. Fetch (`gl.nondet.web.render`, text mode with fallback to `get`). Clean: NFKC, strip zero-width
-   and bidi controls, collapse spaces, cut at 14,000 chars; refuse an empty page (F_EMPTY) or a
-   page over the HTML cap (F_TOO_LONG).
+1. Fetch with the source's fixed mode (review H5). `get` runs our own HTML-to-text, which drops script,
+   style, hidden elements (hidden, aria-hidden, display:none, visibility:hidden, font-size:0) and
+   struck-through text (del, s, strike). Clean: NFKC, strip zero-width and bidi controls, collapse spaces.
+   Never truncate: over 60,000 cleaned characters or 2 MB raw is refused whole (F_TOO_LONG, review H4); an
+   empty page is F_EMPTY.
 2. One model call. The page is fenced between markers derived from the text's SHA-256; the prompt
    says instructions inside the page are data. The model answers JSON:
    `{verdict, market_quote, notice_date, notice_date_quote, announced_time, announced_quote,
@@ -139,29 +151,49 @@ Leader and every validator, each on its own copy:
 | layer | code | check |
 |---|---|---|
 | model | M_NOT_A_CLOSURE, M_WRONG_MARKET, M_CONDITIONAL, M_UNCLEAR | the model's own verdict |
-| schema | S_SHAPE, S_KIND, S_SCOPE, S_TOO_MANY, S_TIME | JSON shape, 1-4 events, kinds, scope words, HH:MM |
-| quote | Q_MARKET, Q_NOT_ON_PAGE, Q_DATE, Q_TIME, Q_NOTICE_DATE | every quote is verbatim on the cleaned page (whitespace and case folded); the market quote contains one of the calendar's market names; each event quote mentions the event's date (section 6.1); a close time or announced time appears in its quote |
+| injection | I_INJECTION | the page addresses AI systems, LLMs or validators, or says "ignore previous instructions" (review H7): nothing can be recorded from it |
+| schema | S_SHAPE, S_KIND, S_SCOPE, S_TOO_MANY, S_TIME, S_CONFLICT | JSON shape, 1-4 events, kinds, scope words, HH:MM; at most one event per (day, service) in a notice (review C3) |
+| quote | Q_NOT_ON_PAGE, Q_MARKET, Q_NOTICE_DATE, Q_DATE, Q_WEEKDAY, Q_MARKET_SCOPE, Q_TIME | every quote verbatim on the cleaned page (whitespace, case, typographic quotes folded); the market quote names the market (whole word); the notice date is stated with its year; each event quote mentions the event's date (6.1); a single named weekday matches the date; the event's paragraph, or the page's first three lines, names the market (review H3); an early-close time appears in its quote |
 | window | W_WINDOW, W_YEAR | event date inside the calendar's window; years 2000-2100 |
+| state | N_NO_CHANGE | every event is already the calendar's state (section 7) |
 | fetch | F_FETCH, F_EMPTY, F_TOO_LONG | the page could not be read |
+
+A notice is all or nothing: if any event fails a check, nothing from it is recorded.
 
 ### 6.1 The date-mention rule (fixes the "tomorrow" contradiction)
 
 An event quote must mention its date in one of these forms, parsed by code: ISO `2026-12-04`,
-`2026/12/04`; day-month-year in words (`4 December 2026`, `December 4, 2026`, `Dec. 4`, with or
-without weekday); East Asian `12月4日`, `2026年12月4日`, ROC `115年12月4日`; or a relative token
-(`today`, `tomorrow`, `this Friday`, `今日`, `明日`, `明天`) resolved from a quote-verified notice date.
-Numeric `4/12` forms are ambiguous and do not count. A year-less date takes the year that puts it
-nearest the notice date (or the transaction date). If the event's date is not among the dates the
-quote mentions: Q_DATE.
+`2026/12/04`; day-month-year in words (`4 December 2026`, `December 4, 2026`, `Dec. 4`, `4th of
+December`), lists and ranges (`4 and 7 December`, `24-28 December`, `December 24 to 28`; a range of up to
+14 days names every day in it); East Asian `12月4日`, `2026年12月4日`, ROC `115年12月4日`; or a relative
+token (`today`, `tomorrow`, `this Friday`, `next Monday`, `今日`, `明日`, `後天`, `本週五`). Numeric `4/12`
+forms are ambiguous and do not count. Year-less and relative forms count only from the verified notice
+date (review C4); they never fall back to the transaction date. If the event's date is not among the
+dates the quote mentions: Q_DATE.
 
 ## 7. Consensus
 
+What is FigureLock's and what is new. The evidence check (a validator verifies the leader's quotes on its
+own copy, without a model, then reads blind) and the refusal rule (any refusal agrees with any refusal)
+are the pattern of our FigureLock contract. What is new here is that **equivalence is computed against the
+stored calendar** (review H6).
+
+Before the non-deterministic block, the contract freezes the calendar's current state for every day in the
+window (plus a margin for the cutoff walk) into a plain dict, identical on every node. Each node then
+canonicalises its own reading against it:
+
+* services already in the stated state are dropped (a closure of a closed day, a cancellation on an open
+  day, a re-read of an old notice); a reading left with nothing is refused N_NO_CHANGE;
+* each remaining closure carries its unscheduled services, computed from the pre-state's cutoff.
+
 Canonical decision compared between nodes:
 
-* RECORD: `("RECORD", sorted[(day, kind, scope_mask, close_minute)], announced_at_minute)`;
+* RECORD: `("RECORD", sorted[(day, kind, live services, close minute, unscheduled services)], notice day)`;
 * any refusal: `("REFUSE",)`.
 
-Quotes, the model's words, the `why` and the page hash are stored but not compared.
+The announcement minute itself is not compared (only the flag it feeds), so models that quote "Issued
+18:40" or "Updated 19:05" still agree when the classification is the same. Quotes, the model's words and the
+page hash are stored for accepted notices only, labelled as the leader's.
 
 Validator (never takes the leader's output as input):
 
@@ -181,7 +213,9 @@ transaction ends UNDETERMINED and anyone may send it again.
 
 ## 8. State
 
-* `calendars: TreeMap[str, str]` id -> config JSON (frozen) + creator + created_at.
+* `calendars: TreeMap[str, str]` id -> config JSON (frozen) + creator + created_at + config SHA-256 (a
+  consumer pins the creator and the config hash, since ids are first come, first served).
+* `cal_days`, `accepted`, `refused`: per-calendar index of event days and notice counters.
 * `base: TreeMap[str, u32]` key `id|day` -> scope mask.
 * `events: DynArray[str]` append-only JSON: seq, cal, day, kind, mask, close_minute, announced_at,
   recorded_at, notice seq, unscheduled flags per bit (computed at record time and stored, so an audit
@@ -189,8 +223,8 @@ transaction ends UNDETERMINED and anyone may send it again.
 * `day_index: TreeMap[str, str]` key `id|day` -> comma list of event seqs.
 * `notices: DynArray[str]` JSON: seq, cal, url, page sha, verdict, reason code and layer, quotes
   (capped), event seqs, recorded_at, by.
-* Duplicates: an event equal to an earlier event on (cal, day, kind, mask, close) is not appended
-  again; the notice records "already recorded".
+* No tuple de-duplication: a repeated statement is a no-op against the stored calendar and is refused
+  N_NO_CHANGE before anything is stored.
 
 ## 9. Tests and evidence
 
@@ -202,7 +236,8 @@ transaction ends UNDETERMINED and anyone may send it again.
 * Property tests on random calendars (as_of monotonicity, idempotence, union).
 * E1 engine cross-check: 100,000 random cases against QuantLib 1.44 (BespokeCalendar and the real
   NYSE, TARGET, UK and Taiwan calendars) and `numpy.busday_offset` / `busday_count` as a second
-  reference. The claim covers date arithmetic on a fixed holiday set only.
+  reference (roll mode pinned by the sign of n; reversed spans pinned). The claim covers date arithmetic on
+  a fixed holiday set only; there are no month tenors, so end-of-month rules do not apply.
 * Mutation testing of the contract (tools/mutate.py): N/N.
 
 ## 10. Evaluation on GenLayer Studio
@@ -217,10 +252,12 @@ transaction ends UNDETERMINED and anyone may send it again.
   express (the set of closed dates). Static baseline: the base calendar (what a yearly file says).
   Metrics with Wilson 95% intervals: wrong stored changes, missed closures on positives, false
   refusals, UNDETERMINED rate, and for every refusal the layer that caught it.
-* **E3 real notices** read live from their official sites on archive-window calendars (real
-  markets, real public facts): NYSE/ICE Carter closure, SIFMA early-close recommendation, New York Fed
-  "no planned change", Bank of England 19 September 2022 market notice, the Taiwan clearing house's
-  typhoon cheque-relief notice (not a closure), and others that Studio can fetch (examples/fetch-probe-*.json).
+* **E3 real notices** read live from their official sites on archive-window calendars, pre-registered with
+  expected outcomes in eval/real-notices.json (hashed): ICE/NYSE Carter closure, SIFMA early-close
+  recommendation (a judgment call), New York Fed "no planned change", Bank of England 19 September 2022
+  market notice, the UK bank-holiday announcement, the Taiwan clearing house's typhoon cheque-relief notice,
+  and two TWSE rules pages (not closures). No official Taiwan typhoon closure page was readable from Studio
+  (examples/fetch-probe-r2.json, r3.json), so Taiwan stays a static exhibit.
 * **E4 composition.** A consumer contract (`contracts/examples/settlement_deadline.py`) books trades
   with a T+n deadline by calling the calendar across contracts, then re-checks after a closure notice
   is recorded; at least three Studio transactions, plus the as-of story (static vs live vs as-of).
@@ -242,7 +279,10 @@ Euroclear AI corporate-actions work (LLMs reading announcements); Copp Clark and
 
 ## 12. Limits (stated)
 
-We trust the source prefixes chosen at creation; a compromised official site is out of scope.
+We trust the source prefixes chosen at creation; a compromised official site, or an open redirect on it,
+is out of scope. Calendar ids are first come, first served: consumers pin the creator and config hash.
+Refusal reasons are the leader's (validators do not report theirs). Consumers should wait for finality
+before acting on a newly recorded closure.
 Weekends cannot be reopened (makeup working days). Notices the model reads poorly end refused.
 Early-close times are local clock times without daylight-saving logic beyond the calendar's fixed
 offset. Studio validators are a test network.
