@@ -1,0 +1,45 @@
+{
+ "tag": "pages1",
+ "started": "2026-12-05 21:21:27",
+ "runs": [
+  {
+   "url": "https://brilliantnodes.github.io/settlement-calendar/notices/n01.html",
+   "needle": "Calder",
+   "mode": "get",
+   "contract": "0xc92cFB0bC27c8F2089131d6936f9b3a33A51980b",
+   "deploy_tx": "0x3b33e0a5939c5ef237cb2974512023198b004ac1a4e2b43c45ea897f387614b5",
+   "tx": "0x44af83de749162e245a3b18666524194ae227e7150d0b1852c77392e636eb375",
+   "status": "ACCEPTED",
+   "result": {
+    "around": "",
+    "error": "",
+    "head": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"> <title>Depository closed on 11 December for system upgrade; trading continues</title> <style> body{margin:0;font-family:Georgia, 'Times New Roman', serif;color:#1b1f24;",
+    "length": 1908,
+    "needle_at": -1,
+    "ok": true,
+    "sha256": "8d70ca285fbda2263e036d9756532c377f1f0695a777a1f21c11fa2dba1e474a",
+    "status": 200
+   }
+  },
+  {
+   "url": "https://brilliantnodes.github.io/settlement-calendar/story/lcd-closure.html",
+   "needle": "Lunaria",
+   "mode": "get",
+   "contract": "0xa23F394DF544Fb16FE0876aE55D203850281C214",
+   "deploy_tx": "0xfa87814b4ae5586549090c47bd636d515174c58d10ddffa4f3be4495bdad9ef7",
+   "tx": "0x8efd74037c8b88308727e769deb8bee437ffb7c82aa0ba543e227fa3259f3c5c",
+   "status": "ACCEPTED",
+   "result": {
+    "around": "<!DOCTYPE html> <html lang=\"en\"><head><meta charset=\"utf-8\"><title>LCD notice 2026/41: settlement suspended on Tuesday 8 December 2026</title></head> <body> <header>Lunaria Central Depository (LCD)</header> <p><em>Fictional notice, for demonstration. Calder Bay, its institutions and this notice do not exist.</em></p> <h1>Settlement suspended on Tuesday 8 December 2026</h1> <p>Circular LCD/2026/41. Issued 5 December 2026, 21:30 (Port Meridian time).</p> <p>Following the storm-surge warning raised this evening, the Lunaria Central Depository (LCD) will not run any settlement cycle on Tuesday, 8 December 2026. Instructions due to settle that day will settle on",
+    "error": "",
+    "head": "<!DOCTYPE html> <html lang=\"en\"><head><meta charset=\"utf-8\"><title>LCD notice 2026/41: settlement suspended on Tuesday 8 December 2026</title></head> <body> <header>Lunaria Central Depository (LCD)</header> <p><em>Fictional notice, for demonstration. Calder Bay, its institutions and this notice do n",
+    "length": 918,
+    "needle_at": 165,
+    "ok": true,
+    "sha256": "816864996f7fa68407d477366fc6b302f73e7ee808aeb4e14f13574ff65e4ac9",
+    "status": 200
+   }
+  }
+ ],
+ "finished": "2026-12-05 21:21:41"
+}

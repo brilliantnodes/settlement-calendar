@@ -1,0 +1,44 @@
+{
+ "kind": "story",
+ "tag": "s1",
+ "code_sha256": "4a5497e8650c84b86e747984d9d11349dffc5e7f9697103920f8068c195db2c3",
+ "consumer_sha256": "d0da3670fa74f5a0c38fcf8e746627bf2ec295d7968778346c86ef3bf218f978",
+ "rows": [
+  {
+   "kind": "story",
+   "id": "calendar",
+   "step": "deploy",
+   "contract": "0xee281b157e5E4a16260693f60A7B770EA6D30f56",
+   "tx": "0x919bff36c449b613d934b934b1540881b5e30a6acd5f497517192650844738f7",
+   "status": "ACCEPTED"
+  },
+  {
+   "kind": "story",
+   "id": "calendar",
+   "step": "create",
+   "contract": "0xee281b157e5E4a16260693f60A7B770EA6D30f56",
+   "tx": "0x6c61338434cc8019a4f5d5f4d7d59a4e361999e0fcff8cb30ea104b55837f6fb",
+   "status": "ACCEPTED",
+   "execution": "SUCCESS",
+   "result": {
+    "base_holidays": 2,
+    "config_sha256": "9a4becab016aa9ebdb069758a309d2bc3a0a256faa21adca5d6247869ac761fe",
+    "created_at": "2026-12-05T21:51Z",
+    "id": "CALDERBAY"
+   },
+   "votes": {
+    "0x1B490819e040562a5fb40CD64B1c70D4419c38d1": "agree",
+    "0x22Eda431B7fBC1216baE3b077a78c973a8719c58": "idle",
+    "0x5744305308D62592B7De585e1999c4Ea51E03C29": "agree",
+    "0x5e880d85a70De78dDEf86236d57c42e73F560615": "idle",
+    "0x88E148Da14d45c5a5DD2DB25E776eBCBCe0Df539": "agree"
+   },
+   "at": "2026-12-05 21:51:45",
+   "decision": null,
+   "code": null,
+   "layer": null,
+   "events": []
+  }
+ ],
+ "started": "2026-12-05 21:51:27"
+}

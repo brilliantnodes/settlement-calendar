@@ -1,0 +1,136 @@
+{
+ "record": "story-s2.json",
+ "transactions_checked": 11,
+ "contracts_checked": 2,
+ "all_match": true,
+ "mismatches": [],
+ "rows": [
+  {
+   "kind": "story",
+   "id": "calendar",
+   "step": "deploy",
+   "tx": "0xeba881316ea57077dc1f759bf4ad70053d2dc42945c240a2f6bb00ec888330b1",
+   "contract": "0x16Bf5d068985828Ea10c2eBF754fD9289a741824",
+   "status": "FINALIZED",
+   "code_matches": true,
+   "match": true
+  },
+  {
+   "kind": "story",
+   "id": "calendar",
+   "step": "create",
+   "tx": "0x9228a656c551d9a16365d4d0b91c4408e71780d854265e48c3b48b285a2b4ce1",
+   "contract": "0x16Bf5d068985828Ea10c2eBF754fD9289a741824",
+   "status": "FINALIZED",
+   "execution": "SUCCESS",
+   "result_matches": true,
+   "code_matches": true,
+   "match": true
+  },
+  {
+   "kind": "story",
+   "id": "desk",
+   "step": "deploy",
+   "tx": "0x686a1ea6a581931522bf5580c8ba60c791f87a18bc3eae06b6a75b9ec3980a01",
+   "contract": "0x5FD96ce0c130B58b8b26B3EAE6F0F45C969386B9",
+   "status": "FINALIZED",
+   "code_matches": true,
+   "match": true
+  },
+  {
+   "kind": "story",
+   "id": "book",
+   "step": "book",
+   "tx": "0x6e640900963cc948f441e7b88a4fecf0adc4105c41120c680754a31571664c0b",
+   "contract": "0x5FD96ce0c130B58b8b26B3EAE6F0F45C969386B9",
+   "status": "FINALIZED",
+   "execution": "SUCCESS",
+   "result_matches": true,
+   "code_matches": true,
+   "match": true
+  },
+  {
+   "kind": "story",
+   "id": "book",
+   "step": "book",
+   "tx": "0x9bad5f0a57946af87363380c4948ad0f5eb0ede29a280865acb9fa54174a7d7d",
+   "contract": "0x5FD96ce0c130B58b8b26B3EAE6F0F45C969386B9",
+   "status": "FINALIZED",
+   "execution": "SUCCESS",
+   "result_matches": true,
+   "code_matches": true,
+   "match": true
+  },
+  {
+   "kind": "story",
+   "id": "notice",
+   "step": "read_notice",
+   "tx": "0x40005d53c2be287fa8c79fe5af0a6821a52b4c23303ae1516a6c178073c1b2f9",
+   "contract": "0x16Bf5d068985828Ea10c2eBF754fD9289a741824",
+   "status": "FINALIZED",
+   "execution": "SUCCESS",
+   "result_matches": true,
+   "code_matches": true,
+   "match": true
+  },
+  {
+   "kind": "story",
+   "id": "recheck",
+   "step": "recheck",
+   "tx": "0x916244f949c21f50beb9d448684a2e9120fb2200620a190bdc34061d55902a5e",
+   "contract": "0x5FD96ce0c130B58b8b26B3EAE6F0F45C969386B9",
+   "status": "FINALIZED",
+   "execution": "SUCCESS",
+   "result_matches": true,
+   "code_matches": true,
+   "match": true
+  },
+  {
+   "kind": "story",
+   "id": "recheck",
+   "step": "recheck",
+   "tx": "0x42096eed423a729381af9ab4a43319c6eba5497ff8c6e24b578335ec29a3a32d",
+   "contract": "0x5FD96ce0c130B58b8b26B3EAE6F0F45C969386B9",
+   "status": "FINALIZED",
+   "execution": "SUCCESS",
+   "result_matches": true,
+   "code_matches": true,
+   "match": true
+  },
+  {
+   "kind": "story",
+   "id": "notice",
+   "step": "read_notice",
+   "tx": "0x2cd5fec22cc6be95afdc8553c221339105cf1908f114c64482f6e2e65b7cf2f9",
+   "contract": "0x16Bf5d068985828Ea10c2eBF754fD9289a741824",
+   "status": "FINALIZED",
+   "execution": "ERROR",
+   "code_matches": true,
+   "match": true
+  },
+  {
+   "kind": "story",
+   "id": "notice",
+   "step": "read_notice",
+   "tx": "0x18f6dc3cc92b64984e6f81423d32542637f4a0937e2df3cfec92a30506581bf3",
+   "contract": "0x16Bf5d068985828Ea10c2eBF754fD9289a741824",
+   "status": "ACCEPTED",
+   "execution": "SUCCESS",
+   "result_matches": true,
+   "code_matches": true,
+   "match": true
+  },
+  {
+   "kind": "story",
+   "id": "confirm",
+   "step": "confirm",
+   "tx": "0x81db37969c91ee904f64f05969512bbbae96432d4e62a8ba19fc0174ee28c004",
+   "contract": "0x5FD96ce0c130B58b8b26B3EAE6F0F45C969386B9",
+   "status": "ACCEPTED",
+   "execution": "SUCCESS",
+   "result_matches": true,
+   "code_matches": true,
+   "match": true
+  }
+ ]
+}

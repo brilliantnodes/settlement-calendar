@@ -219,7 +219,7 @@ function leaderAnswer(tx) {
   } catch {}
   return null;
 }
-const EXPLAIN = { OK: "recorded", N_NO_CHANGE: "refused: the calendar already says this (no change)", M_WRONG_MARKET: "refused: another market's notice", Q_MARKET: "refused: the market is not named", Q_MARKET_SCOPE: "refused: the closure's paragraph does not name this market", M_NOT_A_CLOSURE: "refused: not a closure", M_CONDITIONAL: "refused: conditional", I_INJECTION: "refused: the page addresses AI systems" };
+const EXPLAIN = { OK: "recorded", N_NO_CHANGE: "refused: the calendar already says this (no change)", N_SUPERSEDED: "refused: an older statement than the one in force (superseded)", M_WRONG_MARKET: "refused: another market's notice", Q_MARKET: "refused: the market is not named", Q_MARKET_SCOPE: "refused: the closure's paragraph does not name this market", M_NOT_A_CLOSURE: "refused: not a closure", M_CONDITIONAL: "refused: conditional", I_INJECTION: "refused: the page addresses AI systems" };
 let busy = false;
 async function send(functionName, args, what) {
   if (busy) return null; if (!ADDRESS) { err("The try contract is not live yet."); return null; } if (!me) { err("Create the account first."); return null; }

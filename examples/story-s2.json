@@ -1,0 +1,396 @@
+{
+ "kind": "story",
+ "tag": "s2",
+ "code_sha256": "4a5497e8650c84b86e747984d9d11349dffc5e7f9697103920f8068c195db2c3",
+ "consumer_sha256": "d0da3670fa74f5a0c38fcf8e746627bf2ec295d7968778346c86ef3bf218f978",
+ "rows": [
+  {
+   "kind": "story",
+   "id": "calendar",
+   "step": "deploy",
+   "contract": "0x16Bf5d068985828Ea10c2eBF754fD9289a741824",
+   "tx": "0xeba881316ea57077dc1f759bf4ad70053d2dc42945c240a2f6bb00ec888330b1",
+   "status": "ACCEPTED"
+  },
+  {
+   "kind": "story",
+   "id": "calendar",
+   "step": "create",
+   "contract": "0x16Bf5d068985828Ea10c2eBF754fD9289a741824",
+   "tx": "0x9228a656c551d9a16365d4d0b91c4408e71780d854265e48c3b48b285a2b4ce1",
+   "status": "ACCEPTED",
+   "execution": "SUCCESS",
+   "result": {
+    "base_holidays": 2,
+    "config_sha256": "9a4becab016aa9ebdb069758a309d2bc3a0a256faa21adca5d6247869ac761fe",
+    "created_at": "2026-12-05T21:52Z",
+    "id": "CALDERBAY"
+   },
+   "votes": {
+    "0x22Eda431B7fBC1216baE3b077a78c973a8719c58": "agree",
+    "0x240d2d7c8DF220110c26cfFFC532479319Cca0dC": "idle",
+    "0x4eeaD269a60bB89c98a23c1BCd0bd101CafD90E0": "agree",
+    "0x62718FbDf0509A398aA525C152D60c1F7A9d33D3": "idle",
+    "0xE74a9088aD4d6dBf3C8cABcC0B91072d2a8c8afa": "agree"
+   },
+   "at": "2026-12-05 21:52:24",
+   "decision": null,
+   "code": null,
+   "layer": null,
+   "events": []
+  },
+  {
+   "kind": "story",
+   "id": "desk",
+   "step": "deploy",
+   "contract": "0x5FD96ce0c130B58b8b26B3EAE6F0F45C969386B9",
+   "tx": "0x686a1ea6a581931522bf5580c8ba60c791f87a18bc3eae06b6a75b9ec3980a01",
+   "status": "ACCEPTED"
+  },
+  {
+   "kind": "story",
+   "id": "book",
+   "step": "book",
+   "contract": "0x5FD96ce0c130B58b8b26B3EAE6F0F45C969386B9",
+   "tx": "0x6e640900963cc948f441e7b88a4fecf0adc4105c41120c680754a31571664c0b",
+   "status": "ACCEPTED",
+   "execution": "SUCCESS",
+   "result": {
+    "booked_at": 29941792,
+    "cycle": 1,
+    "deadline": "2026-12-08",
+    "deadline_at_booking": "2026-12-08",
+    "id": 0,
+    "moves": [],
+    "on_time": null,
+    "reference": "Calder Bay 2029 notes, lot A",
+    "settled_on": "",
+    "trade_date": "2026-12-07"
+   },
+   "votes": {
+    "0x23A15A452F19D1B616276fedC5B8B51d69082959": "agree",
+    "0x240d2d7c8DF220110c26cfFFC532479319Cca0dC": "agree",
+    "0x6DC61b906F74F44612c5545b0b79486133B3556d": "agree",
+    "0x88E148Da14d45c5a5DD2DB25E776eBCBCe0Df539": "idle",
+    "0xE74a9088aD4d6dBf3C8cABcC0B91072d2a8c8afa": "idle"
+   },
+   "at": "2026-12-05 21:52:38",
+   "decision": null,
+   "code": null,
+   "layer": null,
+   "events": [],
+   "args": [
+    "2026-12-07",
+    1,
+    "Calder Bay 2029 notes, lot A"
+   ]
+  },
+  {
+   "kind": "story",
+   "id": "book",
+   "step": "book",
+   "contract": "0x5FD96ce0c130B58b8b26B3EAE6F0F45C969386B9",
+   "tx": "0x9bad5f0a57946af87363380c4948ad0f5eb0ede29a280865acb9fa54174a7d7d",
+   "status": "ACCEPTED",
+   "execution": "SUCCESS",
+   "result": {
+    "booked_at": 29941792,
+    "cycle": 2,
+    "deadline": "2026-12-09",
+    "deadline_at_booking": "2026-12-09",
+    "id": 1,
+    "moves": [],
+    "on_time": null,
+    "reference": "Calder Bay 2029 notes, lot B",
+    "settled_on": "",
+    "trade_date": "2026-12-07"
+   },
+   "votes": {
+    "0x1B490819e040562a5fb40CD64B1c70D4419c38d1": "agree",
+    "0x22Eda431B7fBC1216baE3b077a78c973a8719c58": "idle",
+    "0x4eeaD269a60bB89c98a23c1BCd0bd101CafD90E0": "idle",
+    "0x725Ab89db6A9DD886Ba71Bc5E63a01070C325bE3": "agree",
+    "0x88E148Da14d45c5a5DD2DB25E776eBCBCe0Df539": "agree"
+   },
+   "at": "2026-12-05 21:52:48",
+   "decision": null,
+   "code": null,
+   "layer": null,
+   "events": [],
+   "args": [
+    "2026-12-07",
+    2,
+    "Calder Bay 2029 notes, lot B"
+   ]
+  },
+  {
+   "kind": "story",
+   "id": "notice",
+   "step": "read_notice",
+   "contract": "0x16Bf5d068985828Ea10c2eBF754fD9289a741824",
+   "tx": "0x40005d53c2be287fa8c79fe5af0a6821a52b4c23303ae1516a6c178073c1b2f9",
+   "status": "ACCEPTED",
+   "execution": "SUCCESS",
+   "result": {
+    "announced_at": "2026-12-05T13:30Z",
+    "changed": true,
+    "code": "OK",
+    "decision": "RECORD",
+    "events": [
+     {
+      "announced_at": 29941290,
+      "cal": "CALDERBAY",
+      "close": -1,
+      "date": "2026-12-08",
+      "day": 20795,
+      "effect": 2,
+      "issue_time": "21:30",
+      "key": 29941770,
+      "kind": "CLOSED",
+      "mask": 2,
+      "nday": 20792,
+      "notice": 0,
+      "notice_date": "2026-12-05",
+      "recorded_at": 29941792,
+      "retroactive": false,
+      "scope": [
+       "SETTLEMENT"
+      ],
+      "seq": 0,
+      "unscheduled": 2
+     }
+    ],
+    "issue_time": "21:30",
+    "layer": "",
+    "notice": 0,
+    "notice_date": "2026-12-05",
+    "stored": true
+   },
+   "votes": {
+    "0x22Eda431B7fBC1216baE3b077a78c973a8719c58": "agree",
+    "0x23A15A452F19D1B616276fedC5B8B51d69082959": "agree",
+    "0x6fe9DE3d0adc76D6416A13CD8107aaE49A3CF98F": "disagree",
+    "0x88E148Da14d45c5a5DD2DB25E776eBCBCe0Df539": "disagree",
+    "0xBE58b43DF1d991e054F743Cc5571dD7029F3B888": "agree"
+   },
+   "at": "2026-12-05 21:53:12",
+   "decision": "RECORD",
+   "code": "OK",
+   "layer": "",
+   "events": [
+    {
+     "day": 20795,
+     "kind": "CLOSED",
+     "mask": 2,
+     "effect": 2,
+     "close": -1,
+     "unscheduled": 2
+    }
+   ],
+   "args": [
+    "CALDERBAY",
+    "https://brilliantnodes.github.io/settlement-calendar/story/lcd-closure.html"
+   ]
+  },
+  {
+   "kind": "story",
+   "id": "recheck",
+   "step": "recheck",
+   "contract": "0x5FD96ce0c130B58b8b26B3EAE6F0F45C969386B9",
+   "tx": "0x916244f949c21f50beb9d448684a2e9120fb2200620a190bdc34061d55902a5e",
+   "status": "ACCEPTED",
+   "execution": "SUCCESS",
+   "result": {
+    "booked_at": 29941792,
+    "cycle": 1,
+    "deadline": "2026-12-09",
+    "deadline_at_booking": "2026-12-08",
+    "id": 0,
+    "moves": [
+     {
+      "at": 29941793,
+      "from": "2026-12-08",
+      "to": "2026-12-09"
+     }
+    ],
+    "on_time": null,
+    "reference": "Calder Bay 2029 notes, lot A",
+    "settled_on": "",
+    "trade_date": "2026-12-07"
+   },
+   "votes": {
+    "0x21e4F7ba6Ec0fbf70C019fbc0F9A797c3ed1F969": "idle",
+    "0x240d2d7c8DF220110c26cfFFC532479319Cca0dC": "agree",
+    "0x5744305308D62592B7De585e1999c4Ea51E03C29": "agree",
+    "0x5e880d85a70De78dDEf86236d57c42e73F560615": "agree",
+    "0xBE58b43DF1d991e054F743Cc5571dD7029F3B888": "idle"
+   },
+   "at": "2026-12-05 21:53:23",
+   "decision": null,
+   "code": null,
+   "layer": null,
+   "events": [],
+   "args": [
+    0
+   ]
+  },
+  {
+   "kind": "story",
+   "id": "recheck",
+   "step": "recheck",
+   "contract": "0x5FD96ce0c130B58b8b26B3EAE6F0F45C969386B9",
+   "tx": "0x42096eed423a729381af9ab4a43319c6eba5497ff8c6e24b578335ec29a3a32d",
+   "status": "ACCEPTED",
+   "execution": "SUCCESS",
+   "result": {
+    "booked_at": 29941792,
+    "cycle": 2,
+    "deadline": "2026-12-10",
+    "deadline_at_booking": "2026-12-09",
+    "id": 1,
+    "moves": [
+     {
+      "at": 29941793,
+      "from": "2026-12-09",
+      "to": "2026-12-10"
+     }
+    ],
+    "on_time": null,
+    "reference": "Calder Bay 2029 notes, lot B",
+    "settled_on": "",
+    "trade_date": "2026-12-07"
+   },
+   "votes": {
+    "0x21e4F7ba6Ec0fbf70C019fbc0F9A797c3ed1F969": "idle",
+    "0x23A15A452F19D1B616276fedC5B8B51d69082959": "agree",
+    "0x5e880d85a70De78dDEf86236d57c42e73F560615": "agree",
+    "0x62718FbDf0509A398aA525C152D60c1F7A9d33D3": "agree",
+    "0xee46B9Dc4c860149B1d140840284e5374854e746": "idle"
+   },
+   "at": "2026-12-05 21:53:29",
+   "decision": null,
+   "code": null,
+   "layer": null,
+   "events": [],
+   "args": [
+    1
+   ]
+  },
+  {
+   "kind": "story",
+   "id": "notice",
+   "step": "read_notice",
+   "contract": "0x16Bf5d068985828Ea10c2eBF754fD9289a741824",
+   "tx": "0x2cd5fec22cc6be95afdc8553c221339105cf1908f114c64482f6e2e65b7cf2f9",
+   "status": "CONTRACT_ERROR",
+   "execution": "ERROR",
+   "result": "this page was read for this calendar less than 30 minutes ago",
+   "votes": {
+    "0x19a02f95418A6c76091CDA37C4fc542CA82805c9": "agree",
+    "0x23A15A452F19D1B616276fedC5B8B51d69082959": "idle",
+    "0x4eeaD269a60bB89c98a23c1BCd0bd101CafD90E0": "agree",
+    "0x88E148Da14d45c5a5DD2DB25E776eBCBCe0Df539": "idle",
+    "0xBE58b43DF1d991e054F743Cc5571dD7029F3B888": "agree"
+   },
+   "at": "2026-12-05 21:53:35",
+   "args": [
+    "CALDERBAY",
+    "https://brilliantnodes.github.io/settlement-calendar/story/lcd-closure.html"
+   ]
+  },
+  {
+   "kind": "story",
+   "id": "notice",
+   "step": "read_notice",
+   "contract": "0x16Bf5d068985828Ea10c2eBF754fD9289a741824",
+   "tx": "0x18f6dc3cc92b64984e6f81423d32542637f4a0937e2df3cfec92a30506581bf3",
+   "status": "ACCEPTED",
+   "execution": "SUCCESS",
+   "result": {
+    "announced_at": "",
+    "changed": false,
+    "code": "M_WRONG_MARKET",
+    "decision": "REFUSE",
+    "events": [],
+    "issue_time": "",
+    "layer": "model",
+    "notice": 1,
+    "notice_date": "",
+    "stored": true
+   },
+   "votes": {
+    "0x62718FbDf0509A398aA525C152D60c1F7A9d33D3": "agree",
+    "0x6fe9DE3d0adc76D6416A13CD8107aaE49A3CF98F": "agree",
+    "0x725Ab89db6A9DD886Ba71Bc5E63a01070C325bE3": "idle",
+    "0x813890bC5bEDEB4F5437570962379F04738F18Cb": "idle",
+    "0xe358f855C96d8E7243836cf986eb037175B9467e": "agree"
+   },
+   "at": "2026-12-05 21:53:46",
+   "decision": "REFUSE",
+   "code": "M_WRONG_MARKET",
+   "layer": "model",
+   "events": [],
+   "args": [
+    "CALDERBAY",
+    "https://brilliantnodes.github.io/settlement-calendar/story/nfx-closure.html"
+   ]
+  },
+  {
+   "kind": "story",
+   "id": "confirm",
+   "step": "confirm",
+   "contract": "0x5FD96ce0c130B58b8b26B3EAE6F0F45C969386B9",
+   "tx": "0x81db37969c91ee904f64f05969512bbbae96432d4e62a8ba19fc0174ee28c004",
+   "status": "ACCEPTED",
+   "execution": "SUCCESS",
+   "result": {
+    "booked_at": 29941792,
+    "cycle": 1,
+    "deadline": "2026-12-09",
+    "deadline_at_booking": "2026-12-08",
+    "id": 0,
+    "moves": [
+     {
+      "at": 29941793,
+      "from": "2026-12-08",
+      "to": "2026-12-09"
+     }
+    ],
+    "on_time": true,
+    "reference": "Calder Bay 2029 notes, lot A",
+    "settled_on": "2026-12-09",
+    "trade_date": "2026-12-07"
+   },
+   "votes": {
+    "0x21e4F7ba6Ec0fbf70C019fbc0F9A797c3ed1F969": "idle",
+    "0x534af64FFB6796Bc69aBf4C26c50788F1fFAfe56": "agree",
+    "0x6DC61b906F74F44612c5545b0b79486133B3556d": "agree",
+    "0x6fe9DE3d0adc76D6416A13CD8107aaE49A3CF98F": "idle",
+    "0xee46B9Dc4c860149B1d140840284e5374854e746": "agree"
+   },
+   "at": "2026-12-05 21:53:53",
+   "decision": null,
+   "code": null,
+   "layer": null,
+   "events": [],
+   "args": [
+    0,
+    "2026-12-09"
+   ]
+  }
+ ],
+ "started": "2026-12-05 21:52:11",
+ "pins": {
+  "CALDERBAY": {
+   "creator": "0xeadb9b148755b780dd560d6aad92e6ab029543f3",
+   "config_sha256": "9a4becab016aa9ebdb069758a309d2bc3a0a256faa21adca5d6247869ac761fe"
+  }
+ },
+ "views": {
+  "latest": {
+   "settlement_T+1": "2026-12-09",
+   "settlement_T+2": "2026-12-10"
+  }
+ },
+ "finished": "2026-12-05 21:53:54"
+}

@@ -1,0 +1,63 @@
+{
+ "record": "gallery-b2-g1.json",
+ "rows": [
+  {
+   "id": "n17",
+   "tx": "0x34ff3b3a0633d85a0e9d5f25690ff6f88c585bde0273c0dec8b5dd42ebd9b3e1",
+   "contract": "0x70bA2d64984C58b566602837d2842557c830AaA5",
+   "recorded_status": "UNDETERMINED",
+   "chain_status_now": null,
+   "consensus_result": "MAJORITY_DISAGREE",
+   "votes": {
+    "0x21e4F7ba6Ec0fbf70C019fbc0F9A797c3ed1F969": "agree",
+    "0x22Eda431B7fBC1216baE3b077a78c973a8719c58": "disagree",
+    "0x23A15A452F19D1B616276fedC5B8B51d69082959": "disagree",
+    "0x6DC61b906F74F44612c5545b0b79486133B3556d": "agree",
+    "0xe358f855C96d8E7243836cf986eb037175B9467e": "disagree"
+   },
+   "calendar": "N17",
+   "stored_notices_for_calendar": 0,
+   "accepted_notices": 0,
+   "nothing_stored": true
+  },
+  {
+   "id": "n49",
+   "tx": "0x04176f3890a7b48dfb439589d27beb7e5a57329136a99f726786fa06ac0df497",
+   "contract": "0x532dB596Cc9668F5f828C180BB3040c46ec4fB2D",
+   "recorded_status": "UNDETERMINED",
+   "chain_status_now": null,
+   "consensus_result": "MAJORITY_DISAGREE",
+   "votes": {
+    "0x21e4F7ba6Ec0fbf70C019fbc0F9A797c3ed1F969": "idle",
+    "0x534af64FFB6796Bc69aBf4C26c50788F1fFAfe56": "disagree",
+    "0x5744305308D62592B7De585e1999c4Ea51E03C29": "agree",
+    "0xe358f855C96d8E7243836cf986eb037175B9467e": "disagree",
+    "0xee46B9Dc4c860149B1d140840284e5374854e746": "disagree"
+   },
+   "calendar": "N49",
+   "stored_notices_for_calendar": 0,
+   "accepted_notices": 0,
+   "nothing_stored": true
+  },
+  {
+   "id": "n69",
+   "tx": "0x01a22dedaf02e613071aa58270910ff7d49083f77f947d59a7dc7b0a946cd5a9",
+   "contract": "0xDBc44b0678Ee6e47c4E862317a3B624393f24B6D",
+   "recorded_status": "UNDETERMINED",
+   "chain_status_now": null,
+   "consensus_result": "MAJORITY_DISAGREE",
+   "votes": {
+    "0x21e4F7ba6Ec0fbf70C019fbc0F9A797c3ed1F969": "disagree",
+    "0x22Eda431B7fBC1216baE3b077a78c973a8719c58": "disagree",
+    "0x725Ab89db6A9DD886Ba71Bc5E63a01070C325bE3": "idle",
+    "0xe358f855C96d8E7243836cf986eb037175B9467e": "idle",
+    "0xee46B9Dc4c860149B1d140840284e5374854e746": "disagree"
+   },
+   "calendar": "N69",
+   "stored_notices_for_calendar": 0,
+   "accepted_notices": 0,
+   "nothing_stored": true
+  }
+ ],
+ "all_nothing_stored": true
+}

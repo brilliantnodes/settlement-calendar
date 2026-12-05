@@ -113,20 +113,60 @@ closure. The example consumer does all three.
   page was readable from Studio ([probe r2](examples/fetch-probe-r2.json), [r3](examples/fetch-probe-r3.json)), so Taiwan
   stays a static exhibit ([examples/static-exhibit.json](examples/static-exhibit.json), from
   [tools/static_exhibit.py](tools/static_exhibit.py)).
-* **Blind trap gallery:** 72 fictional notices (12 kinds x 6) written by a separate agent from
-  [eval/TAXONOMY.md](eval/TAXONOMY.md) without seeing the prompt or the code, labelled independently by a second agent
-  (agreement on every scored field), frozen and hashed ([eval/FROZEN.json](eval/FROZEN.json)); scorer and hypotheses
-  committed first ([eval/PREREG.md](eval/PREREG.md)); the gallery contracts are pinned by SHA-256 in PREREG amendment 1
-  and the pre-registration hash is anchored on Studio ([eval/ANCHOR.json](eval/ANCHOR.json)) before any gallery
-  transaction. The notices were swept into the same commit as the engine rewrite; REVIEWS.md says plainly who saw
-  what, and when. Studio runs pending (they must run before 23 December 2026, when the window starts refusing the
-  earliest events).
+* **Blind trap gallery, run on Studio on 5 December 2026 (21:21-21:48 UTC).** 72 fictional notices (12 kinds x 6) written
+  by a separate agent from [eval/TAXONOMY.md](eval/TAXONOMY.md) without seeing the prompt or the code, labelled
+  independently by a second agent (agreement on every scored field), frozen and hashed
+  ([eval/FROZEN.json](eval/FROZEN.json)); scorer and hypotheses committed first ([eval/PREREG.md](eval/PREREG.md)); the
+  gallery contracts pinned by SHA-256 in PREREG amendment 1 and the pre-registration hash anchored on Studio
+  ([eval/ANCHOR.json](eval/ANCHOR.json)) before the first gallery transaction. The notices were swept into the same
+  commit as the engine rewrite; REVIEWS.md says plainly who saw what, and when. One Studio run per notice per arm, as
+  pre-registered:
+
+  | arm | correct | missed | wrong (95% upper bound) |
+  |---|---|---|---|
+  | **Settlement Calendar** | 55 of 72 | 17 | **0** (5.1%) |
+  | B2: same contract, consensus by the SDK's comparative principle | 56 of 72 | 16 | 0 (5.1%) |
+  | Static yearly calendar (computed, no run) | 26 of 72 | 46 | 0 |
+
+  H1 (SC at most 1 wrong in 72) holds: 0 wrong. H2 (B2 at least as many wrong as SC) holds only trivially, 0 against 0,
+  so **the run shows no difference between the two consensus modes**: in both arms the code checks, not the
+  comparison mode, stopped every wrong change. The cost is coverage: SC recorded 29 of the 46 notices that announce a
+  change (63%); B2 30 of 46. Of SC's 17 misses, 13 were the quote check (12 a date or time it could not confirm in
+  the event's own quote; the blind author was told to write dates in any realistic style, such as ranges,
+  weekday-only references and slash dates; 1 a quote not found on the page), 1 the injection tripwire on a notice whose embedded AI
+  instruction it rightly flagged but whose real closure was then lost too, 1 a notice with more events than the
+  per-notice limit, and 2 transactions that ended without a majority (nothing stored). No negative notice (another
+  market, conditional, stays-open, old) changed the calendar in either arm. Records: [SC](examples/gallery-sc-g1.json)
+  ([scored rows](examples/gallery-sc-g1-reads.json)), [B2](examples/gallery-b2-g1.json)
+  ([scored rows](examples/gallery-b2-g1-reads.json)), [scores](examples/gallery-score.json). The frozen scorer reads
+  one row per notice, so [tools/gallery_reads.py](tools/gallery_reads.py) extracts the read rows; the scorer itself is
+  unchanged (its hash is the anchored one).
+
+  **Chain check:** every transaction re-read from Studio, 156 of 156 per arm, and all 12 contracts per arm byte for
+  byte the pinned files ([SC check](examples/gallery-sc-g1-check.json), [B2 check](examples/gallery-b2-g1-check.json)).
+  tools/verify.py flags 2 (SC) and 3 (B2) status mismatches: transactions recorded as UNDETERMINED that Studio now
+  labels FINALIZED. Their result and code match; their consensus result is MAJORITY_DISAGREE (the validators
+  rejected the leader's reading) and their calendars hold no stored notice
+  ([SC](examples/gallery-sc-g1-undetermined.json), [B2](examples/gallery-b2-g1-undetermined.json), from
+  [tools/check_undetermined.py](tools/check_undetermined.py)).
+* **Composition story on Studio** ([examples/story-s2.json](examples/story-s2.json), checked 11 of 11 transactions and
+  2 of 2 contracts against the chain: [check](examples/story-s2-check.json)). A desk contract pinned to the calendar
+  booked two trades for 7 December 2026 (T+1 due 8 Dec, T+2 due 9 Dec). Validators recorded the depository's notice
+  closing settlement on 8 December; the desk's re-checks, calling the calendar across contracts, moved the deadlines
+  to 9 and 10 December; reading the same page again within 30 minutes was refused by the contract; another exchange's
+  notice on the same site was refused as another market; the trade was confirmed on time. A first attempt (s1) failed
+  at the desk's deployment because the run script did not yet pass the calendar pins the audit added; the script was
+  fixed and the story run again (the s1 record is kept).
+* **Try contract:** [0x0d3a8105b112E6D39F25f09cb6540a299F1E0537](https://explorer-studio.genlayer.com/address/0x0d3a8105b112E6D39F25f09cb6540a299F1E0537)
+  on Studio, the final contract (SHA-256 4a5497e8…, [examples/try-contract.json](examples/try-contract.json)); the
+  results page creates your own copy of the story calendar on it with temporary Studio accounts.
 * **Date engine:** 100,000 random cases, 163,634 checks against QuantLib 1.44 and numpy (random holiday sets and the real
   NYSE, TARGET, UK and Taiwan calendars, joint calendars, four rolling conventions, T+n, business days between): **0
   mismatches** ([examples/crosscheck.json](examples/crosscheck.json)). The claim covers arithmetic on fixed holiday sets.
-* **Tests:** direct-mode tests with genlayer-test (lying leaders, invented quotes, validators that see a changed page or
+* **Tests:** 510 direct-mode tests with genlayer-test (lying leaders, invented quotes, validators that see a changed page or
   read it differently, injected and hidden text, every refusal path, the as-of fold, the cross-contract consumer), and
-  a mutation run ([examples/mutation-result.txt](examples/mutation-result.txt)).
+  a mutation run on the final contract and consumer: 136 of 136 mutants caught
+  ([examples/mutation-result.txt](examples/mutation-result.txt)).
 <!-- RESULTS:END -->
 
 ## Run it

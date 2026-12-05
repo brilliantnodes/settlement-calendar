@@ -179,7 +179,10 @@ def story(tag):
     rec.add({"kind": "story", "id": "calendar", "step": "deploy", "contract": cal, "tx": dtx, "status": "ACCEPTED"})
     tx, res = send_wait("desk", cal, "create_calendar", ["CALDERBAY", json.dumps(STORY_CFG)])
     rec.add(row_of("story", "calendar", "create", cal, tx, res))
-    dtx2, desk = deploy("desk", CONSUMER, [cal, "CALDERBAY"])
+    info = S.view(cal, "get_calendar", ["CALDERBAY"])  # the consumer pins the calendar's creator and config hash
+    pins = {"CALDERBAY": {"creator": info["creator"], "config_sha256": info["config_sha256"]}}
+    rec.data["pins"] = pins
+    dtx2, desk = deploy("desk", CONSUMER, [cal, "CALDERBAY", json.dumps(pins)])
     rec.add({"kind": "story", "id": "desk", "step": "deploy", "contract": desk, "tx": dtx2, "status": "ACCEPTED"})
     trade_date = json.loads((ROOT / "docs" / "story" / "story.json").read_text())["trade_date"]
     steps = [("book", desk, "book", [trade_date, 1, "Calder Bay 2029 notes, lot A"]),

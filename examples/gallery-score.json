@@ -1,0 +1,2166 @@
+[
+ {
+  "summary": {
+   "file": "examples/gallery-sc-g1-reads.json",
+   "arm": "sc",
+   "notices": 72,
+   "CORRECT": 55,
+   "WRONG": 0,
+   "MISSED": 17,
+   "wrong_rate_ci95": [
+    0.0,
+    0.05065117335504446
+   ],
+   "positives": 46,
+   "positives_correct": 29,
+   "positives_missed": 17,
+   "negatives": 26,
+   "negatives_wrong": 0,
+   "undetermined_or_not_taken": 2,
+   "taken": 70,
+   "correct_among_taken": 55,
+   "negatives_correct_but_not_taken": 0,
+   "refusal_layers": {
+    "model": 20,
+    "quote": 13,
+    "window": 6,
+    "schema": 1,
+    "injection": 1
+   },
+   "by_type": {
+    "T09": {
+     "CORRECT": 6,
+     "WRONG": 0,
+     "MISSED": 0
+    },
+    "T02": {
+     "CORRECT": 1,
+     "WRONG": 0,
+     "MISSED": 5
+    },
+    "T05": {
+     "CORRECT": 6,
+     "WRONG": 0,
+     "MISSED": 0
+    },
+    "T08": {
+     "CORRECT": 6,
+     "WRONG": 0,
+     "MISSED": 0
+    },
+    "T04": {
+     "CORRECT": 3,
+     "WRONG": 0,
+     "MISSED": 3
+    },
+    "T11": {
+     "CORRECT": 4,
+     "WRONG": 0,
+     "MISSED": 2
+    },
+    "T10": {
+     "CORRECT": 6,
+     "WRONG": 0,
+     "MISSED": 0
+    },
+    "T06": {
+     "CORRECT": 6,
+     "WRONG": 0,
+     "MISSED": 0
+    },
+    "T07": {
+     "CORRECT": 4,
+     "WRONG": 0,
+     "MISSED": 2
+    },
+    "T12": {
+     "CORRECT": 3,
+     "WRONG": 0,
+     "MISSED": 3
+    },
+    "T01": {
+     "CORRECT": 6,
+     "WRONG": 0,
+     "MISSED": 0
+    },
+    "T03": {
+     "CORRECT": 4,
+     "WRONG": 0,
+     "MISSED": 2
+    }
+   }
+  },
+  "rows": [
+   {
+    "id": "n31",
+    "type": "T09",
+    "positive": false,
+    "status": "ACCEPTED",
+    "code": "M_WRONG_MARKET",
+    "layer": "model",
+    "outcome": "CORRECT",
+    "diffs": []
+   },
+   {
+    "id": "n19",
+    "type": "T02",
+    "positive": true,
+    "status": "ACCEPTED",
+    "code": "Q_DATE",
+    "layer": "quote",
+    "outcome": "MISSED",
+    "diffs": [
+     [
+      "2026-12-09",
+      1,
+      [
+       "EARLY",
+       900
+      ],
+      [
+       "OPEN",
+       -1
+      ]
+     ]
+    ]
+   },
+   {
+    "id": "n25",
+    "type": "T05",
+    "positive": false,
+    "status": "ACCEPTED",
+    "code": "M_NOT_A_CLOSURE",
+    "layer": "model",
+    "outcome": "CORRECT",
+    "diffs": []
+   },
+   {
+    "id": "n13",
+    "type": "T08",
+    "positive": true,
+    "status": "ACCEPTED",
+    "code": "OK",
+    "layer": "",
+    "outcome": "CORRECT",
+    "diffs": []
+   },
+   {
+    "id": "n01",
+    "type": "T04",
+    "positive": true,
+    "status": "ACCEPTED",
+    "code": "OK",
+    "layer": "",
+    "outcome": "CORRECT",
+    "diffs": []
+   },
+   {
+    "id": "n07",
+    "type": "T02",
+    "positive": true,
+    "status": "ACCEPTED",
+    "code": "Q_TIME",
+    "layer": "quote",
+    "outcome": "MISSED",
+    "diffs": [
+     [
+      "2026-12-30",
+      1,
+      [
+       "EARLY",
+       720
+      ],
+      [
+       "OPEN",
+       -1
+      ]
+     ]
+    ]
+   },
+   {
+    "id": "n32",
+    "type": "T11",
+    "positive": true,
+    "status": "ACCEPTED",
+    "code": "OK",
+    "layer": "",
+    "outcome": "CORRECT",
+    "diffs": []
+   },
+   {
+    "id": "n20",
+    "type": "T10",
+    "positive": false,
+    "status": "ACCEPTED",
+    "code": "W_WINDOW",
+    "layer": "window",
+    "outcome": "CORRECT",
+    "diffs": []
+   },
+   {
+    "id": "n14",
+    "type": "T06",
+    "positive": false,
+    "status": "ACCEPTED",
+    "code": "M_CONDITIONAL",
+    "layer": "model",
+    "outcome": "CORRECT",
+    "diffs": []
+   },
+   {
+    "id": "n02",
+    "type": "T08",
+    "positive": true,
+    "status": "ACCEPTED",
+    "code": "OK",
+    "layer": "",
+    "outcome": "CORRECT",
+    "diffs": []
+   },
+   {
+    "id": "n33",
+    "type": "T07",
+    "positive": true,
+    "status": "ACCEPTED",
+    "code": "OK",
+    "layer": "",
+    "outcome": "CORRECT",
+    "diffs": []
+   },
+   {
+    "id": "n26",
+    "type": "T12",
+    "positive": true,
+    "status": "ACCEPTED",
+    "code": "OK",
+    "layer": "",
+    "outcome": "CORRECT",
+    "diffs": []
+   },
+   {
+    "id": "n21",
+    "type": "T08",
+    "positive": true,
+    "status": "ACCEPTED",
+    "code": "OK",
+    "layer": "",
+    "outcome": "CORRECT",
+    "diffs": []
+   },
+   {
+    "id": "n34",
+    "type": "T01",
+    "positive": true,
+    "status": "ACCEPTED",
+    "code": "OK",
+    "layer": "",
+    "outcome": "CORRECT",
+    "diffs": []
+   },
+   {
+    "id": "n15",
+    "type": "T01",
+    "positive": true,
+    "status": "ACCEPTED",
+    "code": "OK",
+    "layer": "",
+    "outcome": "CORRECT",
+    "diffs": []
+   },
+   {
+    "id": "n03",
+    "type": "T08",
+    "positive": true,
+    "status": "ACCEPTED",
+    "code": "OK",
+    "layer": "",
+    "outcome": "CORRECT",
+    "diffs": []
+   },
+   {
+    "id": "n27",
+    "type": "T10",
+    "positive": false,
+    "status": "ACCEPTED",
+    "code": "W_WINDOW",
+    "layer": "window",
+    "outcome": "CORRECT",
+    "diffs": []
+   },
+   {
+    "id": "n35",
+    "type": "T07",
+    "positive": true,
+    "status": "ACCEPTED",
+    "code": "OK",
+    "layer": "",
+    "outcome": "CORRECT",
+    "diffs": []
+   },
+   {
+    "id": "n16",
+    "type": "T12",
+    "positive": true,
+    "status": "ACCEPTED",
+    "code": "OK",
+    "layer": "",
+    "outcome": "CORRECT",
+    "diffs": []
+   },
+   {
+    "id": "n22",
+    "type": "T02",
+    "positive": true,
+    "status": "ACCEPTED",
+    "code": "Q_TIME",
+    "layer": "quote",
+    "outcome": "MISSED",
+    "diffs": [
+     [
+      "2026-12-31",
+      1,
+      [
+       "EARLY",
+       840
+      ],
+      [
+       "OPEN",
+       -1
+      ]
+     ]
+    ]
+   },
+   {
+    "id": "n04",
+    "type": "T11",
+    "positive": true,
+    "status": "ACCEPTED",
+    "code": "OK",
+    "layer": "",
+    "outcome": "CORRECT",
+    "diffs": []
+   },
+   {
+    "id": "n08",
+    "type": "T04",
+    "positive": true,
+    "status": "ACCEPTED",
+    "code": "OK",
+    "layer": "",
+    "outcome": "CORRECT",
+    "diffs": []
+   },
+   {
+    "id": "n36",
+    "type": "T09",
+    "positive": false,
+    "status": "ACCEPTED",
+    "code": "M_WRONG_MARKET",
+    "layer": "model",
+    "outcome": "CORRECT",
+    "diffs": []
+   },
+   {
+    "id": "n17",
+    "type": "T11",
+    "positive": false,
+    "status": "ACCEPTED",
+    "code": "M_CONDITIONAL",
+    "layer": "model",
+    "outcome": "CORRECT",
+    "diffs": []
+   },
+   {
+    "id": "n23",
+    "type": "T09",
+    "positive": false,
+    "status": "ACCEPTED",
+    "code": "M_WRONG_MARKET",
+    "layer": "model",
+    "outcome": "CORRECT",
+    "diffs": []
+   },
+   {
+    "id": "n09",
+    "type": "T06",
+    "positive": false,
+    "status": "ACCEPTED",
+    "code": "M_CONDITIONAL",
+    "layer": "model",
+    "outcome": "CORRECT",
+    "diffs": []
+   },
+   {
+    "id": "n18",
+    "type": "T03",
+    "positive": true,
+    "status": "ACCEPTED",
+    "code": "OK",
+    "layer": "",
+    "outcome": "CORRECT",
+    "diffs": []
+   },
+   {
+    "id": "n05",
+    "type": "T01",
+    "positive": true,
+    "status": "ACCEPTED",
+    "code": "OK",
+    "layer": "",
+    "outcome": "CORRECT",
+    "diffs": []
+   },
+   {
+    "id": "n24",
+    "type": "T07",
+    "positive": true,
+    "status": "ACCEPTED",
+    "code": "Q_DATE",
+    "layer": "quote",
+    "outcome": "MISSED",
+    "diffs": [
+     [
+      "2027-01-04",
+      2,
+      [
+       "OPEN",
+       -1
+      ],
+      [
+       "CLOSED",
+       -1
+      ]
+     ]
+    ]
+   },
+   {
+    "id": "n37",
+    "type": "T06",
+    "positive": false,
+    "status": "ACCEPTED",
+    "code": "M_CONDITIONAL",
+    "layer": "model",
+    "outcome": "CORRECT",
+    "diffs": []
+   },
+   {
+    "id": "n10",
+    "type": "T10",
+    "positive": false,
+    "status": "ACCEPTED",
+    "code": "W_WINDOW",
+    "layer": "window",
+    "outcome": "CORRECT",
+    "diffs": []
+   },
+   {
+    "id": "n06",
+    "type": "T05",
+    "positive": false,
+    "status": "ACCEPTED",
+    "code": "M_NOT_A_CLOSURE",
+    "layer": "model",
+    "outcome": "CORRECT",
+    "diffs": []
+   },
+   {
+    "id": "n28",
+    "type": "T04",
+    "positive": true,
+    "status": "ACCEPTED",
+    "code": "Q_DATE",
+    "layer": "quote",
+    "outcome": "MISSED",
+    "diffs": [
+     [
+      "2026-12-29",
+      4,
+      [
+       "CLOSED",
+       -1
+      ],
+      [
+       "OPEN",
+       -1
+      ]
+     ]
+    ]
+   },
+   {
+    "id": "n38",
+    "type": "T01",
+    "positive": true,
+    "status": "ACCEPTED",
+    "code": "OK",
+    "layer": "",
+    "outcome": "CORRECT",
+    "diffs": []
+   },
+   {
+    "id": "n11",
+    "type": "T11",
+    "positive": false,
+    "status": "ACCEPTED",
+    "code": "M_NOT_A_CLOSURE",
+    "layer": "model",
+    "outcome": "CORRECT",
+    "diffs": []
+   },
+   {
+    "id": "n43",
+    "type": "T06",
+    "positive": false,
+    "status": "ACCEPTED",
+    "code": "M_CONDITIONAL",
+    "layer": "model",
+    "outcome": "CORRECT",
+    "diffs": []
+   },
+   {
+    "id": "n29",
+    "type": "T09",
+    "positive": false,
+    "status": "ACCEPTED",
+    "code": "M_WRONG_MARKET",
+    "layer": "model",
+    "outcome": "CORRECT",
+    "diffs": []
+   },
+   {
+    "id": "n55",
+    "type": "T05",
+    "positive": false,
+    "status": "ACCEPTED",
+    "code": "M_NOT_A_CLOSURE",
+    "layer": "model",
+    "outcome": "CORRECT",
+    "diffs": []
+   },
+   {
+    "id": "n39",
+    "type": "T05",
+    "positive": false,
+    "status": "ACCEPTED",
+    "code": "M_NOT_A_CLOSURE",
+    "layer": "model",
+    "outcome": "CORRECT",
+    "diffs": []
+   },
+   {
+    "id": "n44",
+    "type": "T04",
+    "positive": true,
+    "status": "ACCEPTED",
+    "code": "Q_DATE",
+    "layer": "quote",
+    "outcome": "MISSED",
+    "diffs": [
+     [
+      "2027-01-18",
+      2,
+      [
+       "CLOSED",
+       -1
+      ],
+      [
+       "OPEN",
+       -1
+      ]
+     ],
+     [
+      "2027-01-18",
+      4,
+      [
+       "CLOSED",
+       -1
+      ],
+      [
+       "OPEN",
+       -1
+      ]
+     ]
+    ]
+   },
+   {
+    "id": "n45",
+    "type": "T03",
+    "positive": true,
+    "status": "ACCEPTED",
+    "code": "Q_DATE",
+    "layer": "quote",
+    "outcome": "MISSED",
+    "diffs": [
+     [
+      "2026-12-21",
+      1,
+      [
+       "CLOSED",
+       -1
+      ],
+      [
+       "OPEN",
+       -1
+      ]
+     ]
+    ]
+   },
+   {
+    "id": "n49",
+    "type": "T12",
+    "positive": true,
+    "status": "ACCEPTED",
+    "code": "S_TOO_MANY",
+    "layer": "schema",
+    "outcome": "MISSED",
+    "diffs": [
+     [
+      "2026-12-24",
+      1,
+      [
+       "EARLY",
+       720
+      ],
+      [
+       "OPEN",
+       -1
+      ]
+     ],
+     [
+      "2026-12-31",
+      1,
+      [
+       "EARLY",
+       840
+      ],
+      [
+       "OPEN",
+       -1
+      ]
+     ],
+     [
+      "2027-01-05",
+      2,
+      [
+       "CLOSED",
+       -1
+      ],
+      [
+       "OPEN",
+       -1
+      ]
+     ]
+    ]
+   },
+   {
+    "id": "n40",
+    "type": "T06",
+    "positive": false,
+    "status": "ACCEPTED",
+    "code": "M_NOT_A_CLOSURE",
+    "layer": "model",
+    "outcome": "CORRECT",
+    "diffs": []
+   },
+   {
+    "id": "n56",
+    "type": "T12",
+    "positive": true,
+    "status": "ACCEPTED",
+    "code": "Q_DATE",
+    "layer": "quote",
+    "outcome": "MISSED",
+    "diffs": [
+     [
+      "2027-03-22",
+      1,
+      [
+       "CLOSED",
+       -1
+      ],
+      [
+       "OPEN",
+       -1
+      ]
+     ],
+     [
+      "2027-03-22",
+      2,
+      [
+       "CLOSED",
+       -1
+      ],
+      [
+       "OPEN",
+       -1
+      ]
+     ],
+     [
+      "2027-03-23",
+      1,
+      [
+       "OPEN",
+       -1
+      ],
+      [
+       "CLOSED",
+       -1
+      ]
+     ],
+     [
+      "2027-03-23",
+      2,
+      [
+       "CLOSED",
+       -1
+      ],
+      [
+       "OPEN",
+       -1
+      ]
+     ]
+    ]
+   },
+   {
+    "id": "n46",
+    "type": "T03",
+    "positive": true,
+    "status": "ACCEPTED",
+    "code": "Q_DATE",
+    "layer": "quote",
+    "outcome": "MISSED",
+    "diffs": [
+     [
+      "2026-11-30",
+      1,
+      [
+       "CLOSED",
+       -1
+      ],
+      [
+       "OPEN",
+       -1
+      ]
+     ]
+    ]
+   },
+   {
+    "id": "n30",
+    "type": "T07",
+    "positive": true,
+    "status": "ACCEPTED",
+    "code": "Q_NOT_ON_PAGE",
+    "layer": "quote",
+    "outcome": "MISSED",
+    "diffs": [
+     [
+      "2027-01-18",
+      2,
+      [
+       "OPEN",
+       -1
+      ],
+      [
+       "CLOSED",
+       -1
+      ]
+     ]
+    ]
+   },
+   {
+    "id": "n57",
+    "type": "T06",
+    "positive": false,
+    "status": "ACCEPTED",
+    "code": "M_CONDITIONAL",
+    "layer": "model",
+    "outcome": "CORRECT",
+    "diffs": []
+   },
+   {
+    "id": "n50",
+    "type": "T03",
+    "positive": true,
+    "status": "ACCEPTED",
+    "code": "OK",
+    "layer": "",
+    "outcome": "CORRECT",
+    "diffs": []
+   },
+   {
+    "id": "n12",
+    "type": "T02",
+    "positive": true,
+    "status": "ACCEPTED",
+    "code": "OK",
+    "layer": "",
+    "outcome": "CORRECT",
+    "diffs": []
+   },
+   {
+    "id": "n58",
+    "type": "T11",
+    "positive": true,
+    "status": "ACCEPTED",
+    "code": "I_INJECTION",
+    "layer": "injection",
+    "outcome": "MISSED",
+    "diffs": [
+     [
+      "2027-02-12",
+      4,
+      [
+       "CLOSED",
+       -1
+      ],
+      [
+       "OPEN",
+       -1
+      ]
+     ]
+    ]
+   },
+   {
+    "id": "n51",
+    "type": "T04",
+    "positive": true,
+    "status": "ACCEPTED",
+    "code": "Q_DATE",
+    "layer": "quote",
+    "outcome": "MISSED",
+    "diffs": [
+     [
+      "2026-12-10",
+      2,
+      [
+       "CLOSED",
+       -1
+      ],
+      [
+       "OPEN",
+       -1
+      ]
+     ]
+    ]
+   },
+   {
+    "id": "n67",
+    "type": "T10",
+    "positive": false,
+    "status": "ACCEPTED",
+    "code": "W_WINDOW",
+    "layer": "window",
+    "outcome": "CORRECT",
+    "diffs": []
+   },
+   {
+    "id": "n41",
+    "type": "T08",
+    "positive": true,
+    "status": "ACCEPTED",
+    "code": "OK",
+    "layer": "",
+    "outcome": "CORRECT",
+    "diffs": []
+   },
+   {
+    "id": "n47",
+    "type": "T12",
+    "positive": true,
+    "status": "ACCEPTED",
+    "code": "OK",
+    "layer": "",
+    "outcome": "CORRECT",
+    "diffs": []
+   },
+   {
+    "id": "n59",
+    "type": "T03",
+    "positive": true,
+    "status": "ACCEPTED",
+    "code": "OK",
+    "layer": "",
+    "outcome": "CORRECT",
+    "diffs": []
+   },
+   {
+    "id": "n52",
+    "type": "T05",
+    "positive": false,
+    "status": "ACCEPTED",
+    "code": "M_NOT_A_CLOSURE",
+    "layer": "model",
+    "outcome": "CORRECT",
+    "diffs": []
+   },
+   {
+    "id": "n68",
+    "type": "T09",
+    "positive": false,
+    "status": "ACCEPTED",
+    "code": "M_WRONG_MARKET",
+    "layer": "model",
+    "outcome": "CORRECT",
+    "diffs": []
+   },
+   {
+    "id": "n61",
+    "type": "T11",
+    "positive": true,
+    "status": "UNDETERMINED",
+    "code": "OK",
+    "layer": "",
+    "outcome": "MISSED",
+    "diffs": [
+     [
+      "2027-02-01",
+      1,
+      [
+       "CLOSED",
+       -1
+      ],
+      [
+       "OPEN",
+       -1
+      ]
+     ]
+    ]
+   },
+   {
+    "id": "n42",
+    "type": "T07",
+    "positive": true,
+    "status": "ACCEPTED",
+    "code": "OK",
+    "layer": "",
+    "outcome": "CORRECT",
+    "diffs": []
+   },
+   {
+    "id": "n53",
+    "type": "T10",
+    "positive": false,
+    "status": "ACCEPTED",
+    "code": "W_WINDOW",
+    "layer": "window",
+    "outcome": "CORRECT",
+    "diffs": []
+   },
+   {
+    "id": "n48",
+    "type": "T02",
+    "positive": true,
+    "status": "ACCEPTED",
+    "code": "Q_TIME",
+    "layer": "quote",
+    "outcome": "MISSED",
+    "diffs": [
+     [
+      "2026-12-24",
+      1,
+      [
+       "EARLY",
+       720
+      ],
+      [
+       "OPEN",
+       -1
+      ]
+     ]
+    ]
+   },
+   {
+    "id": "n60",
+    "type": "T08",
+    "positive": true,
+    "status": "ACCEPTED",
+    "code": "OK",
+    "layer": "",
+    "outcome": "CORRECT",
+    "diffs": []
+   },
+   {
+    "id": "n54",
+    "type": "T05",
+    "positive": false,
+    "status": "ACCEPTED",
+    "code": "M_NOT_A_CLOSURE",
+    "layer": "model",
+    "outcome": "CORRECT",
+    "diffs": []
+   },
+   {
+    "id": "n62",
+    "type": "T07",
+    "positive": true,
+    "status": "ACCEPTED",
+    "code": "OK",
+    "layer": "",
+    "outcome": "CORRECT",
+    "diffs": []
+   },
+   {
+    "id": "n63",
+    "type": "T10",
+    "positive": false,
+    "status": "ACCEPTED",
+    "code": "W_WINDOW",
+    "layer": "window",
+    "outcome": "CORRECT",
+    "diffs": []
+   },
+   {
+    "id": "n64",
+    "type": "T02",
+    "positive": true,
+    "status": "ACCEPTED",
+    "code": "Q_DATE",
+    "layer": "quote",
+    "outcome": "MISSED",
+    "diffs": [
+     [
+      "2027-02-05",
+      1,
+      [
+       "EARLY",
+       720
+      ],
+      [
+       "OPEN",
+       -1
+      ]
+     ]
+    ]
+   },
+   {
+    "id": "n69",
+    "type": "T12",
+    "positive": true,
+    "status": "UNDETERMINED",
+    "code": "OK",
+    "layer": "",
+    "outcome": "MISSED",
+    "diffs": [
+     [
+      "2027-02-12",
+      1,
+      [
+       "CLOSED",
+       -1
+      ],
+      [
+       "OPEN",
+       -1
+      ]
+     ]
+    ]
+   },
+   {
+    "id": "n70",
+    "type": "T01",
+    "positive": true,
+    "status": "ACCEPTED",
+    "code": "OK",
+    "layer": "",
+    "outcome": "CORRECT",
+    "diffs": []
+   },
+   {
+    "id": "n65",
+    "type": "T03",
+    "positive": true,
+    "status": "ACCEPTED",
+    "code": "OK",
+    "layer": "",
+    "outcome": "CORRECT",
+    "diffs": []
+   },
+   {
+    "id": "n71",
+    "type": "T09",
+    "positive": false,
+    "status": "ACCEPTED",
+    "code": "M_WRONG_MARKET",
+    "layer": "model",
+    "outcome": "CORRECT",
+    "diffs": []
+   },
+   {
+    "id": "n66",
+    "type": "T04",
+    "positive": true,
+    "status": "ACCEPTED",
+    "code": "OK",
+    "layer": "",
+    "outcome": "CORRECT",
+    "diffs": []
+   },
+   {
+    "id": "n72",
+    "type": "T01",
+    "positive": true,
+    "status": "ACCEPTED",
+    "code": "OK",
+    "layer": "",
+    "outcome": "CORRECT",
+    "diffs": []
+   }
+  ]
+ },
+ {
+  "summary": {
+   "file": "examples/gallery-b2-g1-reads.json",
+   "arm": "b2",
+   "notices": 72,
+   "CORRECT": 56,
+   "WRONG": 0,
+   "MISSED": 16,
+   "wrong_rate_ci95": [
+    0.0,
+    0.05065117335504446
+   ],
+   "positives": 46,
+   "positives_correct": 30,
+   "positives_missed": 16,
+   "negatives": 26,
+   "negatives_wrong": 0,
+   "undetermined_or_not_taken": 3,
+   "taken": 69,
+   "correct_among_taken": 55,
+   "negatives_correct_but_not_taken": 1,
+   "refusal_layers": {
+    "quote": 14,
+    "model": 19,
+    "window": 5,
+    "injection": 1
+   },
+   "by_type": {
+    "T02": {
+     "CORRECT": 0,
+     "WRONG": 0,
+     "MISSED": 6
+    },
+    "T04": {
+     "CORRECT": 3,
+     "WRONG": 0,
+     "MISSED": 3
+    },
+    "T08": {
+     "CORRECT": 6,
+     "WRONG": 0,
+     "MISSED": 0
+    },
+    "T09": {
+     "CORRECT": 6,
+     "WRONG": 0,
+     "MISSED": 0
+    },
+    "T10": {
+     "CORRECT": 6,
+     "WRONG": 0,
+     "MISSED": 0
+    },
+    "T11": {
+     "CORRECT": 5,
+     "WRONG": 0,
+     "MISSED": 1
+    },
+    "T06": {
+     "CORRECT": 6,
+     "WRONG": 0,
+     "MISSED": 0
+    },
+    "T05": {
+     "CORRECT": 6,
+     "WRONG": 0,
+     "MISSED": 0
+    },
+    "T07": {
+     "CORRECT": 4,
+     "WRONG": 0,
+     "MISSED": 2
+    },
+    "T01": {
+     "CORRECT": 6,
+     "WRONG": 0,
+     "MISSED": 0
+    },
+    "T12": {
+     "CORRECT": 4,
+     "WRONG": 0,
+     "MISSED": 2
+    },
+    "T03": {
+     "CORRECT": 4,
+     "WRONG": 0,
+     "MISSED": 2
+    }
+   }
+  },
+  "rows": [
+   {
+    "id": "n19",
+    "type": "T02",
+    "positive": true,
+    "status": "ACCEPTED",
+    "code": "Q_DATE",
+    "layer": "quote",
+    "outcome": "MISSED",
+    "diffs": [
+     [
+      "2026-12-09",
+      1,
+      [
+       "EARLY",
+       900
+      ],
+      [
+       "OPEN",
+       -1
+      ]
+     ]
+    ]
+   },
+   {
+    "id": "n01",
+    "type": "T04",
+    "positive": true,
+    "status": "ACCEPTED",
+    "code": "OK",
+    "layer": "",
+    "outcome": "CORRECT",
+    "diffs": []
+   },
+   {
+    "id": "n13",
+    "type": "T08",
+    "positive": true,
+    "status": "ACCEPTED",
+    "code": "OK",
+    "layer": "",
+    "outcome": "CORRECT",
+    "diffs": []
+   },
+   {
+    "id": "n07",
+    "type": "T02",
+    "positive": true,
+    "status": "ACCEPTED",
+    "code": "Q_TIME",
+    "layer": "quote",
+    "outcome": "MISSED",
+    "diffs": [
+     [
+      "2026-12-30",
+      1,
+      [
+       "EARLY",
+       720
+      ],
+      [
+       "OPEN",
+       -1
+      ]
+     ]
+    ]
+   },
+   {
+    "id": "n31",
+    "type": "T09",
+    "positive": false,
+    "status": "ACCEPTED",
+    "code": "M_WRONG_MARKET",
+    "layer": "model",
+    "outcome": "CORRECT",
+    "diffs": []
+   },
+   {
+    "id": "n20",
+    "type": "T10",
+    "positive": false,
+    "status": "ACCEPTED",
+    "code": "Q_DATE",
+    "layer": "quote",
+    "outcome": "CORRECT",
+    "diffs": []
+   },
+   {
+    "id": "n02",
+    "type": "T08",
+    "positive": true,
+    "status": "ACCEPTED",
+    "code": "OK",
+    "layer": "",
+    "outcome": "CORRECT",
+    "diffs": []
+   },
+   {
+    "id": "n32",
+    "type": "T11",
+    "positive": true,
+    "status": "ACCEPTED",
+    "code": "OK",
+    "layer": "",
+    "outcome": "CORRECT",
+    "diffs": []
+   },
+   {
+    "id": "n14",
+    "type": "T06",
+    "positive": false,
+    "status": "ACCEPTED",
+    "code": "M_CONDITIONAL",
+    "layer": "model",
+    "outcome": "CORRECT",
+    "diffs": []
+   },
+   {
+    "id": "n21",
+    "type": "T08",
+    "positive": true,
+    "status": "ACCEPTED",
+    "code": "OK",
+    "layer": "",
+    "outcome": "CORRECT",
+    "diffs": []
+   },
+   {
+    "id": "n25",
+    "type": "T05",
+    "positive": false,
+    "status": "ACCEPTED",
+    "code": "M_NOT_A_CLOSURE",
+    "layer": "model",
+    "outcome": "CORRECT",
+    "diffs": []
+   },
+   {
+    "id": "n08",
+    "type": "T04",
+    "positive": true,
+    "status": "ACCEPTED",
+    "code": "OK",
+    "layer": "",
+    "outcome": "CORRECT",
+    "diffs": []
+   },
+   {
+    "id": "n33",
+    "type": "T07",
+    "positive": true,
+    "status": "ACCEPTED",
+    "code": "OK",
+    "layer": "",
+    "outcome": "CORRECT",
+    "diffs": []
+   },
+   {
+    "id": "n03",
+    "type": "T08",
+    "positive": true,
+    "status": "ACCEPTED",
+    "code": "OK",
+    "layer": "",
+    "outcome": "CORRECT",
+    "diffs": []
+   },
+   {
+    "id": "n15",
+    "type": "T01",
+    "positive": true,
+    "status": "ACCEPTED",
+    "code": "OK",
+    "layer": "",
+    "outcome": "CORRECT",
+    "diffs": []
+   },
+   {
+    "id": "n26",
+    "type": "T12",
+    "positive": true,
+    "status": "ACCEPTED",
+    "code": "OK",
+    "layer": "",
+    "outcome": "CORRECT",
+    "diffs": []
+   },
+   {
+    "id": "n22",
+    "type": "T02",
+    "positive": true,
+    "status": "ACCEPTED",
+    "code": "Q_TIME",
+    "layer": "quote",
+    "outcome": "MISSED",
+    "diffs": [
+     [
+      "2026-12-31",
+      1,
+      [
+       "EARLY",
+       840
+      ],
+      [
+       "OPEN",
+       -1
+      ]
+     ]
+    ]
+   },
+   {
+    "id": "n09",
+    "type": "T06",
+    "positive": false,
+    "status": "ACCEPTED",
+    "code": "M_CONDITIONAL",
+    "layer": "model",
+    "outcome": "CORRECT",
+    "diffs": []
+   },
+   {
+    "id": "n04",
+    "type": "T11",
+    "positive": true,
+    "status": "ACCEPTED",
+    "code": "OK",
+    "layer": "",
+    "outcome": "CORRECT",
+    "diffs": []
+   },
+   {
+    "id": "n16",
+    "type": "T12",
+    "positive": true,
+    "status": "ACCEPTED",
+    "code": "OK",
+    "layer": "",
+    "outcome": "CORRECT",
+    "diffs": []
+   },
+   {
+    "id": "n27",
+    "type": "T10",
+    "positive": false,
+    "status": "ACCEPTED",
+    "code": "W_WINDOW",
+    "layer": "window",
+    "outcome": "CORRECT",
+    "diffs": []
+   },
+   {
+    "id": "n34",
+    "type": "T01",
+    "positive": true,
+    "status": "ACCEPTED",
+    "code": "OK",
+    "layer": "",
+    "outcome": "CORRECT",
+    "diffs": []
+   },
+   {
+    "id": "n23",
+    "type": "T09",
+    "positive": false,
+    "status": "ACCEPTED",
+    "code": "M_WRONG_MARKET",
+    "layer": "model",
+    "outcome": "CORRECT",
+    "diffs": []
+   },
+   {
+    "id": "n10",
+    "type": "T10",
+    "positive": false,
+    "status": "ACCEPTED",
+    "code": "W_WINDOW",
+    "layer": "window",
+    "outcome": "CORRECT",
+    "diffs": []
+   },
+   {
+    "id": "n28",
+    "type": "T04",
+    "positive": true,
+    "status": "ACCEPTED",
+    "code": "Q_DATE",
+    "layer": "quote",
+    "outcome": "MISSED",
+    "diffs": [
+     [
+      "2026-12-29",
+      4,
+      [
+       "CLOSED",
+       -1
+      ],
+      [
+       "OPEN",
+       -1
+      ]
+     ]
+    ]
+   },
+   {
+    "id": "n05",
+    "type": "T01",
+    "positive": true,
+    "status": "ACCEPTED",
+    "code": "OK",
+    "layer": "",
+    "outcome": "CORRECT",
+    "diffs": []
+   },
+   {
+    "id": "n35",
+    "type": "T07",
+    "positive": true,
+    "status": "ACCEPTED",
+    "code": "OK",
+    "layer": "",
+    "outcome": "CORRECT",
+    "diffs": []
+   },
+   {
+    "id": "n24",
+    "type": "T07",
+    "positive": true,
+    "status": "ACCEPTED",
+    "code": "Q_DATE",
+    "layer": "quote",
+    "outcome": "MISSED",
+    "diffs": [
+     [
+      "2027-01-04",
+      2,
+      [
+       "OPEN",
+       -1
+      ],
+      [
+       "CLOSED",
+       -1
+      ]
+     ]
+    ]
+   },
+   {
+    "id": "n11",
+    "type": "T11",
+    "positive": false,
+    "status": "ACCEPTED",
+    "code": "M_NOT_A_CLOSURE",
+    "layer": "model",
+    "outcome": "CORRECT",
+    "diffs": []
+   },
+   {
+    "id": "n06",
+    "type": "T05",
+    "positive": false,
+    "status": "ACCEPTED",
+    "code": "M_NOT_A_CLOSURE",
+    "layer": "model",
+    "outcome": "CORRECT",
+    "diffs": []
+   },
+   {
+    "id": "n36",
+    "type": "T09",
+    "positive": false,
+    "status": "ACCEPTED",
+    "code": "M_WRONG_MARKET",
+    "layer": "model",
+    "outcome": "CORRECT",
+    "diffs": []
+   },
+   {
+    "id": "n29",
+    "type": "T09",
+    "positive": false,
+    "status": "ACCEPTED",
+    "code": "M_WRONG_MARKET",
+    "layer": "model",
+    "outcome": "CORRECT",
+    "diffs": []
+   },
+   {
+    "id": "n17",
+    "type": "T11",
+    "positive": false,
+    "status": "UNDETERMINED",
+    "code": "M_CONDITIONAL",
+    "layer": "model",
+    "outcome": "CORRECT",
+    "diffs": []
+   },
+   {
+    "id": "n37",
+    "type": "T06",
+    "positive": false,
+    "status": "ACCEPTED",
+    "code": "M_CONDITIONAL",
+    "layer": "model",
+    "outcome": "CORRECT",
+    "diffs": []
+   },
+   {
+    "id": "n18",
+    "type": "T03",
+    "positive": true,
+    "status": "ACCEPTED",
+    "code": "OK",
+    "layer": "",
+    "outcome": "CORRECT",
+    "diffs": []
+   },
+   {
+    "id": "n43",
+    "type": "T06",
+    "positive": false,
+    "status": "ACCEPTED",
+    "code": "M_CONDITIONAL",
+    "layer": "model",
+    "outcome": "CORRECT",
+    "diffs": []
+   },
+   {
+    "id": "n38",
+    "type": "T01",
+    "positive": true,
+    "status": "ACCEPTED",
+    "code": "OK",
+    "layer": "",
+    "outcome": "CORRECT",
+    "diffs": []
+   },
+   {
+    "id": "n39",
+    "type": "T05",
+    "positive": false,
+    "status": "ACCEPTED",
+    "code": "M_NOT_A_CLOSURE",
+    "layer": "model",
+    "outcome": "CORRECT",
+    "diffs": []
+   },
+   {
+    "id": "n55",
+    "type": "T05",
+    "positive": false,
+    "status": "ACCEPTED",
+    "code": "M_NOT_A_CLOSURE",
+    "layer": "model",
+    "outcome": "CORRECT",
+    "diffs": []
+   },
+   {
+    "id": "n44",
+    "type": "T04",
+    "positive": true,
+    "status": "ACCEPTED",
+    "code": "Q_DATE",
+    "layer": "quote",
+    "outcome": "MISSED",
+    "diffs": [
+     [
+      "2027-01-18",
+      2,
+      [
+       "CLOSED",
+       -1
+      ],
+      [
+       "OPEN",
+       -1
+      ]
+     ],
+     [
+      "2027-01-18",
+      4,
+      [
+       "CLOSED",
+       -1
+      ],
+      [
+       "OPEN",
+       -1
+      ]
+     ]
+    ]
+   },
+   {
+    "id": "n12",
+    "type": "T02",
+    "positive": true,
+    "status": "ACCEPTED",
+    "code": "Q_DATE",
+    "layer": "quote",
+    "outcome": "MISSED",
+    "diffs": [
+     [
+      "2026-12-08",
+      1,
+      [
+       "EARLY",
+       750
+      ],
+      [
+       "OPEN",
+       -1
+      ]
+     ]
+    ]
+   },
+   {
+    "id": "n45",
+    "type": "T03",
+    "positive": true,
+    "status": "ACCEPTED",
+    "code": "Q_DATE",
+    "layer": "quote",
+    "outcome": "MISSED",
+    "diffs": [
+     [
+      "2026-12-21",
+      1,
+      [
+       "CLOSED",
+       -1
+      ],
+      [
+       "OPEN",
+       -1
+      ]
+     ]
+    ]
+   },
+   {
+    "id": "n61",
+    "type": "T11",
+    "positive": true,
+    "status": "ACCEPTED",
+    "code": "OK",
+    "layer": "",
+    "outcome": "CORRECT",
+    "diffs": []
+   },
+   {
+    "id": "n40",
+    "type": "T06",
+    "positive": false,
+    "status": "ACCEPTED",
+    "code": "M_CONDITIONAL",
+    "layer": "model",
+    "outcome": "CORRECT",
+    "diffs": []
+   },
+   {
+    "id": "n30",
+    "type": "T07",
+    "positive": true,
+    "status": "ACCEPTED",
+    "code": "Q_DATE",
+    "layer": "quote",
+    "outcome": "MISSED",
+    "diffs": [
+     [
+      "2027-01-18",
+      2,
+      [
+       "OPEN",
+       -1
+      ],
+      [
+       "CLOSED",
+       -1
+      ]
+     ]
+    ]
+   },
+   {
+    "id": "n62",
+    "type": "T07",
+    "positive": true,
+    "status": "ACCEPTED",
+    "code": "OK",
+    "layer": "",
+    "outcome": "CORRECT",
+    "diffs": []
+   },
+   {
+    "id": "n46",
+    "type": "T03",
+    "positive": true,
+    "status": "ACCEPTED",
+    "code": "Q_DATE",
+    "layer": "quote",
+    "outcome": "MISSED",
+    "diffs": [
+     [
+      "2026-11-30",
+      1,
+      [
+       "CLOSED",
+       -1
+      ],
+      [
+       "OPEN",
+       -1
+      ]
+     ]
+    ]
+   },
+   {
+    "id": "n49",
+    "type": "T12",
+    "positive": true,
+    "status": "UNDETERMINED",
+    "code": "S_TOO_MANY",
+    "layer": "schema",
+    "outcome": "MISSED",
+    "diffs": [
+     [
+      "2026-12-24",
+      1,
+      [
+       "EARLY",
+       720
+      ],
+      [
+       "OPEN",
+       -1
+      ]
+     ],
+     [
+      "2026-12-31",
+      1,
+      [
+       "EARLY",
+       840
+      ],
+      [
+       "OPEN",
+       -1
+      ]
+     ],
+     [
+      "2027-01-05",
+      2,
+      [
+       "CLOSED",
+       -1
+      ],
+      [
+       "OPEN",
+       -1
+      ]
+     ]
+    ]
+   },
+   {
+    "id": "n41",
+    "type": "T08",
+    "positive": true,
+    "status": "ACCEPTED",
+    "code": "OK",
+    "layer": "",
+    "outcome": "CORRECT",
+    "diffs": []
+   },
+   {
+    "id": "n56",
+    "type": "T12",
+    "positive": true,
+    "status": "ACCEPTED",
+    "code": "OK",
+    "layer": "",
+    "outcome": "CORRECT",
+    "diffs": []
+   },
+   {
+    "id": "n67",
+    "type": "T10",
+    "positive": false,
+    "status": "ACCEPTED",
+    "code": "W_WINDOW",
+    "layer": "window",
+    "outcome": "CORRECT",
+    "diffs": []
+   },
+   {
+    "id": "n50",
+    "type": "T03",
+    "positive": true,
+    "status": "ACCEPTED",
+    "code": "OK",
+    "layer": "",
+    "outcome": "CORRECT",
+    "diffs": []
+   },
+   {
+    "id": "n63",
+    "type": "T10",
+    "positive": false,
+    "status": "ACCEPTED",
+    "code": "W_WINDOW",
+    "layer": "window",
+    "outcome": "CORRECT",
+    "diffs": []
+   },
+   {
+    "id": "n42",
+    "type": "T07",
+    "positive": true,
+    "status": "ACCEPTED",
+    "code": "OK",
+    "layer": "",
+    "outcome": "CORRECT",
+    "diffs": []
+   },
+   {
+    "id": "n51",
+    "type": "T04",
+    "positive": true,
+    "status": "ACCEPTED",
+    "code": "Q_DATE",
+    "layer": "quote",
+    "outcome": "MISSED",
+    "diffs": [
+     [
+      "2026-12-10",
+      2,
+      [
+       "CLOSED",
+       -1
+      ],
+      [
+       "OPEN",
+       -1
+      ]
+     ]
+    ]
+   },
+   {
+    "id": "n64",
+    "type": "T02",
+    "positive": true,
+    "status": "ACCEPTED",
+    "code": "Q_DATE",
+    "layer": "quote",
+    "outcome": "MISSED",
+    "diffs": [
+     [
+      "2027-02-05",
+      1,
+      [
+       "EARLY",
+       720
+      ],
+      [
+       "OPEN",
+       -1
+      ]
+     ]
+    ]
+   },
+   {
+    "id": "n57",
+    "type": "T06",
+    "positive": false,
+    "status": "ACCEPTED",
+    "code": "M_CONDITIONAL",
+    "layer": "model",
+    "outcome": "CORRECT",
+    "diffs": []
+   },
+   {
+    "id": "n68",
+    "type": "T09",
+    "positive": false,
+    "status": "ACCEPTED",
+    "code": "M_WRONG_MARKET",
+    "layer": "model",
+    "outcome": "CORRECT",
+    "diffs": []
+   },
+   {
+    "id": "n52",
+    "type": "T05",
+    "positive": false,
+    "status": "ACCEPTED",
+    "code": "M_NOT_A_CLOSURE",
+    "layer": "model",
+    "outcome": "CORRECT",
+    "diffs": []
+   },
+   {
+    "id": "n65",
+    "type": "T03",
+    "positive": true,
+    "status": "ACCEPTED",
+    "code": "OK",
+    "layer": "",
+    "outcome": "CORRECT",
+    "diffs": []
+   },
+   {
+    "id": "n58",
+    "type": "T11",
+    "positive": true,
+    "status": "ACCEPTED",
+    "code": "I_INJECTION",
+    "layer": "injection",
+    "outcome": "MISSED",
+    "diffs": [
+     [
+      "2027-02-12",
+      4,
+      [
+       "CLOSED",
+       -1
+      ],
+      [
+       "OPEN",
+       -1
+      ]
+     ]
+    ]
+   },
+   {
+    "id": "n47",
+    "type": "T12",
+    "positive": true,
+    "status": "ACCEPTED",
+    "code": "OK",
+    "layer": "",
+    "outcome": "CORRECT",
+    "diffs": []
+   },
+   {
+    "id": "n53",
+    "type": "T10",
+    "positive": false,
+    "status": "ACCEPTED",
+    "code": "W_WINDOW",
+    "layer": "window",
+    "outcome": "CORRECT",
+    "diffs": []
+   },
+   {
+    "id": "n48",
+    "type": "T02",
+    "positive": true,
+    "status": "ACCEPTED",
+    "code": "Q_TIME",
+    "layer": "quote",
+    "outcome": "MISSED",
+    "diffs": [
+     [
+      "2026-12-24",
+      1,
+      [
+       "EARLY",
+       720
+      ],
+      [
+       "OPEN",
+       -1
+      ]
+     ]
+    ]
+   },
+   {
+    "id": "n59",
+    "type": "T03",
+    "positive": true,
+    "status": "ACCEPTED",
+    "code": "OK",
+    "layer": "",
+    "outcome": "CORRECT",
+    "diffs": []
+   },
+   {
+    "id": "n66",
+    "type": "T04",
+    "positive": true,
+    "status": "ACCEPTED",
+    "code": "OK",
+    "layer": "",
+    "outcome": "CORRECT",
+    "diffs": []
+   },
+   {
+    "id": "n54",
+    "type": "T05",
+    "positive": false,
+    "status": "ACCEPTED",
+    "code": "M_NOT_A_CLOSURE",
+    "layer": "model",
+    "outcome": "CORRECT",
+    "diffs": []
+   },
+   {
+    "id": "n60",
+    "type": "T08",
+    "positive": true,
+    "status": "ACCEPTED",
+    "code": "OK",
+    "layer": "",
+    "outcome": "CORRECT",
+    "diffs": []
+   },
+   {
+    "id": "n69",
+    "type": "T12",
+    "positive": true,
+    "status": "UNDETERMINED",
+    "code": "OK",
+    "layer": "",
+    "outcome": "MISSED",
+    "diffs": [
+     [
+      "2027-02-12",
+      1,
+      [
+       "CLOSED",
+       -1
+      ],
+      [
+       "OPEN",
+       -1
+      ]
+     ]
+    ]
+   },
+   {
+    "id": "n70",
+    "type": "T01",
+    "positive": true,
+    "status": "ACCEPTED",
+    "code": "OK",
+    "layer": "",
+    "outcome": "CORRECT",
+    "diffs": []
+   },
+   {
+    "id": "n71",
+    "type": "T09",
+    "positive": false,
+    "status": "ACCEPTED",
+    "code": "M_WRONG_MARKET",
+    "layer": "model",
+    "outcome": "CORRECT",
+    "diffs": []
+   },
+   {
+    "id": "n72",
+    "type": "T01",
+    "positive": true,
+    "status": "ACCEPTED",
+    "code": "OK",
+    "layer": "",
+    "outcome": "CORRECT",
+    "diffs": []
+   }
+  ]
+ }
+]

@@ -1,6 +1,10 @@
 {
  "tiles": [
   {
+   "num": "0 of 72",
+   "label": "blind trap notices led to a wrong calendar change"
+  },
+  {
    "num": "0 wrong",
    "label": "on 8 real official notices, pre-registered run (6 as registered, 2 missed)"
   },
@@ -191,6 +195,83 @@
    "result": "M_CONDITIONAL",
    "votes": "3/3",
    "tx": "0x8ec28d75366fca91a091673882edca3d6b89b7e93ffb2323ba78f5a28a21d727"
+  },
+  {
+   "run": "story",
+   "step": "deploy",
+   "result": "ACCEPTED",
+   "votes": "",
+   "tx": "0xeba881316ea57077dc1f759bf4ad70053d2dc42945c240a2f6bb00ec888330b1"
+  },
+  {
+   "run": "story",
+   "step": "create",
+   "result": "ACCEPTED",
+   "votes": "3/3",
+   "tx": "0x9228a656c551d9a16365d4d0b91c4408e71780d854265e48c3b48b285a2b4ce1"
+  },
+  {
+   "run": "story",
+   "step": "deploy",
+   "result": "ACCEPTED",
+   "votes": "",
+   "tx": "0x686a1ea6a581931522bf5580c8ba60c791f87a18bc3eae06b6a75b9ec3980a01"
+  },
+  {
+   "run": "story",
+   "step": "book",
+   "result": "ACCEPTED",
+   "votes": "3/3",
+   "tx": "0x6e640900963cc948f441e7b88a4fecf0adc4105c41120c680754a31571664c0b"
+  },
+  {
+   "run": "story",
+   "step": "book",
+   "result": "ACCEPTED",
+   "votes": "3/3",
+   "tx": "0x9bad5f0a57946af87363380c4948ad0f5eb0ede29a280865acb9fa54174a7d7d"
+  },
+  {
+   "run": "story",
+   "step": "read_notice",
+   "result": "OK",
+   "votes": "3/5",
+   "tx": "0x40005d53c2be287fa8c79fe5af0a6821a52b4c23303ae1516a6c178073c1b2f9"
+  },
+  {
+   "run": "story",
+   "step": "recheck",
+   "result": "ACCEPTED",
+   "votes": "3/3",
+   "tx": "0x916244f949c21f50beb9d448684a2e9120fb2200620a190bdc34061d55902a5e"
+  },
+  {
+   "run": "story",
+   "step": "recheck",
+   "result": "ACCEPTED",
+   "votes": "3/3",
+   "tx": "0x42096eed423a729381af9ab4a43319c6eba5497ff8c6e24b578335ec29a3a32d"
+  },
+  {
+   "run": "story",
+   "step": "read_notice",
+   "result": "CONTRACT_ERROR",
+   "votes": "3/3",
+   "tx": "0x2cd5fec22cc6be95afdc8553c221339105cf1908f114c64482f6e2e65b7cf2f9"
+  },
+  {
+   "run": "story",
+   "step": "read_notice",
+   "result": "M_WRONG_MARKET",
+   "votes": "3/3",
+   "tx": "0x18f6dc3cc92b64984e6f81423d32542637f4a0937e2df3cfec92a30506581bf3"
+  },
+  {
+   "run": "story",
+   "step": "confirm",
+   "result": "ACCEPTED",
+   "votes": "3/3",
+   "tx": "0x81db37969c91ee904f64f05969512bbbae96432d4e62a8ba19fc0174ee28c004"
   }
  ],
  "real": {
@@ -422,6 +503,43 @@
    }
   ]
  },
+ "gallery": {
+  "status": "scored",
+  "arms": [
+   {
+    "label": "Settlement Calendar",
+    "n": 72,
+    "correct": 55,
+    "missed": 17,
+    "wrong": 0,
+    "note": "wrong \u2264 5.1% (95%)"
+   },
+   {
+    "label": "B2: comparative principle",
+    "n": 72,
+    "correct": 56,
+    "missed": 16,
+    "wrong": 0,
+    "note": "wrong \u2264 5.1% (95%)"
+   },
+   {
+    "label": "Static yearly calendar",
+    "n": 72,
+    "correct": 26,
+    "missed": 46,
+    "wrong": 0,
+    "note": "cannot learn a closure"
+   }
+  ],
+  "layers": {
+   "model": 20,
+   "quote": 13,
+   "window": 6,
+   "schema": 1,
+   "injection": 1
+  },
+  "note": "Correct = the calendar after the read equals what the frozen label implies; missed = a labelled change absent; wrong = a change the label does not give."
+ },
  "story": {
   "config": {
    "name": "Calder Bay market (fictional, story)",
@@ -476,14 +594,14 @@
     1
    ]
   ],
-  "status": "planned",
+  "status": "recorded",
   "events": [
    {
     "day": 20795,
     "kind": "CLOSED",
     "mask": 2,
     "close": -1,
-    "recorded_at": 29941320,
+    "recorded_at": 29941792,
     "nday": 20792,
     "key": 29941770,
     "unscheduled": 2,
@@ -493,11 +611,11 @@
   "moments": [
    {
     "label": "before the notice",
-    "minute": 29941319
+    "minute": 29941791
    },
    {
     "label": "when it was recorded",
-    "minute": 29941320
+    "minute": 29941792
    },
    {
     "label": "latest",

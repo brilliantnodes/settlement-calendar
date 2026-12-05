@@ -1,3 +1,1 @@
-{"trade_date": "2026-12-07", "notice": "lcd-closure.html", "decoy": "nfx-closure.html",
- "expected": {"T+1 before": "2026-12-08", "T+1 after": "2026-12-09", "T+2 before": "2026-12-09", "T+2 after": "2026-12-10",
-              "second read": "N_NO_CHANGE", "decoy": "refused (another market)"}}
+{"trade_date": "2026-12-07", "notice": "lcd-closure.html", "decoy": "nfx-closure.html", "expected": {"T+1 before": "2026-12-08", "T+1 after": "2026-12-09", "T+2 before": "2026-12-09", "T+2 after": "2026-12-10", "second read": "refused: the same page was read for this calendar less than 30 minutes ago (re-read limit added after the final audit)", "decoy": "refused (another market)"}}

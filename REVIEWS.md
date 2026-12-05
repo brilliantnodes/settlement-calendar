@@ -87,3 +87,21 @@ tests/direct/test_audit_regressions.py that assert the fixed behaviour.
 | L5 | gallery must run before 23 Dec 2026 | noted in PREREG and README |
 | L6 | UNDETERMINED negatives scored CORRECT | the scorer also reports CORRECT among taken transactions and how many negatives were correct only because the transaction was not taken |
 | L7 | web/node_modules committed | removed from git and ignored |
+
+## 5. Running the gallery and the story (5 December 2026, after this file's section 4)
+
+* **Scorer input.** `eval/score.py` expects one row per notice, but a gallery record also holds deploy and create
+  rows, so it stopped on the first deploy row. The scorer was not changed (its hash is anchored on Studio):
+  `tools/gallery_reads.py` writes `examples/gallery-<arm>-g1-reads.json` with the 72 read rows, and those files are
+  what was scored. The full records are what `tools/verify.py` checked.
+* **UNDETERMINED relabelled by Studio.** 2 SC and 3 B2 reads ended UNDETERMINED (MAJORITY_DISAGREE). Studio later lists
+  them as FINALIZED, which `tools/verify.py` reports as a status mismatch; `tools/check_undetermined.py` shows each
+  calendar holds no stored notice, and the scorer counts them as not taken (pre-state).
+* **Story script.** The first story run (s1) failed at the desk's deployment: `tools/live.py` did not pass the calendar
+  pins that the final audit's M6 fix made a constructor argument. The script now reads the calendar's creator and
+  config hash with `get_calendar` and passes them; run s2 is the reported one, and s1 is kept. The story's expected
+  "second read" (docs/story/story.json) now states the 30-minute re-read refusal from fix C2.
+* **Page text.** The results page still described re-reading an old notice as "no change" (pre-audit wording); it now
+  describes superseded and confirming statements, and the "Read again" step says what to expect.
+* **Try contract** deployed from the final contract file (examples/try-contract.json) and smoke-tested on Studio: a
+  copy of the story calendar moved T+1 for 7 December from the 8th to the 9th after the depository's notice.

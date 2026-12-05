@@ -1,0 +1,44 @@
+{
+ "record": "gallery-sc-g1.json",
+ "rows": [
+  {
+   "id": "n61",
+   "tx": "0xc11fe27d2da60c9645db9d032ce607f35093a22fe73a3296a7a97cce189d4b51",
+   "contract": "0x0A02Fe6Bbd7B36B04896dc4E3C70c5Ce67C02aa8",
+   "recorded_status": "UNDETERMINED",
+   "chain_status_now": null,
+   "consensus_result": "MAJORITY_DISAGREE",
+   "votes": {
+    "0x1B490819e040562a5fb40CD64B1c70D4419c38d1": "agree",
+    "0x21e4F7ba6Ec0fbf70C019fbc0F9A797c3ed1F969": "disagree",
+    "0x240d2d7c8DF220110c26cfFFC532479319Cca0dC": "disagree",
+    "0x5744305308D62592B7De585e1999c4Ea51E03C29": "disagree",
+    "0x6DC61b906F74F44612c5545b0b79486133B3556d": "agree"
+   },
+   "calendar": "N61",
+   "stored_notices_for_calendar": 0,
+   "accepted_notices": 0,
+   "nothing_stored": true
+  },
+  {
+   "id": "n69",
+   "tx": "0xffaefbe5685d69e96ffa8ba7fad2388855a7b2a10c7b57e57e3e0d6a754bd004",
+   "contract": "0x74e276aEe0224A989807a1e1c6c7dE3559A1f7d0",
+   "recorded_status": "UNDETERMINED",
+   "chain_status_now": null,
+   "consensus_result": "MAJORITY_DISAGREE",
+   "votes": {
+    "0x534af64FFB6796Bc69aBf4C26c50788F1fFAfe56": "disagree",
+    "0x6fe9DE3d0adc76D6416A13CD8107aaE49A3CF98F": "disagree",
+    "0xE74a9088aD4d6dBf3C8cABcC0B91072d2a8c8afa": "disagree",
+    "0xe358f855C96d8E7243836cf986eb037175B9467e": "agree",
+    "0xee46B9Dc4c860149B1d140840284e5374854e746": "idle"
+   },
+   "calendar": "N69",
+   "stored_notices_for_calendar": 0,
+   "accepted_notices": 0,
+   "nothing_stored": true
+  }
+ ],
+ "all_nothing_stored": true
+}
