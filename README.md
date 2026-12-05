@@ -52,14 +52,20 @@ agreed on by reading the market's own notice, with no admin key after creation.
   and every validator fetch the page themselves, ask their own model for a verdict (RECORD, NOT_A_CLOSURE, WRONG_MARKET,
   CONDITIONAL, UNCLEAR) and the events with quotes, then code checks everything it can: every quote verbatim on the page,
   the notice date stated with its year, each event's date in its own quote, the market named in the event's paragraph,
-  the window, at most one statement per day and service, and a tripwire that refuses pages addressing AI systems or
-  validators.
-* **Agreement is computed against the stored calendar.** Before the reading, the contract freezes the calendar's current
-  state; every node judges the notice against it, drops the services already in the stated state, and flags each closure
-  scheduled or unscheduled from that state. A recording needs every node's net change (day, kind, services, close time,
-  unscheduled services, notice date) to be identical; any refusal agrees with any refusal. Re-reading an old notice is
-  "no change"; a leader that invents a quote or misreads the scope is rejected. The evidence check and the refusal rule
-  follow our FigureLock contract; equivalence against the stored state is new here.
+  the window, at most one statement per day and service, and a narrow tripwire that refuses pages addressing AI
+  systems, automated readers or validators. Hidden and struck-through text is dropped before reading (a narrow filter
+  too: the real defence is that every node reads the official page itself).
+* **Agreement is computed against the stored calendar.** Before the reading, the contract freezes, for each day and
+  service, the calendar's state and the issue moment of the latest official statement. Every node judges the notice
+  against it: a statement no newer than the one in force is *superseded* (refused, not stored, not counted), a newer
+  one that says the same thing *confirms* (stored, no change), a newer one that changes the state is *live*. So
+  re-reading an old notice changes nothing, and the newest official word wins whatever order notices are read in.
+  Each live closure is flagged scheduled or unscheduled from the frozen state. A recording needs every node's net
+  change (day, kind, services, close time, unscheduled services, notice date, issue minute) to be identical; any
+  refusal agrees with any refusal. A leader that invents a quote or misreads the scope is rejected. The evidence
+  check and the refusal rule follow our FigureLock contract; equivalence against the stored state is new here.
+* **Spam bounds:** only notices that change the calendar count toward its cap of 500; a page may be read again for a
+  calendar after 30 minutes; one account may create at most 10 calendars on a shared instance.
 * **Views (the primitive):** `is_business_day`, `adjust` (UNADJUSTED, FOLLOWING, MODIFIED_FOLLOWING, PRECEDING,
   MODIFIED_PRECEDING), `add_business_days`, `business_days_between`, `settlement_date`, `classify`, `day_status`. Each takes
   a joint calendar (up to four), a service, and `as_of` (a UTC minute; 0 = latest). Events fold in the order they were
@@ -78,31 +84,43 @@ deadline = gl.get_contract_at(CALENDAR).view().settlement_date("CALDERBAY", "202
 open_now = gl.get_contract_at(CALENDAR).view().is_business_day("CALDERBAY,NFX", "2026-12-08", "PAYMENTS", 0)
 ```
 
-Pin the calendar's creator and `config_sha256` (from `get_calendar`), since ids are first come, first served, and wait
-for finality before acting on a newly recorded closure.
+Deploy your own instance (or pin a shared one), pin each calendar's creator and `config_sha256` (from
+`get_calendar`), since ids are first come, first served, and wait for finality before acting on a newly recorded
+closure. The example consumer does all three.
 
 ## Evidence
 
 <!-- RESULTS:BEGIN -->
-* **Real official notices, read live on Studio** (pre-registered and hashed in
-  [eval/real-notices.json](eval/real-notices.json) before the first run): 8 pages from ICE/NYSE, SIFMA, the New York Fed,
-  the Bank of England, GOV.UK, Taiwan's central bank (a Chinese-language typhoon notice) and two TWSE rules pages.
-  **Final code (run e2): 8 of 8 as registered, 0 wrong.** Recorded exactly: the NYSE Carter closure (trading, 9 Jan 2025,
-  scheduled), SIFMA's early close at 14:00 for bonds that day, the Bank of England notice (payments closed 19 Sep 2022) and
-  the GOV.UK bank holiday (19 Sep 2022). Refused, as registered: the New York Fed "no planned change", the Taiwan
-  cheque-relief notice and both rules pages. Records: [examples/real-e2.json](examples/real-e2.json), scored
-  [examples/real-e2-score.json](examples/real-e2-score.json), re-checked on chain 24/24
-  [examples/real-e2-check.json](examples/real-e2-check.json). The first run on the previous code (e1) gave 6 as
-  registered, 2 missed, 0 wrong: SIFMA was refused because the leader's market quote did not contain "SIFMA", and the
-  leader read GOV.UK as not a closure (two of five validators disagreed). After e1 the prompt was changed in one line (the
-  market quote must contain one of the calendar's names); everything else is unchanged. Both runs are kept
-  ([real-e1](examples/real-e1.json), [score](examples/real-e1-score.json), [check](examples/real-e1-check.json)). The
-  gallery below ran only on the final code. No official Taiwan typhoon *closure* page was readable from Studio
-  ([probe r2](examples/fetch-probe-r2.json), [r3](examples/fetch-probe-r3.json)), so Taiwan stays a static exhibit.
+* **Real official notices, read live on Studio.** 8 pages from ICE/NYSE, SIFMA, the New York Fed, the Bank of England,
+  GOV.UK, Taiwan's central bank (a Chinese-language typhoon notice) and two TWSE rules pages, with expected outcomes
+  registered and hashed in [eval/real-notices.json](eval/real-notices.json) before the first run.
+
+  | run | code | result |
+  |---|---|---|
+  | **e1, pre-registered** | before a one-line prompt change | **6 as registered, 2 missed, 0 wrong** |
+  | e2 | after the prompt change; same 8 notices, so not held out | 8 as registered, 0 wrong |
+  | e3 | final contract (after the audit fixes); same 8 notices | 8 as registered, 0 wrong |
+
+  In e1, SIFMA's early-close recommendation was refused because the leader's market quote did not contain "SIFMA"
+  (the cause of the prompt change), and the GOV.UK bank-holiday release was read as not a closure by the leader, with
+  two of five validators disagreeing; that miss was validator variance, not the prompt. Margins matter: in e2 the NYSE
+  and GOV.UK records passed 3 to 2, and in e3 the NYSE record passed 3 to 2 again. A refusal is accepted when a majority
+  would not record either, so a 3-2 vote shows two validators reading the same page differently. All three runs are
+  kept and checked against the chain, 24 of 24 transactions each ([e1](examples/real-e1.json),
+  [score](examples/real-e1-score.json), [check](examples/real-e1-check.json); [e2](examples/real-e2.json),
+  [score](examples/real-e2-score.json), [check](examples/real-e2-check.json); [e3](examples/real-e3.json),
+  [score](examples/real-e3-score.json), [check](examples/real-e3-check.json)). No official Taiwan typhoon *closure*
+  page was readable from Studio ([probe r2](examples/fetch-probe-r2.json), [r3](examples/fetch-probe-r3.json)), so Taiwan
+  stays a static exhibit ([examples/static-exhibit.json](examples/static-exhibit.json), from
+  [tools/static_exhibit.py](tools/static_exhibit.py)).
 * **Blind trap gallery:** 72 fictional notices (12 kinds x 6) written by a separate agent from
   [eval/TAXONOMY.md](eval/TAXONOMY.md) without seeing the prompt or the code, labelled independently by a second agent
-  (72/72 agreement on every scored field), frozen and hashed ([eval/FROZEN.json](eval/FROZEN.json)); scorer and
-  hypotheses committed first ([eval/PREREG.md](eval/PREREG.md)). Studio runs pending.
+  (agreement on every scored field), frozen and hashed ([eval/FROZEN.json](eval/FROZEN.json)); scorer and hypotheses
+  committed first ([eval/PREREG.md](eval/PREREG.md)); the gallery contracts are pinned by SHA-256 in PREREG amendment 1
+  and the pre-registration hash is anchored on Studio ([eval/ANCHOR.json](eval/ANCHOR.json)) before any gallery
+  transaction. The notices were swept into the same commit as the engine rewrite; REVIEWS.md says plainly who saw
+  what, and when. Studio runs pending (they must run before 23 December 2026, when the window starts refusing the
+  earliest events).
 * **Date engine:** 100,000 random cases, 163,634 checks against QuantLib 1.44 and numpy (random holiday sets and the real
   NYSE, TARGET, UK and Taiwan calendars, joint calendars, four rolling conventions, T+n, business days between): **0
   mismatches** ([examples/crosscheck.json](examples/crosscheck.json)). The claim covers arithmetic on fixed holiday sets.
@@ -142,7 +160,9 @@ these decides an unscheduled closure without an admin or a file.
 
 * The calendar trusts the sources chosen at creation; a compromised official site, or an open redirect on it, is out of scope.
 * Weekends cannot be reopened (make-up working days). Early-close times use the calendar's fixed UTC offset.
-* Refusal reasons stored on chain are the leader's; validators do not report theirs.
+* Refusal reasons stored on chain are the leader's (checked against the known codes); validators do not report theirs.
+* A validator that finds no issue time where the leader found one disagrees (the issue minute orders statements), so
+  such notices may need to be sent again.
 * The scheduled/unscheduled flag uses the calendar as it stood before the notice, as stored when it was read.
 * Notices the model reads poorly end refused, not guessed. Studio is a test network.
 

@@ -151,7 +151,7 @@ function evidence() {
       const tr = el("tr"); const a = el("td"); a.append(link(x.url, x.name)); tr.append(a, el("td", null, x.expected));
       for (const c of cols) {
         const v = x.runs[c.run]; const td = el("td", v ? (v.outcome === "CORRECT" ? "ok" : v.outcome === "MISSED" ? "miss" : "bad") : "");
-        if (v) { td.append(document.createTextNode(`${v.got} · votes ${v.votes} `)); if (v.tx) td.append(link(`${EXPLORER}/tx/${v.tx}`, "tx")); }
+        if (v) { td.append(document.createTextNode(`${v.got} · ${v.votes} `)); if (v.tx) td.append(link(`${EXPLORER}/tx/${v.tx}`, "tx")); }
         tr.append(td);
       }
       tb.append(tr);

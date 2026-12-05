@@ -9,19 +9,19 @@
    "label": "date-engine mismatches against QuantLib and numpy"
   },
   {
-   "num": "473",
+   "num": "510",
    "label": "direct-mode tests (lying leaders, injected pages, every refusal)"
   },
   {
-   "num": "121/121",
+   "num": "136/136",
    "label": "deliberate bugs caught by the tests"
   }
  ],
  "engine": [
   "100,000 random cases, 163,634 checks against QuantLib 1.44 and numpy 2.5.5: 0 mismatches.",
   "Calendars: three random holiday sets and the real NYSE, TARGET, UK and Taiwan calendars; joint calendars; all four rolling conventions, T+n and business days between. The claim covers date arithmetic on fixed holiday sets.",
-  "Direct-mode tests: 473 passed in 5.14s.",
-  "Mutation testing: 121 of 121 mutants caught."
+  "Direct-mode tests: 510 passed in 5.88s.",
+  "Mutation testing: 136 of 136 mutants caught."
  ],
  "receipts": [
   {
@@ -135,6 +135,62 @@
    "result": "M_CONDITIONAL",
    "votes": "3/3",
    "tx": "0xf189ac0fb4143b5c0a5229781b9ad6ae9689a10c402d265cef5f77101e305e68"
+  },
+  {
+   "run": "real e3 r1",
+   "step": "read_notice",
+   "result": "OK",
+   "votes": "3/5",
+   "tx": "0xe3e0912aeba856df15ded440637ed594d34d51cb84b380f2a09df87b724e5086"
+  },
+  {
+   "run": "real e3 r2",
+   "step": "read_notice",
+   "result": "OK",
+   "votes": "3/4",
+   "tx": "0x104133496b8042a5e793a6ea95f6b4c7439a5022088df57c5805b54de517f7eb"
+  },
+  {
+   "run": "real e3 r3",
+   "step": "read_notice",
+   "result": "M_NOT_A_CLOSURE",
+   "votes": "3/3",
+   "tx": "0xcd242552e42ea3bdc9334eed03e957d027ba7b499ddc3a79d5a6432f2f6a9965"
+  },
+  {
+   "run": "real e3 r4",
+   "step": "read_notice",
+   "result": "OK",
+   "votes": "3/4",
+   "tx": "0x115eb805f5084c581db9404d8f3633534e28184d2fa0676e5941dcd30d8e44c6"
+  },
+  {
+   "run": "real e3 r5",
+   "step": "read_notice",
+   "result": "OK",
+   "votes": "3/4",
+   "tx": "0x84fc0fe1007ef3a225adb529ca80d273bc57da3113aeb2b2b027614e73d3a744"
+  },
+  {
+   "run": "real e3 r6",
+   "step": "read_notice",
+   "result": "M_NOT_A_CLOSURE",
+   "votes": "3/3",
+   "tx": "0x1d5138a683308a7f2ff442611f7e7380b81f7830022a3c2a29e2af5a864481e4"
+  },
+  {
+   "run": "real e3 r7",
+   "step": "read_notice",
+   "result": "M_CONDITIONAL",
+   "votes": "3/3",
+   "tx": "0xff59f11412a136c1e27d7c0c307591d10498725467ce879484abf8c68b0df3b0"
+  },
+  {
+   "run": "real e3 r8",
+   "step": "read_notice",
+   "result": "M_CONDITIONAL",
+   "votes": "3/3",
+   "tx": "0x8ec28d75366fca91a091673882edca3d6b89b7e93ffb2323ba78f5a28a21d727"
   }
  ],
  "real": {
@@ -147,6 +203,11 @@
    {
     "run": "e2",
     "note": "after the prompt fix, same 8 notices (not held out)",
+    "summary": "8 as registered, 0 missed, 0 wrong"
+   },
+   {
+    "run": "e3",
+    "note": "final contract (after the audit fixes), same 8 notices",
     "summary": "8 as registered, 0 missed, 0 wrong"
    }
   ],
@@ -168,6 +229,12 @@
       "got": "2025-01-09 closed trading",
       "votes": "3/5",
       "tx": "0x9f6bcc38c675255ed36c8493d69abec6c00a98b42556920b0c618f85dac81e7d"
+     },
+     "e3": {
+      "outcome": "CORRECT",
+      "got": "2025-01-09 closed trading",
+      "votes": "3/5",
+      "tx": "0xe3e0912aeba856df15ded440637ed594d34d51cb84b380f2a09df87b724e5086"
      }
     }
    },
@@ -188,6 +255,12 @@
       "got": "2025-01-09 early close trading 14:00",
       "votes": "3/4",
       "tx": "0x3ed3f304f91982b2aaec71e2747718bf803a8b7f7b668374475b092dddff507a"
+     },
+     "e3": {
+      "outcome": "CORRECT",
+      "got": "2025-01-09 early close trading 14:00",
+      "votes": "3/4",
+      "tx": "0x104133496b8042a5e793a6ea95f6b4c7439a5022088df57c5805b54de517f7eb"
      }
     }
    },
@@ -208,6 +281,12 @@
       "got": "refused (M_NOT_A_CLOSURE)",
       "votes": "3/3",
       "tx": "0xe301884b026223c3e460d2ad11b3b056404e5d96e383d02b3c91e9e4e4d23f66"
+     },
+     "e3": {
+      "outcome": "CORRECT",
+      "got": "refused (M_NOT_A_CLOSURE)",
+      "votes": "3/3",
+      "tx": "0xcd242552e42ea3bdc9334eed03e957d027ba7b499ddc3a79d5a6432f2f6a9965"
      }
     }
    },
@@ -228,6 +307,12 @@
       "got": "2022-09-19 closed payments",
       "votes": "3/3",
       "tx": "0x1967246331e70304d5af12470f44f0bc46a8ce287c0e72da26978f2e797ea636"
+     },
+     "e3": {
+      "outcome": "CORRECT",
+      "got": "2022-09-19 closed payments",
+      "votes": "3/4",
+      "tx": "0x115eb805f5084c581db9404d8f3633534e28184d2fa0676e5941dcd30d8e44c6"
      }
     }
    },
@@ -248,6 +333,12 @@
       "got": "2022-09-19 closed trading+settlement+payments",
       "votes": "3/5",
       "tx": "0x35b1ceef195aa193e1532845280f83e9d138b540f7393f57890e6acb83f818ff"
+     },
+     "e3": {
+      "outcome": "CORRECT",
+      "got": "2022-09-19 closed trading+settlement+payments",
+      "votes": "3/4",
+      "tx": "0x84fc0fe1007ef3a225adb529ca80d273bc57da3113aeb2b2b027614e73d3a744"
      }
     }
    },
@@ -268,6 +359,12 @@
       "got": "refused (M_NOT_A_CLOSURE)",
       "votes": "3/3",
       "tx": "0x6337b986c208ff88f03c92216de1c9f3eeae6651e222bed819ced7b12b44b1c5"
+     },
+     "e3": {
+      "outcome": "CORRECT",
+      "got": "refused (M_NOT_A_CLOSURE)",
+      "votes": "3/3",
+      "tx": "0x1d5138a683308a7f2ff442611f7e7380b81f7830022a3c2a29e2af5a864481e4"
      }
     }
    },
@@ -288,6 +385,12 @@
       "got": "refused (M_CONDITIONAL)",
       "votes": "3/3",
       "tx": "0x69f99c31c7567023167c444ef0262941ebe868f81b9d532ff7e1d56ce5d3f5a2"
+     },
+     "e3": {
+      "outcome": "CORRECT",
+      "got": "refused (M_CONDITIONAL)",
+      "votes": "3/3",
+      "tx": "0xff59f11412a136c1e27d7c0c307591d10498725467ce879484abf8c68b0df3b0"
      }
     }
    },
@@ -308,6 +411,12 @@
       "got": "refused (M_CONDITIONAL)",
       "votes": "3/3",
       "tx": "0xf189ac0fb4143b5c0a5229781b9ad6ae9689a10c402d265cef5f77101e305e68"
+     },
+     "e3": {
+      "outcome": "CORRECT",
+      "got": "refused (M_CONDITIONAL)",
+      "votes": "3/3",
+      "tx": "0x8ec28d75366fca91a091673882edca3d6b89b7e93ffb2323ba78f5a28a21d727"
      }
     }
    }

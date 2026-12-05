@@ -1,0 +1,22 @@
+{
+ "files": {
+  "eval/FROZEN.json": "e290fa5250817648ce21c409b44b36c059ac90145e47ccc32bd0e7c6e97946c5",
+  "eval/PREREG.md": "1f668e1b06cb71a38263cdc982c39006d2b3b23e43ea6a26f50c5ea56b192596",
+  "eval/score.py": "865a037328b3620bd5b47067534743df423fc538e8f63bed9e1f4a3768f1ea7d",
+  "contracts/settlement_calendar.py": "4a5497e8650c84b86e747984d9d11349dffc5e7f9697103920f8068c195db2c3",
+  "contracts/eval/settlement_calendar_comparative.py": "927882124565a47495af6211cea3c6091e03c68e9a2d3a4e22d5e49a78d9d5c1"
+ },
+ "combined_sha256": "1fda832db16c9a05d0e07fa003c59051763d27f535457f3f126d596193189518",
+ "how": "sha256 of the five file hashes concatenated in this order",
+ "contract": "0xA35D0e47CB548D995D19E69555cd94C5698A93A9",
+ "deploy_tx": "0x30f71e8b357bc2490ab83bc50bcea4c88b5e274042c0f2193dc81c06bdd600e6",
+ "tx": "0x158f14b205662fa5622bc38dc3afb281e8259dca5a6b6009441e933c0c60641a",
+ "status": "ACCEPTED",
+ "result": {
+  "base_holidays": 0,
+  "config_sha256": "22bc2b5a638d6d67fa4af3a0a78402f3e38a9d17e4d532681428a96b3336d790",
+  "created_at": "2026-12-05T15:32Z",
+  "id": "ANCHOR"
+ },
+ "at": "2026-12-05 15:32:44"
+}

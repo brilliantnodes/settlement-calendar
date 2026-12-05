@@ -71,7 +71,7 @@ caught   68 market names by substring (review H3)
 caught   69 notice date not required (review C1)
 caught   70 notice dated after the transaction accepted
 caught   71 issue time taken without its quote
-MISSED   72 issue time quote need not carry the notice date
+caught   72 issue time quote need not carry the notice date
 caught   73 announced time ignores the time zone
 caught   74 more than four events accepted
 caught   75 unknown kind accepted
@@ -107,23 +107,23 @@ caught  104 validator accepts on any RECORD
 caught  105 leader check passes when the validator cannot fetch
 caught  106 well_formed accepts out-of-range masks
 caught  107 snapshot misses event days
-MISSED  108 confirming notices count toward the cap (audit C2)
+caught  108 confirming notices count toward the cap (audit C2)
 caught  109 events stored without the issue key
 caught  110 unscheduled flag not stored
-MISSED  111 day index loses earlier events
+caught  111 day index loses earlier events
 caught  112 leader quotes stored for refusals
 caught  113 settlement date uses trading
 caught  114 joint ids may repeat
 caught  115 clock may go backwards
 caught  116 weekend statements kept (audit C2)
 caught  117 snapshot keys ignored
-MISSED  118 latest key ignores the service
+caught  118 latest key ignores the service
 caught  119 no per-URL cooldown
 caught  120 no per-creator cap (audit M2)
 caught  121 refusals always stored (audit M5)
 caught  122 refusal codes not checked (audit M3)
 caught  123 refusal detail unbounded (audit M3)
-MISSED  124 issue minute not checked
+caught  124 issue minute not checked
 caught  125 hidden classes ignored (audit M4)
 caught  126 stylesheet rules ignored (audit M4)
 caught  127 institution check off (audit L3)
@@ -136,4 +136,4 @@ caught  133 SettlementDeadline: cycle 6 accepted
 caught  134 SettlementDeadline: double confirm allowed
 caught  135 SettlementDeadline: anyone may confirm (audit M6)
 caught  136 SettlementDeadline: pins not checked
-131 of 136 mutants caught: missed issue time quote need not carry the notice date; confirming notices count toward the cap (audit C2); day index loses earlier events; latest key ignores the service; issue minute not checked
+136 of 136 mutants caught
