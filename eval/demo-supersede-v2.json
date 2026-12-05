@@ -1,0 +1,44 @@
+{
+ "what": "Second declaration, before run d2 (the first run, d1, found the local-day bug of REVIEWS section 6 and is kept). Demonstration of the stateful rule (superseded / confirming statements) on Studio. Not part of the pre-registered gallery. Contract: the new try contract (contract file SHA-256 16f5caff..., with the local-day fix).",
+ "pages": {
+  "A": "docs/demo/lcd-closure-9dec.html (LCD closes SETTLEMENT on Wed 9 Dec 2026; issued 5 Dec 2026 20:00 local)",
+  "B": "docs/demo/lcd-cancel-9dec.html (LCD cancels that closure; issued 6 Dec 2026 05:10 local)"
+ },
+ "expected": [
+  {
+   "calendar": "DEMOA",
+   "step": "read A",
+   "expect": "OK: CLOSED 2026-12-09 SETTLEMENT, scheduled (announced 5 Dec 20:00 local, before the cutoff of 7 Dec 09:00; the first declaration wrongly said unscheduled)"
+  },
+  {
+   "calendar": "DEMOA",
+   "step": "views after A",
+   "expect": "settlement_date(2026-12-08, T+1) = 2026-12-10; is_business_day(2026-12-09, TRADING) = true; classify(2026-12-09, SETTLEMENT) = SCHEDULED_HOLIDAY"
+  },
+  {
+   "calendar": "DEMOA",
+   "step": "read B",
+   "expect": "OK: CANCEL_CLOSURE 2026-12-09 SETTLEMENT"
+  },
+  {
+   "calendar": "DEMOA",
+   "step": "views after B",
+   "expect": "settlement_date(2026-12-08, T+1) = 2026-12-09 now; = 2026-12-10 as of the minute before B was recorded"
+  },
+  {
+   "calendar": "DEMOB",
+   "step": "read B first",
+   "expect": "OK_CONFIRM (a newer statement that says what the calendar already says: stored, no change)"
+  },
+  {
+   "calendar": "DEMOB",
+   "step": "read A (older)",
+   "expect": "N_SUPERSEDED (not stored, not counted); 9 Dec stays a settlement day"
+  },
+  {
+   "calendar": "DEMOA",
+   "step": "read A again, at least 30 minutes after the first read",
+   "expect": "N_SUPERSEDED; 9 Dec stays a settlement day"
+  }
+ ]
+}
