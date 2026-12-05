@@ -56,7 +56,7 @@ BASE_2026 = [{"date": "2026-12-25", "scope": ["TRADING", "SETTLEMENT", "PAYMENTS
 
 def config(**kw) -> dict:
     c = {"name": "Port Meridian Exchange (fictional)", "market_names": ["Port Meridian Exchange", "PMX"], "utc_offset_min": 480,
-         "weekend": [5, 6], "base": BASE_2026, "sources": [SITE]}
+         "weekend": [5, 6], "base": BASE_2026, "sources": [{"prefix": SITE, "fetch": "get"}]}
     c.update(kw)
     return c
 
