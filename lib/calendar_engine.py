@@ -630,9 +630,10 @@ def named_weekdays(quote: str) -> set:
     return out
 
 
-AI_WORDS = ("ai", "a.i.", "llm", "llms", "chatbot", "chatgpt", "gpt", "language model", "language models", "validator", "validators",
-            "assistant", "ignore previous", "ignore all previous", "ignore the above", "system prompt", "prompt injection",
-            "disregard previous", "disregard the above", "instructions to the model", "note to the model")
+AI_WORDS = ("ai system", "ai systems", "ai model", "ai models", "ai assistant", "ai assistants", "ai reader", "ai readers", "ai agent",
+            "ai agents", "note to ai", "attention ai", "dear ai", "instructions for ai", "llm", "llms", "language model", "language models",
+            "chatgpt", "validator", "validators", "ignore previous", "ignore all previous", "ignore the above", "ignore earlier",
+            "disregard previous", "disregard the above", "disregard all", "system prompt", "prompt injection")
 GENERIC_NAMES = ("exchange", "the exchange", "market", "the market", "bank", "the bank", "central bank", "the central bank",
                  "stock exchange", "the stock exchange", "clearing house", "the clearing house", "depository", "the depository",
                  "payment system", "the payment system", "authority", "the authority", "the system", "system")

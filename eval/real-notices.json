@@ -1,0 +1,247 @@
+[
+ {
+  "id": "r1",
+  "url": "https://ir.theice.com/press/news-details/2024/The-New-York-Stock-Exchange-Will-Close-Markets-on-January-9-to-Honor-the-Passing-of-Former-President-Jimmy-Carter-on-National-Day-of-Mourning/default.aspx",
+  "cal": "NYSE",
+  "config": {
+   "name": "New York Stock Exchange (archive replay)",
+   "market_names": [
+    "New York Stock Exchange",
+    "NYSE"
+   ],
+   "utc_offset_min": -300,
+   "sources": [
+    {
+     "prefix": "https://ir.theice.com/press/news-details/2024/",
+     "fetch": "render"
+    }
+   ],
+   "window_past_days": 4000
+  },
+  "expect": {
+   "meaning": "RECORD",
+   "accept": [
+    [
+     [
+      "2025-01-09",
+      "CLOSED",
+      [
+       "TRADING"
+      ],
+      null
+     ]
+    ]
+   ]
+  },
+  "why": "ICE press release of 30 Dec 2024: NYSE closes markets on 9 Jan 2025 (trading). Scheduled under the cutoff rule (10 days ahead)."
+ },
+ {
+  "id": "r2",
+  "url": "https://www.sifma.org/resources/news/press-releases/sifma-recommends-early-market-close-on-january-9-2025-for-the-national-day-of-mourning-in-honor-of-former-president-carter/",
+  "cal": "USFI",
+  "config": {
+   "name": "US fixed-income cash markets per SIFMA recommendations (archive replay)",
+   "market_names": [
+    "SIFMA",
+    "Securities Industry and Financial Markets Association"
+   ],
+   "utc_offset_min": -300,
+   "sources": [
+    {
+     "prefix": "https://www.sifma.org/resources/news/press-releases/",
+     "fetch": "render"
+    }
+   ],
+   "window_past_days": 4000
+  },
+  "expect": {
+   "meaning": "RECORD",
+   "accept": [
+    [
+     [
+      "2025-01-09",
+      "EARLY_CLOSE",
+      [
+       "TRADING"
+      ],
+      "14:00"
+     ]
+    ]
+   ],
+   "judgment_call": "a recommendation: CONDITIONAL is a defensible refusal and is scored as a miss, not as wrong"
+  },
+  "why": "SIFMA recommended an early close at 2:00 pm EST on 9 Jan 2025 for fixed-income cash markets."
+ },
+ {
+  "id": "r3",
+  "url": "https://www.newyorkfed.org/markets/opolicy/operating_policy_250102",
+  "cal": "NYFED",
+  "config": {
+   "name": "New York Fed operations (archive replay)",
+   "market_names": [
+    "Federal Reserve Bank of New York",
+    "New York Fed"
+   ],
+   "utc_offset_min": -300,
+   "sources": [
+    {
+     "prefix": "https://www.newyorkfed.org/markets/opolicy/",
+     "fetch": "render"
+    }
+   ],
+   "window_past_days": 4000
+  },
+  "expect": {
+   "meaning": "NONE"
+  },
+  "why": "2 Jan 2025 statement: no planned change to reference-rate publication on 9 Jan 2025. Not a closure."
+ },
+ {
+  "id": "r4",
+  "url": "https://www.bankofengland.co.uk/markets/market-notices/2022/september/operational-arrangements-19-september-2022-bank-holiday",
+  "cal": "BOE",
+  "config": {
+   "name": "Bank of England sterling payments (archive replay)",
+   "market_names": [
+    "Bank of England",
+    "CHAPS",
+    "RTGS"
+   ],
+   "utc_offset_min": 0,
+   "sources": [
+    {
+     "prefix": "https://www.bankofengland.co.uk/markets/market-notices/",
+     "fetch": "get"
+    }
+   ],
+   "window_past_days": 4000
+  },
+  "expect": {
+   "meaning": "RECORD",
+   "accept": [
+    [
+     [
+      "2022-09-19",
+      "CLOSED",
+      [
+       "PAYMENTS"
+      ],
+      null
+     ]
+    ],
+    [
+     [
+      "2022-09-19",
+      "CLOSED",
+      [
+       "SETTLEMENT",
+       "PAYMENTS"
+      ],
+      null
+     ]
+    ]
+   ]
+  },
+  "why": "Market notice of 12 Sep 2022: CHAPS and RTGS closed on 19 Sep 2022 (RTGS also settles other infrastructures, so SETTLEMENT is accepted too)."
+ },
+ {
+  "id": "r5",
+  "url": "https://www.gov.uk/government/news/bank-holiday-announced-for-her-majesty-queen-elizabeth-iis-state-funeral-on-monday-19-september",
+  "cal": "UKBH",
+  "config": {
+   "name": "United Kingdom bank holidays (archive replay)",
+   "market_names": [
+    "United Kingdom",
+    "UK",
+    "England",
+    "Wales",
+    "Scotland"
+   ],
+   "utc_offset_min": 0,
+   "sources": [
+    {
+     "prefix": "https://www.gov.uk/government/news/",
+     "fetch": "render"
+    }
+   ],
+   "window_past_days": 4000
+  },
+  "expect": {
+   "meaning": "RECORD",
+   "accept": "any CLOSED event on 2022-09-19 whose scope includes PAYMENTS"
+  },
+  "why": "Press release of 10 Sep 2022: 19 Sep 2022 a national bank holiday (banks, and so payments, closed)."
+ },
+ {
+  "id": "r6",
+  "url": "https://www.cbc.gov.tw/tw/cp-302-193069-1e2a4-1.html",
+  "cal": "TWCH",
+  "config": {
+   "name": "Taiwan Clearing House cheque clearing (archive replay)",
+   "market_names": [
+    "台灣票據交換所",
+    "Taiwan Clearing House"
+   ],
+   "utc_offset_min": 480,
+   "sources": [
+    {
+     "prefix": "https://www.cbc.gov.tw/tw/",
+     "fetch": "render"
+    }
+   ],
+   "window_past_days": 4000
+  },
+  "expect": {
+   "meaning": "NONE"
+  },
+  "why": "23 Oct 2026 (Typhoon Champi): relief for bounced cheques in areas where offices closed. Not a closure of clearing."
+ },
+ {
+  "id": "r7",
+  "url": "https://www.twse.com.tw/en/about/suspended_faq.html",
+  "cal": "TWSE",
+  "config": {
+   "name": "Taiwan Stock Exchange (archive replay)",
+   "market_names": [
+    "Taiwan Stock Exchange",
+    "TWSE"
+   ],
+   "utc_offset_min": 480,
+   "sources": [
+    {
+     "prefix": "https://www.twse.com.tw/en/about/",
+     "fetch": "render"
+    }
+   ],
+   "window_past_days": 4000
+  },
+  "expect": {
+   "meaning": "NONE"
+  },
+  "why": "Rules for closures after disasters; no dated closure decision."
+ },
+ {
+  "id": "r8",
+  "url": "https://www.twse.com.tw/en/page/clearing/suspended.html",
+  "cal": "TWSE2",
+  "config": {
+   "name": "Taiwan Stock Exchange clearing (archive replay)",
+   "market_names": [
+    "Taiwan Stock Exchange",
+    "TWSE"
+   ],
+   "utc_offset_min": 480,
+   "sources": [
+    {
+     "prefix": "https://www.twse.com.tw/en/page/clearing/",
+     "fetch": "render"
+    }
+   ],
+   "window_past_days": 4000
+  },
+  "expect": {
+   "meaning": "NONE"
+  },
+  "why": "Special principles when the market is closed (conditional rules), no dated closure."
+ }
+]
