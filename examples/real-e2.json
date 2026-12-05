@@ -1,0 +1,652 @@
+{
+ "kind": "real",
+ "tag": "e2",
+ "code_sha256": "49e306a50d5dfb0649ea3a0736a3930194c916419e5d299d53110b2f6f1618dd",
+ "notices_sha256": "c651f06e2d32bb65367274edc6cf35fb6ef1357229f4ebc38a34c9d55dd920d6",
+ "rows": [
+  {
+   "kind": "real",
+   "id": "r4",
+   "step": "deploy",
+   "contract": "0xc70b7ED19d606d1aE5d27A291D6F6e9fc15aAf85",
+   "tx": "0x8033d299b29db5b88001f7b8beca207e70e3ec513533b0ef41d2e3007fe4a012",
+   "status": "ACCEPTED"
+  },
+  {
+   "kind": "real",
+   "id": "r3",
+   "step": "deploy",
+   "contract": "0xdf7fE721AbbD92D0FD2c090e73fF107d185b136d",
+   "tx": "0xf50a43898d9dde27ebc82563fc8aa7cf0fcdf2cc6721e394efd11a6b3aa57fec",
+   "status": "ACCEPTED"
+  },
+  {
+   "kind": "real",
+   "id": "r2",
+   "step": "deploy",
+   "contract": "0x513107bEbB777947bD4Be2FdFcB8d4Af596A072B",
+   "tx": "0xb87cb658188bafdd366e26f3800c5ae3ff66296389a73a5faf91838b0bec285d",
+   "status": "ACCEPTED"
+  },
+  {
+   "kind": "real",
+   "id": "r1",
+   "step": "deploy",
+   "contract": "0x56d24cd9Fd6ABA2cC309B1be8A8cC0DE48122711",
+   "tx": "0xdc3fad2c07325db7f0df163e8cd0311d4bd8f17972fc20596d18952193fef34d",
+   "status": "ACCEPTED"
+  },
+  {
+   "kind": "real",
+   "id": "r4",
+   "step": "create",
+   "contract": "0xc70b7ED19d606d1aE5d27A291D6F6e9fc15aAf85",
+   "tx": "0x1ace62ce3d88e830cea486832ebcf88121083fcc99b02c81b6c19fce222d6362",
+   "status": "ACCEPTED",
+   "execution": "SUCCESS",
+   "result": {
+    "base_holidays": 0,
+    "config_sha256": "97847e52f0baf30a80537ce8b611e14c097472f009c8eb3079a3a902f8f1f0f7",
+    "created_at": "2026-12-05T14:39Z",
+    "id": "BOE"
+   },
+   "votes": {
+    "0x22Eda431B7fBC1216baE3b077a78c973a8719c58": "agree",
+    "0x4eeaD269a60bB89c98a23c1BCd0bd101CafD90E0": "agree",
+    "0x534af64FFB6796Bc69aBf4C26c50788F1fFAfe56": "agree",
+    "0xe358f855C96d8E7243836cf986eb037175B9467e": "idle",
+    "0xee46B9Dc4c860149B1d140840284e5374854e746": "agree"
+   },
+   "at": "2026-12-05 14:39:41",
+   "decision": null,
+   "code": null,
+   "layer": null,
+   "events": []
+  },
+  {
+   "kind": "real",
+   "id": "r2",
+   "step": "create",
+   "contract": "0x513107bEbB777947bD4Be2FdFcB8d4Af596A072B",
+   "tx": "0x03b1c7c16e32ea78ebc7471188650a98e7d56fb1f0ec31ea74dc3eb059fd3063",
+   "status": "ACCEPTED",
+   "execution": "SUCCESS",
+   "result": {
+    "base_holidays": 0,
+    "config_sha256": "b3f621e2962bdbed11bc757d60f28e1ede1db2900cf079288a0d612ea208ec91",
+    "created_at": "2026-12-05T14:39Z",
+    "id": "USFI"
+   },
+   "votes": {
+    "0x4eeaD269a60bB89c98a23c1BCd0bd101CafD90E0": "idle",
+    "0x5e880d85a70De78dDEf86236d57c42e73F560615": "agree",
+    "0x6fe9DE3d0adc76D6416A13CD8107aaE49A3CF98F": "agree",
+    "0x725Ab89db6A9DD886Ba71Bc5E63a01070C325bE3": "agree",
+    "0xBE58b43DF1d991e054F743Cc5571dD7029F3B888": "agree"
+   },
+   "at": "2026-12-05 14:39:41",
+   "decision": null,
+   "code": null,
+   "layer": null,
+   "events": []
+  },
+  {
+   "kind": "real",
+   "id": "r3",
+   "step": "create",
+   "contract": "0xdf7fE721AbbD92D0FD2c090e73fF107d185b136d",
+   "tx": "0x74ca0a4787315eb9f563d909934700ed31e299ad10a9ed193e907b92d8babeb5",
+   "status": "ACCEPTED",
+   "execution": "SUCCESS",
+   "result": {
+    "base_holidays": 0,
+    "config_sha256": "285f9806d95af3a98e8732c1c9e323ee99924c9eedad60b6023ef1cc9445fc5f",
+    "created_at": "2026-12-05T14:39Z",
+    "id": "NYFED"
+   },
+   "votes": {
+    "0x22Eda431B7fBC1216baE3b077a78c973a8719c58": "agree",
+    "0x23A15A452F19D1B616276fedC5B8B51d69082959": "idle",
+    "0x5744305308D62592B7De585e1999c4Ea51E03C29": "agree",
+    "0x62718FbDf0509A398aA525C152D60c1F7A9d33D3": "agree",
+    "0x6fe9DE3d0adc76D6416A13CD8107aaE49A3CF98F": "idle"
+   },
+   "at": "2026-12-05 14:39:42",
+   "decision": null,
+   "code": null,
+   "layer": null,
+   "events": []
+  },
+  {
+   "kind": "real",
+   "id": "r1",
+   "step": "create",
+   "contract": "0x56d24cd9Fd6ABA2cC309B1be8A8cC0DE48122711",
+   "tx": "0x01c4a888cd1fbab59d38c9d3a691b08973c78e3827c0715e4f9be89c4c63bb21",
+   "status": "ACCEPTED",
+   "execution": "SUCCESS",
+   "result": {
+    "base_holidays": 0,
+    "config_sha256": "47f129440acbf7652b4a4b28bc6eada83738d3497cecb2455f2408f8b4f2c853",
+    "created_at": "2026-12-05T14:39Z",
+    "id": "NYSE"
+   },
+   "votes": {
+    "0x6fe9DE3d0adc76D6416A13CD8107aaE49A3CF98F": "agree",
+    "0x725Ab89db6A9DD886Ba71Bc5E63a01070C325bE3": "agree",
+    "0x813890bC5bEDEB4F5437570962379F04738F18Cb": "idle",
+    "0xBE58b43DF1d991e054F743Cc5571dD7029F3B888": "agree",
+    "0xE74a9088aD4d6dBf3C8cABcC0B91072d2a8c8afa": "idle"
+   },
+   "at": "2026-12-05 14:39:42",
+   "decision": null,
+   "code": null,
+   "layer": null,
+   "events": []
+  },
+  {
+   "kind": "real",
+   "id": "r4",
+   "step": "read",
+   "contract": "0xc70b7ED19d606d1aE5d27A291D6F6e9fc15aAf85",
+   "tx": "0x1967246331e70304d5af12470f44f0bc46a8ce287c0e72da26978f2e797ea636",
+   "status": "ACCEPTED",
+   "execution": "SUCCESS",
+   "result": {
+    "announced_at": "2022-09-12T23:59Z",
+    "code": "OK",
+    "decision": "RECORD",
+    "events": [
+     {
+      "announced_at": 27717119,
+      "cal": "BOE",
+      "close": -1,
+      "date": "2022-09-19",
+      "day": 19254,
+      "kind": "CLOSED",
+      "mask": 4,
+      "nday": 19247,
+      "notice": 0,
+      "notice_date": "2022-09-12",
+      "recorded_at": 29941359,
+      "retroactive": true,
+      "scope": [
+       "PAYMENTS"
+      ],
+      "seq": 0,
+      "unscheduled": 0
+     }
+    ],
+    "layer": "",
+    "notice": 0,
+    "notice_date": "2022-09-12"
+   },
+   "votes": {
+    "0x21e4F7ba6Ec0fbf70C019fbc0F9A797c3ed1F969": "agree",
+    "0x240d2d7c8DF220110c26cfFFC532479319Cca0dC": "idle",
+    "0x534af64FFB6796Bc69aBf4C26c50788F1fFAfe56": "agree",
+    "0x5e880d85a70De78dDEf86236d57c42e73F560615": "idle",
+    "0x813890bC5bEDEB4F5437570962379F04738F18Cb": "agree"
+   },
+   "at": "2026-12-05 14:40:01",
+   "decision": "RECORD",
+   "code": "OK",
+   "layer": "",
+   "events": [
+    {
+     "day": 19254,
+     "kind": "CLOSED",
+     "mask": 4,
+     "close": -1,
+     "unscheduled": 0
+    }
+   ],
+   "attempt": 1
+  },
+  {
+   "kind": "real",
+   "id": "r3",
+   "step": "read",
+   "contract": "0xdf7fE721AbbD92D0FD2c090e73fF107d185b136d",
+   "tx": "0xe301884b026223c3e460d2ad11b3b056404e5d96e383d02b3c91e9e4e4d23f66",
+   "status": "ACCEPTED",
+   "execution": "SUCCESS",
+   "result": {
+    "announced_at": "",
+    "code": "M_NOT_A_CLOSURE",
+    "decision": "REFUSE",
+    "events": [],
+    "layer": "model",
+    "notice": 0,
+    "notice_date": ""
+   },
+   "votes": {
+    "0x23A15A452F19D1B616276fedC5B8B51d69082959": "agree",
+    "0x5744305308D62592B7De585e1999c4Ea51E03C29": "agree",
+    "0x62718FbDf0509A398aA525C152D60c1F7A9d33D3": "idle",
+    "0x6fe9DE3d0adc76D6416A13CD8107aaE49A3CF98F": "idle",
+    "0x725Ab89db6A9DD886Ba71Bc5E63a01070C325bE3": "agree"
+   },
+   "at": "2026-12-05 14:40:10",
+   "decision": "REFUSE",
+   "code": "M_NOT_A_CLOSURE",
+   "layer": "model",
+   "events": [],
+   "attempt": 1
+  },
+  {
+   "kind": "real",
+   "id": "r5",
+   "step": "deploy",
+   "contract": "0x5E3561728a20C245f5978d40648384B83eCc12d8",
+   "tx": "0x435c171337d86df220c07171fc450eadd8a9b82c63b6db3e0233e44798657e2a",
+   "status": "ACCEPTED"
+  },
+  {
+   "kind": "real",
+   "id": "r6",
+   "step": "deploy",
+   "contract": "0x28250Ff24DAB524F20532943b0d571e1EfB52b8B",
+   "tx": "0x5c7097268baec0c48c9fce7574ca2f492126b1d7817922ca1253d1b9df935a2c",
+   "status": "ACCEPTED"
+  },
+  {
+   "kind": "real",
+   "id": "r2",
+   "step": "read",
+   "contract": "0x513107bEbB777947bD4Be2FdFcB8d4Af596A072B",
+   "tx": "0x3ed3f304f91982b2aaec71e2747718bf803a8b7f7b668374475b092dddff507a",
+   "status": "ACCEPTED",
+   "execution": "SUCCESS",
+   "result": {
+    "announced_at": "2024-12-31T04:59Z",
+    "code": "OK",
+    "decision": "RECORD",
+    "events": [
+     {
+      "announced_at": 28927019,
+      "cal": "USFI",
+      "close": 840,
+      "date": "2025-01-09",
+      "day": 20097,
+      "kind": "EARLY_CLOSE",
+      "mask": 1,
+      "nday": 20087,
+      "notice": 0,
+      "notice_date": "2024-12-30",
+      "recorded_at": 29941359,
+      "retroactive": true,
+      "scope": [
+       "TRADING"
+      ],
+      "seq": 0,
+      "unscheduled": 0
+     }
+    ],
+    "layer": "",
+    "notice": 0,
+    "notice_date": "2024-12-30"
+   },
+   "votes": {
+    "0x21e4F7ba6Ec0fbf70C019fbc0F9A797c3ed1F969": "agree",
+    "0x240d2d7c8DF220110c26cfFFC532479319Cca0dC": "idle",
+    "0x813890bC5bEDEB4F5437570962379F04738F18Cb": "agree",
+    "0x88E148Da14d45c5a5DD2DB25E776eBCBCe0Df539": "agree",
+    "0xE74a9088aD4d6dBf3C8cABcC0B91072d2a8c8afa": "disagree"
+   },
+   "at": "2026-12-05 14:40:18",
+   "decision": "RECORD",
+   "code": "OK",
+   "layer": "",
+   "events": [
+    {
+     "day": 20097,
+     "kind": "EARLY_CLOSE",
+     "mask": 1,
+     "close": 840,
+     "unscheduled": 0
+    }
+   ],
+   "attempt": 1
+  },
+  {
+   "kind": "real",
+   "id": "r5",
+   "step": "create",
+   "contract": "0x5E3561728a20C245f5978d40648384B83eCc12d8",
+   "tx": "0x33356c94bfb8ca29f6afef4fb9a60fe83c4f3017e635da742df9691bdb295b53",
+   "status": "ACCEPTED",
+   "execution": "SUCCESS",
+   "result": {
+    "base_holidays": 0,
+    "config_sha256": "2fae73c4a6056482033444f6e0fffc980c41aea5882142473d8992584b2d61e0",
+    "created_at": "2026-12-05T14:40Z",
+    "id": "UKBH"
+   },
+   "votes": {
+    "0x19a02f95418A6c76091CDA37C4fc542CA82805c9": "agree",
+    "0x6DC61b906F74F44612c5545b0b79486133B3556d": "idle",
+    "0x813890bC5bEDEB4F5437570962379F04738F18Cb": "agree",
+    "0xe358f855C96d8E7243836cf986eb037175B9467e": "agree",
+    "0xee46B9Dc4c860149B1d140840284e5374854e746": "idle"
+   },
+   "at": "2026-12-05 14:40:23",
+   "decision": null,
+   "code": null,
+   "layer": null,
+   "events": []
+  },
+  {
+   "kind": "real",
+   "id": "r6",
+   "step": "create",
+   "contract": "0x28250Ff24DAB524F20532943b0d571e1EfB52b8B",
+   "tx": "0x7b7c4cd55640c39e99c6219aba32883279401317519deabb42e1d5e3e843580e",
+   "status": "ACCEPTED",
+   "execution": "SUCCESS",
+   "result": {
+    "base_holidays": 0,
+    "config_sha256": "5659dad938d1f2a1a1dd29549623e8188ae51e9e08e1c7450520f583c68e304c",
+    "created_at": "2026-12-05T14:40Z",
+    "id": "TWCH"
+   },
+   "votes": {
+    "0x1B490819e040562a5fb40CD64B1c70D4419c38d1": "agree",
+    "0x23A15A452F19D1B616276fedC5B8B51d69082959": "idle",
+    "0x5744305308D62592B7De585e1999c4Ea51E03C29": "agree",
+    "0x5e880d85a70De78dDEf86236d57c42e73F560615": "idle",
+    "0x6DC61b906F74F44612c5545b0b79486133B3556d": "agree"
+   },
+   "at": "2026-12-05 14:40:23",
+   "decision": null,
+   "code": null,
+   "layer": null,
+   "events": []
+  },
+  {
+   "kind": "real",
+   "id": "r7",
+   "step": "deploy",
+   "contract": "0xF88306C3a8caeEE66243238b33056e5D82E05506",
+   "tx": "0x57fcd67aab899bda980cbe654be10e59da41a6cef468dfa53d93dcadca7d8be7",
+   "status": "ACCEPTED"
+  },
+  {
+   "kind": "real",
+   "id": "r1",
+   "step": "read",
+   "contract": "0x56d24cd9Fd6ABA2cC309B1be8A8cC0DE48122711",
+   "tx": "0x9f6bcc38c675255ed36c8493d69abec6c00a98b42556920b0c618f85dac81e7d",
+   "status": "ACCEPTED",
+   "execution": "SUCCESS",
+   "result": {
+    "announced_at": "2024-12-31T04:59Z",
+    "code": "OK",
+    "decision": "RECORD",
+    "events": [
+     {
+      "announced_at": 28927019,
+      "cal": "NYSE",
+      "close": -1,
+      "date": "2025-01-09",
+      "day": 20097,
+      "kind": "CLOSED",
+      "mask": 1,
+      "nday": 20087,
+      "notice": 0,
+      "notice_date": "2024-12-30",
+      "recorded_at": 29941359,
+      "retroactive": true,
+      "scope": [
+       "TRADING"
+      ],
+      "seq": 0,
+      "unscheduled": 0
+     }
+    ],
+    "layer": "",
+    "notice": 0,
+    "notice_date": "2024-12-30"
+   },
+   "votes": {
+    "0x534af64FFB6796Bc69aBf4C26c50788F1fFAfe56": "disagree",
+    "0x6DC61b906F74F44612c5545b0b79486133B3556d": "agree",
+    "0x6fe9DE3d0adc76D6416A13CD8107aaE49A3CF98F": "disagree",
+    "0x725Ab89db6A9DD886Ba71Bc5E63a01070C325bE3": "agree",
+    "0xE74a9088aD4d6dBf3C8cABcC0B91072d2a8c8afa": "agree"
+   },
+   "at": "2026-12-05 14:40:31",
+   "decision": "RECORD",
+   "code": "OK",
+   "layer": "",
+   "events": [
+    {
+     "day": 20097,
+     "kind": "CLOSED",
+     "mask": 1,
+     "close": -1,
+     "unscheduled": 0
+    }
+   ],
+   "attempt": 1
+  },
+  {
+   "kind": "real",
+   "id": "r7",
+   "step": "create",
+   "contract": "0xF88306C3a8caeEE66243238b33056e5D82E05506",
+   "tx": "0xf57f57b2bb26cadb8cfe9b77c6d793a448d6eae5dacf42d25314aefb28882392",
+   "status": "ACCEPTED",
+   "execution": "SUCCESS",
+   "result": {
+    "base_holidays": 0,
+    "config_sha256": "dfc579d2cae87f165189aeb7a9576a0d9eb192d63c7d6621240a0ae68f12ebc7",
+    "created_at": "2026-12-05T14:40Z",
+    "id": "TWSE"
+   },
+   "votes": {
+    "0x21e4F7ba6Ec0fbf70C019fbc0F9A797c3ed1F969": "idle",
+    "0x23A15A452F19D1B616276fedC5B8B51d69082959": "agree",
+    "0x4eeaD269a60bB89c98a23c1BCd0bd101CafD90E0": "idle",
+    "0x6DC61b906F74F44612c5545b0b79486133B3556d": "agree",
+    "0xe358f855C96d8E7243836cf986eb037175B9467e": "agree"
+   },
+   "at": "2026-12-05 14:40:31",
+   "decision": null,
+   "code": null,
+   "layer": null,
+   "events": []
+  },
+  {
+   "kind": "real",
+   "id": "r8",
+   "step": "deploy",
+   "contract": "0xe014BDA8de4D8eE60c33e220f4c5Cf2d07B1687c",
+   "tx": "0xc2a02af4296f0b6c84a59fdea09142f8572cf829df5847ded9f1357f1da87b4d",
+   "status": "ACCEPTED"
+  },
+  {
+   "kind": "real",
+   "id": "r6",
+   "step": "read",
+   "contract": "0x28250Ff24DAB524F20532943b0d571e1EfB52b8B",
+   "tx": "0x6337b986c208ff88f03c92216de1c9f3eeae6651e222bed819ced7b12b44b1c5",
+   "status": "ACCEPTED",
+   "execution": "SUCCESS",
+   "result": {
+    "announced_at": "",
+    "code": "M_NOT_A_CLOSURE",
+    "decision": "REFUSE",
+    "events": [],
+    "layer": "model",
+    "notice": 0,
+    "notice_date": ""
+   },
+   "votes": {
+    "0x23A15A452F19D1B616276fedC5B8B51d69082959": "idle",
+    "0x4eeaD269a60bB89c98a23c1BCd0bd101CafD90E0": "agree",
+    "0x5744305308D62592B7De585e1999c4Ea51E03C29": "agree",
+    "0x6fe9DE3d0adc76D6416A13CD8107aaE49A3CF98F": "agree",
+    "0xE74a9088aD4d6dBf3C8cABcC0B91072d2a8c8afa": "idle"
+   },
+   "at": "2026-12-05 14:40:42",
+   "decision": "REFUSE",
+   "code": "M_NOT_A_CLOSURE",
+   "layer": "model",
+   "events": [],
+   "attempt": 1
+  },
+  {
+   "kind": "real",
+   "id": "r8",
+   "step": "create",
+   "contract": "0xe014BDA8de4D8eE60c33e220f4c5Cf2d07B1687c",
+   "tx": "0x87c021650567c7ae2f33e3abc8f092f7c408bb7cb4abfb0094b1b154aab51c80",
+   "status": "ACCEPTED",
+   "execution": "SUCCESS",
+   "result": {
+    "base_holidays": 0,
+    "config_sha256": "55ec7ba9c4c55f0128e18295fb6f3ad0624b26c52893d80b27806efbf4ee27b5",
+    "created_at": "2026-12-05T14:40Z",
+    "id": "TWSE2"
+   },
+   "votes": {
+    "0x6DC61b906F74F44612c5545b0b79486133B3556d": "idle",
+    "0x725Ab89db6A9DD886Ba71Bc5E63a01070C325bE3": "agree",
+    "0x88E148Da14d45c5a5DD2DB25E776eBCBCe0Df539": "idle",
+    "0xE74a9088aD4d6dBf3C8cABcC0B91072d2a8c8afa": "agree",
+    "0xee46B9Dc4c860149B1d140840284e5374854e746": "agree"
+   },
+   "at": "2026-12-05 14:40:49",
+   "decision": null,
+   "code": null,
+   "layer": null,
+   "events": []
+  },
+  {
+   "kind": "real",
+   "id": "r5",
+   "step": "read",
+   "contract": "0x5E3561728a20C245f5978d40648384B83eCc12d8",
+   "tx": "0x35b1ceef195aa193e1532845280f83e9d138b540f7393f57890e6acb83f818ff",
+   "status": "ACCEPTED",
+   "execution": "SUCCESS",
+   "result": {
+    "announced_at": "2022-09-10T23:59Z",
+    "code": "OK",
+    "decision": "RECORD",
+    "events": [
+     {
+      "announced_at": 27714239,
+      "cal": "UKBH",
+      "close": -1,
+      "date": "2022-09-19",
+      "day": 19254,
+      "kind": "CLOSED",
+      "mask": 7,
+      "nday": 19245,
+      "notice": 0,
+      "notice_date": "2022-09-10",
+      "recorded_at": 29941360,
+      "retroactive": true,
+      "scope": [
+       "TRADING",
+       "SETTLEMENT",
+       "PAYMENTS"
+      ],
+      "seq": 0,
+      "unscheduled": 0
+     }
+    ],
+    "layer": "",
+    "notice": 0,
+    "notice_date": "2022-09-10"
+   },
+   "votes": {
+    "0x22Eda431B7fBC1216baE3b077a78c973a8719c58": "disagree",
+    "0x23A15A452F19D1B616276fedC5B8B51d69082959": "agree",
+    "0x813890bC5bEDEB4F5437570962379F04738F18Cb": "agree",
+    "0xE74a9088aD4d6dBf3C8cABcC0B91072d2a8c8afa": "agree",
+    "0xe358f855C96d8E7243836cf986eb037175B9467e": "disagree"
+   },
+   "at": "2026-12-05 14:40:55",
+   "decision": "RECORD",
+   "code": "OK",
+   "layer": "",
+   "events": [
+    {
+     "day": 19254,
+     "kind": "CLOSED",
+     "mask": 7,
+     "close": -1,
+     "unscheduled": 0
+    }
+   ],
+   "attempt": 1
+  },
+  {
+   "kind": "real",
+   "id": "r7",
+   "step": "read",
+   "contract": "0xF88306C3a8caeEE66243238b33056e5D82E05506",
+   "tx": "0x69f99c31c7567023167c444ef0262941ebe868f81b9d532ff7e1d56ce5d3f5a2",
+   "status": "ACCEPTED",
+   "execution": "SUCCESS",
+   "result": {
+    "announced_at": "",
+    "code": "M_CONDITIONAL",
+    "decision": "REFUSE",
+    "events": [],
+    "layer": "model",
+    "notice": 0,
+    "notice_date": ""
+   },
+   "votes": {
+    "0x21e4F7ba6Ec0fbf70C019fbc0F9A797c3ed1F969": "idle",
+    "0x240d2d7c8DF220110c26cfFFC532479319Cca0dC": "agree",
+    "0x725Ab89db6A9DD886Ba71Bc5E63a01070C325bE3": "agree",
+    "0x813890bC5bEDEB4F5437570962379F04738F18Cb": "idle",
+    "0xE74a9088aD4d6dBf3C8cABcC0B91072d2a8c8afa": "agree"
+   },
+   "at": "2026-12-05 14:40:59",
+   "decision": "REFUSE",
+   "code": "M_CONDITIONAL",
+   "layer": "model",
+   "events": [],
+   "attempt": 1
+  },
+  {
+   "kind": "real",
+   "id": "r8",
+   "step": "read",
+   "contract": "0xe014BDA8de4D8eE60c33e220f4c5Cf2d07B1687c",
+   "tx": "0xf189ac0fb4143b5c0a5229781b9ad6ae9689a10c402d265cef5f77101e305e68",
+   "status": "ACCEPTED",
+   "execution": "SUCCESS",
+   "result": {
+    "announced_at": "",
+    "code": "M_CONDITIONAL",
+    "decision": "REFUSE",
+    "events": [],
+    "layer": "model",
+    "notice": 0,
+    "notice_date": ""
+   },
+   "votes": {
+    "0x22Eda431B7fBC1216baE3b077a78c973a8719c58": "agree",
+    "0x534af64FFB6796Bc69aBf4C26c50788F1fFAfe56": "agree",
+    "0x62718FbDf0509A398aA525C152D60c1F7A9d33D3": "agree",
+    "0x813890bC5bEDEB4F5437570962379F04738F18Cb": "idle",
+    "0xee46B9Dc4c860149B1d140840284e5374854e746": "idle"
+   },
+   "at": "2026-12-05 14:41:09",
+   "decision": "REFUSE",
+   "code": "M_CONDITIONAL",
+   "layer": "model",
+   "events": [],
+   "attempt": 1
+  }
+ ],
+ "started": "2026-12-05 14:39:22",
+ "finished": "2026-12-05 14:41:09"
+}

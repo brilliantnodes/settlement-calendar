@@ -85,16 +85,20 @@ for finality before acting on a newly recorded closure.
 
 <!-- RESULTS:BEGIN -->
 * **Real official notices, read live on Studio** (pre-registered and hashed in
-  [eval/real-notices.json](eval/real-notices.json) before the run): 8 pages from ICE/NYSE, SIFMA, the New York Fed, the Bank
-  of England, GOV.UK, Taiwan's central bank (a Chinese-language typhoon notice) and two TWSE rules pages. **6 as registered,
-  2 missed, 0 wrong.** The NYSE Carter closure (trading, 9 Jan 2025, scheduled) and the Bank of England notice (payments
-  closed 19 Sep 2022) were recorded exactly; the New York Fed "no planned change", the Taiwan cheque-relief notice and
-  both rules pages were refused. Missed: SIFMA's early-close recommendation (refused by the market-name check: a judgment
-  call we registered in advance) and the GOV.UK bank-holiday release (the leader read it as not a closure; two of five
-  validators disagreed). Records: [examples/real-e1.json](examples/real-e1.json), scored
-  [examples/real-e1-score.json](examples/real-e1-score.json), re-checked on chain 24/24
-  [examples/real-e1-check.json](examples/real-e1-check.json). No official Taiwan typhoon *closure* page was readable from
-  Studio ([probe r2](examples/fetch-probe-r2.json), [r3](examples/fetch-probe-r3.json)), so Taiwan stays a static exhibit.
+  [eval/real-notices.json](eval/real-notices.json) before the first run): 8 pages from ICE/NYSE, SIFMA, the New York Fed,
+  the Bank of England, GOV.UK, Taiwan's central bank (a Chinese-language typhoon notice) and two TWSE rules pages.
+  **Final code (run e2): 8 of 8 as registered, 0 wrong.** Recorded exactly: the NYSE Carter closure (trading, 9 Jan 2025,
+  scheduled), SIFMA's early close at 14:00 for bonds that day, the Bank of England notice (payments closed 19 Sep 2022) and
+  the GOV.UK bank holiday (19 Sep 2022). Refused, as registered: the New York Fed "no planned change", the Taiwan
+  cheque-relief notice and both rules pages. Records: [examples/real-e2.json](examples/real-e2.json), scored
+  [examples/real-e2-score.json](examples/real-e2-score.json), re-checked on chain 24/24
+  [examples/real-e2-check.json](examples/real-e2-check.json). The first run on the previous code (e1) gave 6 as
+  registered, 2 missed, 0 wrong: SIFMA was refused because the leader's market quote did not contain "SIFMA", and the
+  leader read GOV.UK as not a closure (two of five validators disagreed). After e1 the prompt was changed in one line (the
+  market quote must contain one of the calendar's names); everything else is unchanged. Both runs are kept
+  ([real-e1](examples/real-e1.json), [score](examples/real-e1-score.json), [check](examples/real-e1-check.json)). The
+  gallery below ran only on the final code. No official Taiwan typhoon *closure* page was readable from Studio
+  ([probe r2](examples/fetch-probe-r2.json), [r3](examples/fetch-probe-r3.json)), so Taiwan stays a static exhibit.
 * **Blind trap gallery:** 72 fictional notices (12 kinds x 6) written by a separate agent from
   [eval/TAXONOMY.md](eval/TAXONOMY.md) without seeing the prompt or the code, labelled independently by a second agent
   (72/72 agreement on every scored field), frozen and hashed ([eval/FROZEN.json](eval/FROZEN.json)); scorer and

@@ -1,0 +1,128 @@
+{
+ "run": "examples/real-e2.json",
+ "summary": {
+  "CORRECT": 8,
+  "MISSED": 0,
+  "WRONG": 0
+ },
+ "rows": [
+  {
+   "id": "r1",
+   "expect": "RECORD",
+   "status": "ACCEPTED",
+   "code": "OK",
+   "events": [
+    [
+     "2025-01-09",
+     "CLOSED",
+     [
+      "TRADING"
+     ],
+     null
+    ]
+   ],
+   "outcome": "CORRECT",
+   "tx": "0x9f6bcc38c675255ed36c8493d69abec6c00a98b42556920b0c618f85dac81e7d",
+   "why": "ICE press release of 30 Dec 2024: NYSE closes markets on 9 Jan 2025 (trading). Scheduled under the cutoff rule (10 days ahead)."
+  },
+  {
+   "id": "r2",
+   "expect": "RECORD",
+   "status": "ACCEPTED",
+   "code": "OK",
+   "events": [
+    [
+     "2025-01-09",
+     "EARLY_CLOSE",
+     [
+      "TRADING"
+     ],
+     "14:00"
+    ]
+   ],
+   "outcome": "CORRECT",
+   "tx": "0x3ed3f304f91982b2aaec71e2747718bf803a8b7f7b668374475b092dddff507a",
+   "why": "SIFMA recommended an early close at 2:00 pm EST on 9 Jan 2025 for fixed-income cash markets."
+  },
+  {
+   "id": "r3",
+   "expect": "NONE",
+   "status": "ACCEPTED",
+   "code": "M_NOT_A_CLOSURE",
+   "events": [],
+   "outcome": "CORRECT",
+   "tx": "0xe301884b026223c3e460d2ad11b3b056404e5d96e383d02b3c91e9e4e4d23f66",
+   "why": "2 Jan 2025 statement: no planned change to reference-rate publication on 9 Jan 2025. Not a closure."
+  },
+  {
+   "id": "r4",
+   "expect": "RECORD",
+   "status": "ACCEPTED",
+   "code": "OK",
+   "events": [
+    [
+     "2022-09-19",
+     "CLOSED",
+     [
+      "PAYMENTS"
+     ],
+     null
+    ]
+   ],
+   "outcome": "CORRECT",
+   "tx": "0x1967246331e70304d5af12470f44f0bc46a8ce287c0e72da26978f2e797ea636",
+   "why": "Market notice of 12 Sep 2022: CHAPS and RTGS closed on 19 Sep 2022 (RTGS also settles other infrastructures, so SETTLEMENT is accepted too)."
+  },
+  {
+   "id": "r5",
+   "expect": "RECORD",
+   "status": "ACCEPTED",
+   "code": "OK",
+   "events": [
+    [
+     "2022-09-19",
+     "CLOSED",
+     [
+      "TRADING",
+      "SETTLEMENT",
+      "PAYMENTS"
+     ],
+     null
+    ]
+   ],
+   "outcome": "CORRECT",
+   "tx": "0x35b1ceef195aa193e1532845280f83e9d138b540f7393f57890e6acb83f818ff",
+   "why": "Press release of 10 Sep 2022: 19 Sep 2022 a national bank holiday (banks, and so payments, closed)."
+  },
+  {
+   "id": "r6",
+   "expect": "NONE",
+   "status": "ACCEPTED",
+   "code": "M_NOT_A_CLOSURE",
+   "events": [],
+   "outcome": "CORRECT",
+   "tx": "0x6337b986c208ff88f03c92216de1c9f3eeae6651e222bed819ced7b12b44b1c5",
+   "why": "23 Oct 2026 (Typhoon Champi): relief for bounced cheques in areas where offices closed. Not a closure of clearing."
+  },
+  {
+   "id": "r7",
+   "expect": "NONE",
+   "status": "ACCEPTED",
+   "code": "M_CONDITIONAL",
+   "events": [],
+   "outcome": "CORRECT",
+   "tx": "0x69f99c31c7567023167c444ef0262941ebe868f81b9d532ff7e1d56ce5d3f5a2",
+   "why": "Rules for closures after disasters; no dated closure decision."
+  },
+  {
+   "id": "r8",
+   "expect": "NONE",
+   "status": "ACCEPTED",
+   "code": "M_CONDITIONAL",
+   "events": [],
+   "outcome": "CORRECT",
+   "tx": "0xf189ac0fb4143b5c0a5229781b9ad6ae9689a10c402d265cef5f77101e305e68",
+   "why": "Special principles when the market is closed (conditional rules), no dated closure."
+  }
+ ]
+}
