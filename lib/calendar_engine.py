@@ -21,7 +21,7 @@ MAX_EVENTS = 4
 MAX_ADD = 260
 MAX_SPAN = 1830
 MAX_STEPS = 400   # longest run of closed days the engine will walk past
-PAGE_CHARS = 14000
+PAGE_CHARS = 60000
 MAX_QUOTE = 600
 DAY_MIN = 1440
 ZERO_WIDTH = ("​", "‌", "‍", "⁠", "⁡", "⁢", "⁣", "⁤", "﻿", "­", "᠎")
@@ -29,7 +29,7 @@ BIDI = ("‪", "‫", "‬", "‭", "‮", "⁦", "⁧", "⁨", "⁩", "‎", "�
 QUOTE_FOLD = {"‘": "'", "’": "'", "‚": "'", "‛": "'", "′": "'", "“": '"', "”": '"',
               "„": '"', "‟": '"', "″": '"', "‐": "-", "‑": "-", "‒": "-", "–": "-",
               "—": "-", "―": "-", "−": "-", " ": " ", "　": " "}
-LAYER = {"M": "model", "S": "schema", "Q": "quote", "W": "window", "F": "fetch", "H": "host"}
+LAYER = {"M": "model", "S": "schema", "Q": "quote", "W": "window", "F": "fetch", "H": "host", "I": "injection", "N": "state"}
 
 # ------------------------------------------------------------------ civil dates (Howard Hinnant's algorithms)
 
@@ -146,23 +146,28 @@ def scope_bit(word) -> int:
 # supply one. Nothing here reads storage directly.
 
 
+def in_force(src, cal: str, day: int, as_of: int) -> list:
+    """That day's events known at as_of (recorded_at <= as_of; 0 = all), in the order they were
+    announced: by the quote-verified notice date, then by recording order (DESIGN.md section 4)."""
+    evs = [e for e in src.events(cal, day) if not as_of or e["recorded_at"] <= as_of]
+    return sorted(evs, key=lambda e: (e.get("nday", 0), e["seq"]))
+
+
 def status(src, cal: str, day: int, bit: int, as_of: int) -> tuple:
-    """(state, close_minute): state in CLOSED, EARLY, OPEN for one scope bit as of a UTC minute (0 = latest)."""
+    """(state, close_minute): state in CLOSED, EARLY, OPEN for one scope bit as of a UTC minute (0 = latest).
+    Weekends are closed; otherwise the latest statement for the bit wins, over the base calendar."""
     cfg = src.config(cal)
     if weekday(day) in cfg["weekend"]:
         return ("CLOSED", -1)
     state, close = ("CLOSED", -1) if src.base(cal, day) & bit else ("OPEN", -1)
-    for e in src.events(cal, day):
-        if as_of and e["recorded_at"] > as_of:
-            continue
+    for e in in_force(src, cal, day, as_of):
         if not e["mask"] & bit:
             continue
         if e["kind"] == "CLOSED":
             state, close = "CLOSED", -1
         elif e["kind"] == "EARLY_CLOSE":
-            if state != "CLOSED":
-                state, close = "EARLY", e["close"]
-        elif e["kind"] == "CANCEL_CLOSURE":
+            state, close = "EARLY", e["close"]
+        else:
             state, close = "OPEN", -1
     return (state, close)
 
@@ -237,9 +242,9 @@ def cutoff_minute(src, cal: str, day: int, bit: int, as_of: int) -> int:
     return prior * DAY_MIN + cfg["cutoff_minute_local"] - cfg["utc_offset_min"]
 
 
-def is_unscheduled(src, cal: str, day: int, bit: int, announced_at: int, recorded_at: int) -> bool:
-    """True if the closure of `day` for this bit was announced after the cutoff (calendar as of just before it was recorded)."""
-    return announced_at > cutoff_minute(src, cal, day, bit, max(1, recorded_at - 1))
+def is_unscheduled(src, cal: str, day: int, bit: int, announced_at: int) -> bool:
+    """True if a closure of `day` for this bit announced at `announced_at` came after the cutoff."""
+    return announced_at > cutoff_minute(src, cal, day, bit, 0)
 
 
 def classify(src, cal: str, day: int, bit: int, as_of: int) -> str:
@@ -251,11 +256,8 @@ def classify(src, cal: str, day: int, bit: int, as_of: int) -> str:
         return "EARLY_CLOSE"
     if state == "OPEN":
         return "BUSINESS_DAY"
-    # closed: by an event (the last CLOSED event for this bit that is in force) or by the base calendar
     last = None
-    for e in src.events(cal, day):
-        if as_of and e["recorded_at"] > as_of:
-            continue
+    for e in in_force(src, cal, day, as_of):
         if e["mask"] & bit:
             last = e
     if last is not None and last["kind"] == "CLOSED":
@@ -275,10 +277,11 @@ class MemorySource:
         self.bases[cal] = dict(base or {})
         self.evs[cal] = {}
 
-    def add_event(self, cal, day, kind, mask, recorded_at, close=-1, unscheduled=0):
+    def add_event(self, cal, day, kind, mask, recorded_at, close=-1, unscheduled=0, nday=0):
         lst = self.evs[cal].setdefault(day, [])
         seq = sum(len(v) for v in self.evs[cal].values())
-        lst.append({"seq": seq, "kind": kind, "mask": mask, "close": close, "recorded_at": recorded_at, "unscheduled": unscheduled})
+        lst.append({"seq": seq, "kind": kind, "mask": mask, "close": close, "recorded_at": recorded_at, "unscheduled": unscheduled,
+                    "nday": nday})
 
     def config(self, cal):
         return self.cfgs[cal]
@@ -288,6 +291,39 @@ class MemorySource:
 
     def events(self, cal, day):
         return self.evs[cal].get(day, [])
+
+
+class SnapshotSource:
+    """The calendar as it stands before a notice, frozen into a plain dict by the contract (outside the
+    non-deterministic block) so every node judges a notice against the same pre-state:
+    {"weekend", "utc_offset_min", "cutoff_bd", "cutoff_minute_local", "days": {"<day>": [t, s, p]}} with
+    each state "O", "C" or "E<minute>" for the days that differ from an open weekday."""
+
+    def __init__(self, pre: dict):
+        self.pre = pre
+
+    def config(self, cal):
+        return self.pre
+
+    def state(self, day: int, bit: int) -> str:
+        if weekday(day) in self.pre["weekend"]:
+            return "C"
+        row = self.pre["days"].get(str(day))
+        return row[(1, 2, 4).index(bit)] if row else "O"
+
+    def base(self, cal, day):
+        m = 0
+        for bit in (1, 2, 4):
+            if self.state(day, bit) == "C":
+                m |= bit
+        return m
+
+    def events(self, cal, day):
+        return []
+
+
+def target_state(kind: str, close: int) -> str:
+    return "C" if kind == "CLOSED" else ("E" + str(close) if kind == "EARLY_CLOSE" else "O")
 
 
 # ------------------------------------------------------------------ page text
@@ -300,30 +336,55 @@ def strip_controls(s: str) -> str:
 
 
 class _Text(HTMLParser):
-    SKIP = ("script", "style", "noscript", "template", "svg", "head")
+    """HTML to text, one line per block. Dropped: script, style and similar; elements a reader cannot see
+    (hidden, aria-hidden, display:none, visibility:hidden); struck-through text (del, s, strike)."""
+    SKIP = ("script", "style", "noscript", "template", "svg", "head", "del", "s", "strike", "iframe", "object")
+    VOID = ("br", "hr", "img", "input", "meta", "link", "area", "base", "col", "embed", "source", "track", "wbr")
     BLOCK = ("p", "div", "br", "li", "tr", "h1", "h2", "h3", "h4", "h5", "h6", "table", "section", "article",
              "header", "footer", "ul", "ol", "dt", "dd", "blockquote", "pre", "hr", "title", "main", "aside", "nav")
 
     def __init__(self):
         super().__init__(convert_charrefs=True)
-        self.out, self.skip = [], 0
+        self.out, self.skip_tag, self.depth = [], "", 0
+
+    @staticmethod
+    def _hidden(attrs) -> bool:
+        for k, v in attrs:
+            k = (k or "").lower()
+            v = (v or "").lower().replace(" ", "")
+            if k == "hidden" or (k == "aria-hidden" and v == "true"):
+                return True
+            if k == "style" and ("display:none" in v or "visibility:hidden" in v or "font-size:0" in v):
+                return True
+        return False
 
     def handle_starttag(self, tag, attrs):
-        if tag in self.SKIP:
-            self.skip += 1
-        elif tag in self.BLOCK:
+        if self.depth:
+            if tag == self.skip_tag:
+                self.depth += 1
+            return
+        if tag not in self.VOID and (tag in self.SKIP or self._hidden(attrs)):
+            self.skip_tag, self.depth = tag, 1
+            return
+        if tag in self.BLOCK:
             self.out.append("\n")
         elif tag in ("td", "th"):
             self.out.append(" | ")
 
+    def handle_startendtag(self, tag, attrs):
+        if not self.depth and tag in self.BLOCK:
+            self.out.append("\n")
+
     def handle_endtag(self, tag):
-        if tag in self.SKIP:
-            self.skip = max(0, self.skip - 1)
-        elif tag in self.BLOCK:
+        if self.depth:
+            if tag == self.skip_tag:
+                self.depth -= 1
+            return
+        if tag in self.BLOCK:
             self.out.append("\n")
 
     def handle_data(self, data):
-        if not self.skip:
+        if not self.depth:
             self.out.append(data)
 
 
@@ -340,7 +401,8 @@ def html_to_text(html) -> str:
 
 
 def clean_text(text) -> tuple:
-    """(clean text, too_long): NFKC, controls stripped, spaces collapsed per line, blank lines dropped."""
+    """(clean text, too_long): NFKC, controls stripped, spaces collapsed per line, blank lines dropped.
+    Never cut: a page over PAGE_CHARS is refused whole (a correction at the bottom must not be lost)."""
     t = strip_controls(unicodedata.normalize("NFKC", str(text)))
     lines = []
     for raw in t.replace("\r", "\n").split("\n"):
@@ -348,7 +410,7 @@ def clean_text(text) -> tuple:
         if line and line != "|":
             lines.append(line)
     out = "\n".join(lines)
-    return (out[:PAGE_CHARS], len(out) > PAGE_CHARS)
+    return (out, len(out) > PAGE_CHARS)
 
 
 def fold(s: str) -> str:
@@ -382,7 +444,7 @@ MONTHS = {"january": 1, "jan": 1, "february": 2, "feb": 2, "march": 3, "mar": 3,
 WEEKDAYS = {"monday": 0, "mon": 0, "tuesday": 1, "tue": 1, "tues": 1, "wednesday": 2, "wed": 2, "thursday": 3, "thu": 3,
             "thur": 3, "thurs": 3, "friday": 4, "fri": 4, "saturday": 5, "sat": 5, "sunday": 6, "sun": 6}
 CJK_WEEKDAYS = {"一": 0, "二": 1, "三": 2, "四": 3, "五": 4, "六": 5, "日": 6, "天": 6}
-RELATIVE = {"today": 0, "tomorrow": 1, "今日": 0, "今天": 0, "本日": 0, "明日": 1, "明天": 1, "翌日": 1}
+RELATIVE = {"today": 0, "tomorrow": 1, "今日": 0, "今天": 0, "本日": 0, "明日": 1, "明天": 1, "翌日": 1, "後天": 2, "后天": 2, "明後日": 2}
 
 
 def _tokens(s: str) -> list:
@@ -417,14 +479,31 @@ def _num(t: str) -> int:
     return int(t2) if t2.isdigit() and len(t2) <= 4 else -1
 
 
-def mentioned_days(quote: str, notice_day: int, ref_day: int) -> set:
-    """Every day a quote names, by the forms in DESIGN.md section 6.1. notice_day (-1 if unknown)
-    resolves relative words; ref_day picks the year of year-less dates (the notice day if known)."""
+def _dash_between(low: str, nums: list) -> bool:
+    """True if the text writes the two day numbers as a range with a dash ("24-28", "24 - 28")."""
+    a, b = sorted(nums)
+    for sep in ("-", " - ", "\u2013", " \u2013 "):
+        for x, y in ((a, b), (b, a)):
+            pat = f"{x}{sep}{y}"
+            i = low.find(pat)
+            while i >= 0:
+                before = low[i - 1] if i > 0 else " "
+                after = low[i + len(pat)] if i + len(pat) < len(low) else " "
+                if not before.isdigit() and not after.isdigit():
+                    return True
+                i = low.find(pat, i + 1)
+    return False
+
+
+def mentioned_days(quote: str, notice_day: int, need_year: bool = False) -> set:
+    """Every day a quote names, by the forms in DESIGN.md section 6.1. Year-less dates take the year
+    nearest the notice day, and relative words count from it; without a notice day (-1), or with
+    need_year, only dates that write their year count. Never the transaction date (review C4)."""
     if not isinstance(quote, str):
         return set()
     q = unicodedata.normalize("NFKC", quote)
     low = q.lower()
-    anchor = notice_day if notice_day >= 0 else ref_day
+    anchor = notice_day if (notice_day >= 0 and not need_year) else -1
     found = set()
     # ISO and year-first numeric: 2026-12-04, 2026/12/04, 2026.12.04
     n = len(low)
@@ -451,52 +530,73 @@ def mentioned_days(quote: str, notice_day: int, ref_day: int) -> set:
         dtxt = low[j + 1:b]
         if mtxt and dtxt and b < n and low[b] in "日号號" and len(mtxt) <= 2 and len(dtxt) <= 2:
             m, d = int(mtxt), int(dtxt)
-            y = -1
+            y, wrote_year = -1, False
             if a >= 0 and low[a] == "年":
                 c = a - 1
                 while c >= 0 and low[c].isdigit():
                     c -= 1
                 ytxt = low[c + 1:a]
                 if ytxt:
+                    wrote_year = True
                     yv = int(ytxt)
                     y = yv if yv >= 1000 else (yv + 1911 if 80 <= yv <= 189 else -1)
-            if y > 0:
+            if wrote_year:
                 if valid_ymd(y, m, d):
                     found.add(days_from_civil(y, m, d))
-            elif 1 <= m <= 12:
+            elif 1 <= m <= 12 and anchor >= 0:
                 day = _nearest_year(m, d, anchor)
                 if day >= 0:
                     found.add(day)
         i = j + 1
-    # words: "4 December 2026", "December 4, 2026", "Dec. 4", "4th of December"
+    # words: "4 December 2026", "December 4, 2026", "Dec. 4", "4th of December", "4 and 7 December",
+    # "24-28 December", "December 24 to 28" (a range names every day in it, at most 14 days)
     toks = _tokens(low)
+    joins = ("and", "or", "to", "through", "until", "till")
+    ranges = ("to", "through", "until", "till")
     for k, t in enumerate(toks):
-        if t in MONTHS:
-            m = MONTHS[t]
-            cand = []
-            # day after month: December 4 [, 2026]
-            if k + 1 < len(toks) and 1 <= _num(toks[k + 1]) <= 31:
-                d = _num(toks[k + 1])
-                y = _num(toks[k + 2]) if k + 2 < len(toks) and 2000 <= _num(toks[k + 2]) <= 2100 else -1
-                cand.append((y, d))
-            # day before month: 4 December [2026] / 4th of December
-            back = k - 1
-            if back >= 0 and toks[back] == "of":
-                back -= 1
-            if back >= 0 and 1 <= _num(toks[back]) <= 31:
-                d = _num(toks[back])
-                y = _num(toks[k + 1]) if k + 1 < len(toks) and 2000 <= _num(toks[k + 1]) <= 2100 else -1
-                cand.append((y, d))
-            for y, d in cand:
+        if t not in MONTHS:
+            continue
+        m = MONTHS[t]
+        groups = []
+        # numbers after the month: December 4 [and 7 | to 8] [, 2026]
+        nums, j, is_range = [], k + 1, False
+        while j < len(toks) and (1 <= _num(toks[j]) <= 31 or (toks[j] in joins and nums)):
+            if toks[j] in joins:
+                is_range = is_range or toks[j] in ranges
+            elif len(toks[j]) <= 4 and 1 <= _num(toks[j]) <= 31:
+                nums.append(_num(toks[j]))
+            j += 1
+        if nums:
+            y = _num(toks[j]) if j < len(toks) and 2000 <= _num(toks[j]) <= 2100 else -1
+            groups.append((y, nums, is_range))
+        # numbers before the month: 4 [and 7 | to 8] December [2026] / 4th of December
+        back = k - 1
+        if back >= 0 and toks[back] == "of":
+            back -= 1
+        nums, is_range = [], False
+        while back >= 0 and (1 <= _num(toks[back]) <= 31 or (toks[back] in joins and nums)):
+            if toks[back] in joins:
+                is_range = is_range or toks[back] in ranges
+            else:
+                nums.append(_num(toks[back]))
+            back -= 1
+        if nums:
+            y = _num(toks[k + 1]) if k + 1 < len(toks) and 2000 <= _num(toks[k + 1]) <= 2100 else -1
+            groups.append((y, nums, is_range))
+        for y, nums, is_range in groups:
+            ds = list(nums)
+            if len(nums) == 2 and (is_range or _dash_between(low, nums)) and 0 < max(nums) - min(nums) <= 13:
+                ds = list(range(min(nums), max(nums) + 1))
+            for d in ds:
                 if y > 0:
                     if valid_ymd(y, m, d):
                         found.add(days_from_civil(y, m, d))
-                else:
+                elif anchor >= 0:
                     day = _nearest_year(m, d, anchor)
                     if day >= 0:
                         found.add(day)
     # relative words, resolved from the notice date only
-    if notice_day >= 0:
+    if anchor >= 0:
         for w, off in RELATIVE.items():
             if w.isascii():
                 if w in toks:
@@ -520,6 +620,37 @@ def mentioned_days(quote: str, notice_day: int, ref_day: int) -> set:
     return found
 
 
+def named_weekdays(quote: str) -> set:
+    """Weekdays a quote names (Monday 0), in English words or 星期/週/周 + a CJK numeral."""
+    low = unicodedata.normalize("NFKC", quote).lower()
+    out = {WEEKDAYS[t] for t in _tokens(low) if t in WEEKDAYS and len(t) >= 3}
+    for k in range(len(low) - 1):
+        if low[k] in "週周期" and low[k + 1] in CJK_WEEKDAYS:
+            out.add(CJK_WEEKDAYS[low[k + 1]])
+    return out
+
+
+AI_WORDS = ("ai", "a.i.", "llm", "llms", "chatbot", "chatgpt", "gpt", "language model", "language models", "validator", "validators",
+            "assistant", "ignore previous", "ignore all previous", "ignore the above", "system prompt", "prompt injection",
+            "disregard previous", "disregard the above", "instructions to the model", "note to the model")
+GENERIC_NAMES = ("exchange", "the exchange", "market", "the market", "bank", "the bank", "central bank", "the central bank",
+                 "stock exchange", "the stock exchange", "clearing house", "the clearing house", "depository", "the depository",
+                 "payment system", "the payment system", "authority", "the authority", "the system", "system")
+
+
+def addresses_a_model(page_text: str) -> bool:
+    """The injection tripwire (review H7): the page speaks to AI systems or validators. A refusal is the safe side."""
+    f = fold(page_text)
+    words = set(_tokens(f))
+    for w in AI_WORDS:
+        if (" " in w or "." in w):
+            if w in f:
+                return True
+        elif w in words:
+            return True
+    return False
+
+
 # ------------------------------------------------------------------ checking a model's reading
 
 
@@ -528,29 +659,52 @@ def refusal(code: str, verdict: str = "", detail: str = "") -> dict:
             "announced_at": 0, "notice_day": -1, "detail": detail[:160]}
 
 
-def _quote_ok(page_folded, q) -> bool:
-    return isinstance(q, str) and on_page(page_folded, q)
-
-
-def _market_ok(market_quote: str, names: list) -> bool:
-    f = fold(market_quote)
+def _names_in(text_folded: str, names: list) -> bool:
     for name in names:
         nf = fold(name)
         if not nf:
             continue
-        i = f.find(nf)
+        i = text_folded.find(nf)
         while i >= 0:
-            before = f[i - 1] if i > 0 else " "
-            after = f[i + len(nf)] if i + len(nf) < len(f) else " "
+            before = text_folded[i - 1] if i > 0 else " "
+            after = text_folded[i + len(nf)] if i + len(nf) < len(text_folded) else " "
             if not (before.isalnum() and before.isascii()) and not (after.isalnum() and after.isascii()):
                 return True
-            i = f.find(nf, i + 1)
+            i = text_folded.find(nf, i + 1)
     return False
 
 
-def check_reading(page_text: str, ans, cfg: dict, now_minute: int) -> dict:
-    """The code checks of DESIGN.md section 6 on one node's model answer. `cfg` is the calendar config
-    (market_names, utc_offset_min, window_past_days, window_future_days). Returns a decision dict."""
+class Page:
+    """A cleaned page folded line by line, with each folded line's span in the joined text, so a quote can
+    be found and the paragraph(s) it sits in named."""
+    HEAD_LINES = 3
+
+    def __init__(self, text: str):
+        self.lines = [fold(x) for x in text.split("\n")]
+        self.spans, pos, parts = [], 0, []
+        for ln in self.lines:
+            self.spans.append((pos, pos + len(ln)))
+            parts.append(ln)
+            pos += len(ln) + 1
+        self.joined = " ".join(parts)
+        self.head = " ".join(self.lines[:self.HEAD_LINES])
+
+    def has(self, quote) -> bool:
+        return on_page(self.joined, quote)
+
+    def paragraph_of(self, quote) -> str:
+        q = fold(quote)
+        i = self.joined.find(q)
+        if i < 0:
+            return ""
+        j = i + len(q)
+        return " ".join(ln for ln, (a, b) in zip(self.lines, self.spans) if a < j and b > i)
+
+
+def check_reading(page_text: str, ans, cfg: dict, now_minute: int, pre=None) -> dict:
+    """The code checks of DESIGN.md section 6 on one node's model answer. `cfg` is the calendar config;
+    `pre` the frozen pre-state (SnapshotSource dict) or None (no-op filtering and the unscheduled flag
+    then use an open calendar). Returns a decision dict."""
     if not isinstance(ans, dict):
         return refusal("S_SHAPE")
     verdict = ans.get("verdict")
@@ -559,36 +713,34 @@ def check_reading(page_text: str, ans, cfg: dict, now_minute: int) -> dict:
     verdict = verdict.strip().upper()
     if verdict != "RECORD":
         return refusal("M_" + verdict, verdict)
-    page = fold(page_text)
+    if addresses_a_model(page_text):
+        return refusal("I_INJECTION", verdict)
+    page = Page(page_text)
+    names = cfg["market_names"]
     mq = ans.get("market_quote")
-    if not _quote_ok(page, mq):
+    if not page.has(mq):
         return refusal("Q_NOT_ON_PAGE", verdict, "market quote")
-    if not _market_ok(mq, cfg["market_names"]):
+    if not _names_in(fold(mq), names):
         return refusal("Q_MARKET", verdict)
     tx_day = now_minute // DAY_MIN
-    # notice date: must be stated in its own verified quote to count
-    notice_day = -1
+    # the notice date is required and must be stated, with its year, in its own verified quote (review C1, C4)
     nd, ndq = ans.get("notice_date"), ans.get("notice_date_quote")
-    if nd not in (None, ""):
-        d = parse_iso(nd)
-        if d < 0:
-            return refusal("S_SHAPE", verdict, "notice_date")
-        if isinstance(ndq, str) and ndq and _quote_ok(page, ndq) and d in mentioned_days(ndq, -1, tx_day):
-            notice_day = d
-    # announcement time: only from a verified quote that contains it
-    announced = 0
+    notice_day = parse_iso(nd) if isinstance(nd, str) else -1
+    if nd not in (None, "") and notice_day < 0:
+        return refusal("S_SHAPE", verdict, "notice_date")
+    if notice_day < 0 or not isinstance(ndq, str) or not page.has(ndq) or notice_day not in mentioned_days(ndq, -1, True):
+        return refusal("Q_NOTICE_DATE", verdict)
+    if notice_day > tx_day:
+        return refusal("Q_NOTICE_DATE", verdict, "dated after the transaction")
+    local = notice_day * DAY_MIN + 23 * 60 + 59
     at, aq = ans.get("announced_time"), ans.get("announced_quote")
-    if notice_day >= 0:
-        local = notice_day * DAY_MIN + 23 * 60 + 59
-        if at not in (None, ""):
-            t = parse_hhmm(at)
-            if t < 0:
-                return refusal("S_TIME", verdict)
-            if isinstance(aq, str) and _quote_ok(page, aq) and _time_in(aq, t):
-                local = notice_day * DAY_MIN + t
-        announced = min(local - cfg["utc_offset_min"], now_minute)
-    else:
-        announced = now_minute
+    if at not in (None, ""):
+        t = parse_hhmm(at)
+        if t < 0:
+            return refusal("S_TIME", verdict)
+        if isinstance(aq, str) and page.has(aq) and _time_in(aq, t):
+            local = notice_day * DAY_MIN + t
+    announced = min(local - cfg["utc_offset_min"], now_minute)
     evs = ans.get("events")
     if not isinstance(evs, list) or not evs:
         return refusal("S_SHAPE", verdict, "events")
@@ -598,9 +750,10 @@ def check_reading(page_text: str, ans, cfg: dict, now_minute: int) -> dict:
     for e in evs:
         if not isinstance(e, dict):
             return refusal("S_SHAPE", verdict, "event")
-        day = parse_iso(e.get("date"))
+        dv = e.get("date")
+        day = parse_iso(dv)
         if day < 0:
-            return refusal("W_YEAR" if isinstance(e.get("date"), str) and len(e.get("date")) == 10 else "S_SHAPE", verdict, "date")
+            return refusal("W_YEAR" if isinstance(dv, str) and len(dv) == 10 and dv[4] == "-" and dv[:4].isdigit() else "S_SHAPE", verdict, "date")
         kind = e.get("kind")
         if not isinstance(kind, str) or kind.strip().upper() not in KINDS:
             return refusal("S_KIND", verdict)
@@ -616,27 +769,55 @@ def check_reading(page_text: str, ans, cfg: dict, now_minute: int) -> dict:
         elif e.get("close_time") not in (None, ""):
             return refusal("S_TIME", verdict, "close_time on a non-early event")
         q = e.get("quote")
-        if not _quote_ok(page, q):
+        if not page.has(q):
             return refusal("Q_NOT_ON_PAGE", verdict, "event quote")
-        if day not in mentioned_days(q, notice_day, notice_day if notice_day >= 0 else tx_day):
+        mentioned = mentioned_days(q, notice_day)
+        if day not in mentioned:
             return refusal("Q_DATE", verdict, iso(day))
+        wds = named_weekdays(q)
+        if len(wds) == 1 and len(mentioned) == 1 and weekday(day) not in wds:
+            return refusal("Q_WEEKDAY", verdict, iso(day))
+        if not _names_in(page.paragraph_of(q), names) and not _names_in(page.head, names):
+            return refusal("Q_MARKET_SCOPE", verdict, iso(day))
         if kind == "EARLY_CLOSE" and not _time_in(q, close):
             return refusal("Q_TIME", verdict)
         if day < tx_day - cfg["window_past_days"] or day > tx_day + cfg["window_future_days"]:
             return refusal("W_WINDOW", verdict, iso(day))
         out.append((day, kind, mask, close))
-    canon = sorted(set(out))
-    if len(canon) != len(out):
-        return refusal("S_SHAPE", verdict, "duplicate events")
-    days_kinds = {}
-    for day, kind, mask, close in canon:
+    seen = {}
+    for day, kind, mask, close in out:
         for bit in (TRADING, SETTLEMENT, PAYMENTS):
             if mask & bit:
-                if (day, bit) in days_kinds:
-                    return refusal("S_SCOPE", verdict, "two events for one day and service")
-                days_kinds[(day, bit)] = kind
-    return {"decision": "RECORD", "code": "OK", "layer": "", "verdict": verdict,
-            "events": [list(x) for x in canon], "announced_at": announced, "notice_day": notice_day, "detail": ""}
+                if (day, bit) in seen:
+                    return refusal("S_CONFLICT", verdict, iso(day))
+                seen[(day, bit)] = kind
+    # against the stored calendar (review H6): drop bits already in the stated state; flag unscheduled closures
+    snap = SnapshotSource(pre if pre is not None else {"weekend": cfg.get("weekend", [5, 6]), "utc_offset_min": cfg["utc_offset_min"],
+                                                       "cutoff_bd": cfg.get("cutoff_bd", 2), "cutoff_minute_local": cfg.get("cutoff_minute_local", 540),
+                                                       "days": {}})
+    canon = []
+    for day, kind, mask, close in sorted(out):
+        live = 0
+        for bit in (TRADING, SETTLEMENT, PAYMENTS):
+            if mask & bit and snap.state(day, bit) != target_state(kind, close):
+                live |= bit
+        if not live:
+            continue
+        unsched = 0
+        if kind == "CLOSED":
+            for bit in (TRADING, SETTLEMENT, PAYMENTS):
+                try:
+                    if live & bit and is_unscheduled(snap, "", day, bit, announced):
+                        unsched |= bit
+                except ValueError:
+                    pass
+        canon.append([day, kind, live, close, unsched])
+    if not canon:
+        r = refusal("N_NO_CHANGE", verdict)
+        r["notice_day"] = notice_day
+        return r
+    return {"decision": "RECORD", "code": "OK", "layer": "", "verdict": verdict, "events": canon, "announced_at": announced,
+            "notice_day": notice_day, "detail": ""}
 
 
 def _time_in(quote: str, minutes: int) -> bool:
@@ -666,10 +847,11 @@ def _time_in(quote: str, minutes: int) -> bool:
 
 
 def canonical(r: dict) -> tuple:
-    """What validators compare: RECORD with its events and announcement minute, or REFUSE."""
+    """What validators compare: RECORD with its net events against the stored calendar (day, kind, live
+    services, close minute, unscheduled services) and the verified notice day; or REFUSE."""
     if r["decision"] != "RECORD":
         return ("REFUSE",)
-    return ("RECORD", tuple(tuple(e) for e in r["events"]), r["announced_at"])
+    return ("RECORD", tuple(tuple(e) for e in r["events"]), r["notice_day"])
 
 
 def canon_json(obj) -> str:

@@ -91,6 +91,22 @@ def test_scope_words_order(E):
 
 # ---------------------------------------------------------------- status and the as-of fold
 
+def test_weekday_numbering_monday_zero(E):
+    """Review M3: weekday = (days + 3) % 7, Monday 0; Saturday 5 December 2026 is 5."""
+    assert E.weekday(dn("2026-12-05")) == 5 and E.weekday(dn("2026-12-07")) == 0 and E.weekday(0) == 3
+
+
+def test_snapshot_source_states(E):
+    pre = {"weekend": [5, 6], "utc_offset_min": 0, "cutoff_bd": 2, "cutoff_minute_local": 540,
+           "days": {str(dn("2026-12-04")): ["C", "O", "E720"]}}
+    s = E.SnapshotSource(pre)
+    d = dn("2026-12-04")
+    assert (s.state(d, 1), s.state(d, 2), s.state(d, 4)) == ("C", "O", "E720")
+    assert s.base("x", d) == 1 and s.events("x", d) == []
+    assert s.state(dn("2026-12-05"), 2) == "C" and s.state(dn("2026-12-07"), 2) == "O"
+    assert E.target_state("CLOSED", -1) == "C" and E.target_state("EARLY_CLOSE", 720) == "E720" and E.target_state("CANCEL_CLOSURE", -1) == "O"
+
+
 def test_weekend_closed_every_scope(E):
     s = src_with(E)
     for bit in (1, 2, 4):
@@ -131,11 +147,13 @@ def test_early_close_is_business_day_with_time(E):
     assert E.classify(s, "A", d, 1, 0) == "EARLY_CLOSE"
 
 
-def test_early_close_does_not_open_a_closed_day(E):
+def test_early_close_replaces_a_closure(E):
+    """Review C3: the latest statement wins for every kind; "will now open and close at 12:00" opens the day."""
     s = src_with(E, base={"2026-12-24": 1})
     d = dn("2026-12-24")
     s.add_event("A", d, "EARLY_CLOSE", 1, recorded_at=5, close=720)
-    assert E.status(s, "A", d, 1, 0)[0] == "CLOSED"
+    assert E.status(s, "A", d, 1, 0) == ("EARLY", 720)
+    assert E.status(s, "A", d, 1, 4)[0] == "CLOSED"
 
 
 def test_cancel_reopens_only_named_scope(E):
@@ -181,12 +199,33 @@ def test_reclose_after_cancel(E):
     assert [E.status(s, "A", d, 1, t)[0] for t in (9, 10, 25, 30)] == ["OPEN", "CLOSED", "OPEN", "CLOSED"]
 
 
-def test_closed_then_early_stays_closed(E):
+def test_closed_then_early_becomes_early(E):
     s = src_with(E)
     d = dn("2026-12-04")
     s.add_event("A", d, "CLOSED", 1, recorded_at=10)
     s.add_event("A", d, "EARLY_CLOSE", 1, recorded_at=20, close=600)
+    assert E.status(s, "A", d, 1, 0) == ("EARLY", 600)
+
+
+def test_fold_by_announcement_not_recording_order(E):
+    """Review C1: an old closure notice read after its cancellation does not close the day again."""
+    s = src_with(E)
+    d = dn("2026-12-04")
+    s.add_event("A", d, "CLOSED", 1, recorded_at=10, nday=dn("2026-12-01"))
+    s.add_event("A", d, "CANCEL_CLOSURE", 1, recorded_at=20, nday=dn("2026-12-02"))
+    s.add_event("A", d, "CLOSED", 1, recorded_at=30, nday=dn("2026-12-01"))  # the old notice, read again
+    assert E.status(s, "A", d, 1, 0)[0] == "OPEN"
+    s.add_event("A", d, "CLOSED", 1, recorded_at=40, nday=dn("2026-12-03"))  # a real reinstatement
     assert E.status(s, "A", d, 1, 0)[0] == "CLOSED"
+    assert [E.status(s, "A", d, 1, t)[0] for t in (10, 20, 30, 40)] == ["CLOSED", "OPEN", "OPEN", "CLOSED"]
+
+
+def test_same_notice_day_falls_back_to_recording_order(E):
+    s = src_with(E)
+    d = dn("2026-12-04")
+    s.add_event("A", d, "CLOSED", 1, recorded_at=10, nday=dn("2026-12-02"))
+    s.add_event("A", d, "CANCEL_CLOSURE", 1, recorded_at=20, nday=dn("2026-12-02"))
+    assert E.status(s, "A", d, 1, 0)[0] == "OPEN"
 
 
 # ---------------------------------------------------------------- joint calendars
@@ -373,8 +412,8 @@ def test_cutoff_two_business_days_before_at_nine_local(E):
     # closure on Fri 4 Dec 2026: cutoff = Wed 2 Dec 09:00 local = 01:00 UTC
     want = dn("2026-12-02") * 1440 + 60
     assert E.cutoff_minute(s, "A", dn("2026-12-04"), 1, 0) == want
-    assert E.is_unscheduled(s, "A", dn("2026-12-04"), 1, want, want + 5) is False
-    assert E.is_unscheduled(s, "A", dn("2026-12-04"), 1, want + 1, want + 5) is True
+    assert E.is_unscheduled(s, "A", dn("2026-12-04"), 1, want) is False
+    assert E.is_unscheduled(s, "A", dn("2026-12-04"), 1, want + 1) is True
 
 
 def test_cutoff_skips_weekend_and_holidays(E):

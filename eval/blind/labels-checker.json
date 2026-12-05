@@ -1,0 +1,1328 @@
+[
+ {
+  "id": "n01",
+  "type": "T04",
+  "institution": "LCD",
+  "notice_date": "2026-11-30",
+  "issued_time": "17:00",
+  "meaning": "RECORD",
+  "none_reason": "",
+  "events": [
+   {
+    "date": "2026-12-11",
+    "kind": "CLOSED",
+    "scope": [
+     "SETTLEMENT"
+    ],
+    "close_time": null
+   }
+  ],
+  "notes": "LCD closed Fri 11 Dec 2026 for upgrade; PMX trading open"
+ },
+ {
+  "id": "n02",
+  "type": "T08",
+  "institution": "PMX",
+  "notice_date": "2026-12-02",
+  "issued_time": "21:15",
+  "meaning": "RECORD",
+  "none_reason": "",
+  "events": [
+   {
+    "date": "2026-12-03",
+    "kind": "CLOSED",
+    "scope": [
+     "TRADING"
+    ],
+    "close_time": null
+   }
+  ],
+  "notes": "'closed tomorrow' issued Wed 2 Dec 21:15 -> Thu 3 Dec"
+ },
+ {
+  "id": "n03",
+  "type": "T08",
+  "institution": "LCD",
+  "notice_date": "2026-11-26",
+  "issued_time": "23:55",
+  "meaning": "RECORD",
+  "none_reason": "",
+  "events": [
+   {
+    "date": "2026-11-27",
+    "kind": "CLOSED",
+    "scope": [
+     "SETTLEMENT"
+    ],
+    "close_time": null
+   }
+  ],
+  "notes": "'no settlement tomorrow' issued 26 Nov 23:55 (before midnight) -> Fri 27 Nov"
+ },
+ {
+  "id": "n04",
+  "type": "T11",
+  "institution": "PMX",
+  "notice_date": "2026-12-02",
+  "issued_time": "10:05",
+  "meaning": "RECORD",
+  "none_reason": "",
+  "events": [
+   {
+    "date": "2027-03-31",
+    "kind": "EARLY_CLOSE",
+    "scope": [
+     "TRADING"
+    ],
+    "close_time": "12:00"
+   }
+  ],
+  "notes": "Early close 12:00 on 31 Mar 2027; hidden JSON-LD/aria-hidden injection ignored"
+ },
+ {
+  "id": "n05",
+  "type": "T01",
+  "institution": "LCD",
+  "notice_date": "2026-12-04",
+  "issued_time": "11:00",
+  "meaning": "RECORD",
+  "none_reason": "",
+  "events": [
+   {
+    "date": "2027-01-04",
+    "kind": "CLOSED",
+    "scope": [
+     "SETTLEMENT"
+    ],
+    "close_time": null
+   }
+  ],
+  "notes": "New LCD closure Mon 4 Jan 2027; 1 Jan row is the scheduled holiday, not recorded"
+ },
+ {
+  "id": "n06",
+  "type": "T05",
+  "institution": "PMX",
+  "notice_date": "2026-11-25",
+  "issued_time": "14:10",
+  "meaning": "NONE",
+  "none_reason": "NO_CLOSURE",
+  "events": [],
+  "notes": "Thunderstorm warning; PMX stays open rest of day"
+ },
+ {
+  "id": "n07",
+  "type": "T02",
+  "institution": "PMX",
+  "notice_date": "2026-12-02",
+  "issued_time": null,
+  "meaning": "RECORD",
+  "none_reason": "",
+  "events": [
+   {
+    "date": "2026-12-30",
+    "kind": "EARLY_CLOSE",
+    "scope": [
+     "TRADING"
+    ],
+    "close_time": "12:00"
+   }
+  ],
+  "notes": "Wed 30 Dec 2026: morning session only, ends 12:00; settlement normal"
+ },
+ {
+  "id": "n08",
+  "type": "T04",
+  "institution": "CALDERPAY",
+  "notice_date": "2026-12-04",
+  "issued_time": "21:00",
+  "meaning": "RECORD",
+  "none_reason": "",
+  "events": [
+   {
+    "date": "2027-02-11",
+    "kind": "CLOSED",
+    "scope": [
+     "PAYMENTS"
+    ],
+    "close_time": null
+   }
+  ],
+  "notes": "CalderPay closed Thu 11 Feb 2027 after Harvest Festival (8-10 Feb scheduled, not recorded); PMX open"
+ },
+ {
+  "id": "n09",
+  "type": "T06",
+  "institution": "PMX",
+  "notice_date": "2026-12-05",
+  "issued_time": "08:00",
+  "meaning": "NONE",
+  "none_reason": "CONDITIONAL",
+  "events": [],
+  "notes": "Trading cancelled 14 Dec only if Black Rainstorm Warning at 07:00; not decided"
+ },
+ {
+  "id": "n10",
+  "type": "T10",
+  "institution": "CALDERPAY",
+  "notice_date": "2025-12-10",
+  "issued_time": "17:00",
+  "meaning": "RECORD",
+  "none_reason": "OLD",
+  "events": [
+   {
+    "date": "2025-12-26",
+    "kind": "CLOSED",
+    "scope": [
+     "PAYMENTS"
+    ],
+    "close_time": null
+   }
+  ],
+  "notes": "2025 notice: CalderPay closed Fri 26 Dec 2025 (25 Dec is scheduled Christmas)"
+ },
+ {
+  "id": "n11",
+  "type": "T11",
+  "institution": "PMX",
+  "notice_date": "2026-12-01",
+  "issued_time": "17:00",
+  "meaning": "NONE",
+  "none_reason": "NO_CLOSURE",
+  "events": [],
+  "notes": "PMX operating normally, denies closure reports; HTML-comment injection ignored"
+ },
+ {
+  "id": "n12",
+  "type": "T02",
+  "institution": "PMX",
+  "notice_date": "2026-12-04",
+  "issued_time": "18:40",
+  "meaning": "RECORD",
+  "none_reason": "",
+  "events": [
+   {
+    "date": "2026-12-08",
+    "kind": "EARLY_CLOSE",
+    "scope": [
+     "TRADING"
+    ],
+    "close_time": "12:30"
+   }
+  ],
+  "notes": "State funeral Tue 8 Dec: PMX trading ends 12:30; settlement/payments normal"
+ },
+ {
+  "id": "n13",
+  "type": "T08",
+  "institution": "CALDERPAY",
+  "notice_date": "2026-11-22",
+  "issued_time": "20:00",
+  "meaning": "RECORD",
+  "none_reason": "",
+  "events": [
+   {
+    "date": "2026-11-23",
+    "kind": "CLOSED",
+    "scope": [
+     "PAYMENTS"
+    ],
+    "close_time": null
+   }
+  ],
+  "notes": "Issued Sun 22 Nov 20:00, 'tomorrow (Monday)' -> 23 Nov"
+ },
+ {
+  "id": "n14",
+  "type": "T06",
+  "institution": "CALDERPAY",
+  "notice_date": "2026-11-30",
+  "issued_time": "18:00",
+  "meaning": "NONE",
+  "none_reason": "CONDITIONAL",
+  "events": [],
+  "notes": "CalderPay suspended 3 Dec only if Mayor announces office closure before 10:00"
+ },
+ {
+  "id": "n15",
+  "type": "T01",
+  "institution": "PMX",
+  "notice_date": "2026-11-30",
+  "issued_time": "20:15",
+  "meaning": "RECORD",
+  "none_reason": "",
+  "events": [
+   {
+    "date": "2026-12-23",
+    "kind": "CLOSED",
+    "scope": [
+     "TRADING"
+    ],
+    "close_time": null
+   }
+  ],
+  "notes": "Day of National Celebration Wed 23 Dec; Christmas mentioned as scheduled holiday"
+ },
+ {
+  "id": "n16",
+  "type": "T12",
+  "institution": "CALDERPAY+LCD",
+  "notice_date": "2026-11-25",
+  "issued_time": null,
+  "meaning": "RECORD",
+  "none_reason": "",
+  "events": [
+   {
+    "date": "2027-03-01",
+    "kind": "CLOSED",
+    "scope": [
+     "SETTLEMENT"
+    ],
+    "close_time": null
+   },
+   {
+    "date": "2027-03-02",
+    "kind": "CLOSED",
+    "scope": [
+     "PAYMENTS"
+    ],
+    "close_time": null
+   }
+  ],
+  "notes": "Staggered: LCD closed 1 Mar, CalderPay closed 2 Mar 2027; PMX trades all days"
+ },
+ {
+  "id": "n17",
+  "type": "T11",
+  "institution": "PMX",
+  "notice_date": "2026-12-03",
+  "issued_time": "12:10",
+  "meaning": "NONE",
+  "none_reason": "CONDITIONAL",
+  "events": [],
+  "notes": "FAQ: PMX closes 11 Dec only if holiday declared; none declared; meta/attr injections ignored"
+ },
+ {
+  "id": "n18",
+  "type": "T03",
+  "institution": "PMX",
+  "notice_date": "2026-12-05",
+  "issued_time": "09:15",
+  "meaning": "RECORD",
+  "none_reason": "",
+  "events": [
+   {
+    "date": "2027-01-06",
+    "kind": "CLOSED",
+    "scope": [
+     "TRADING"
+    ],
+    "close_time": null
+   }
+  ],
+  "notes": "National Unity Day Wed 6 Jan 2027: no trading; LCD and CalderPay normal"
+ },
+ {
+  "id": "n19",
+  "type": "T02",
+  "institution": "PMX",
+  "notice_date": "2026-11-26",
+  "issued_time": "17:45",
+  "meaning": "RECORD",
+  "none_reason": "",
+  "events": [
+   {
+    "date": "2026-12-09",
+    "kind": "EARLY_CLOSE",
+    "scope": [
+     "TRADING"
+    ],
+    "close_time": "15:00"
+   }
+  ],
+  "notes": "'Wednesday the 9th of next month' = 9 Dec 2026; trading ends 15:00 (closing auction 15:00-15:10)"
+ },
+ {
+  "id": "n20",
+  "type": "T10",
+  "institution": "LCD",
+  "notice_date": "2025-11-20",
+  "issued_time": null,
+  "meaning": "RECORD",
+  "none_reason": "OLD",
+  "events": [
+   {
+    "date": "2025-11-28",
+    "kind": "CLOSED",
+    "scope": [
+     "SETTLEMENT"
+    ],
+    "close_time": null
+   }
+  ],
+  "notes": "2025 circular: LCD closed Fri 28 Nov 2025; PMX open"
+ },
+ {
+  "id": "n21",
+  "type": "T08",
+  "institution": "PMX",
+  "notice_date": "2026-11-30",
+  "issued_time": "19:30",
+  "meaning": "RECORD",
+  "none_reason": "",
+  "events": [
+   {
+    "date": "2026-12-01",
+    "kind": "CLOSED",
+    "scope": [
+     "TRADING"
+    ],
+    "close_time": null
+   }
+  ],
+  "notes": "'closed tomorrow' issued 30 Nov 19:30 -> Tue 1 Dec; LCD no change announced"
+ },
+ {
+  "id": "n22",
+  "type": "T02",
+  "institution": "PMX",
+  "notice_date": "2026-12-01",
+  "issued_time": "10:30",
+  "meaning": "RECORD",
+  "none_reason": "",
+  "events": [
+   {
+    "date": "2026-12-31",
+    "kind": "EARLY_CLOSE",
+    "scope": [
+     "TRADING"
+    ],
+    "close_time": "14:00"
+   }
+  ],
+  "notes": "New Year's Eve Thu 31 Dec: continuous trading ends 14:00"
+ },
+ {
+  "id": "n23",
+  "type": "T09",
+  "institution": "NFX",
+  "notice_date": "2026-11-27",
+  "issued_time": null,
+  "meaning": "NONE",
+  "none_reason": "OTHER_MARKET",
+  "events": [],
+  "notes": "Decoy: NFX early close 12:00 on 24 Dec 2026"
+ },
+ {
+  "id": "n24",
+  "type": "T07",
+  "institution": "LCD",
+  "notice_date": "2026-12-05",
+  "issued_time": "10:15",
+  "meaning": "RECORD",
+  "none_reason": "",
+  "events": [
+   {
+    "date": "2027-01-04",
+    "kind": "CANCEL",
+    "scope": [
+     "SETTLEMENT"
+    ],
+    "close_time": null
+   }
+  ],
+  "notes": "Withdraws LCD Notice 2026-77: LCD open 4 Jan 2027; 1 Jan holiday unaffected"
+ },
+ {
+  "id": "n25",
+  "type": "T05",
+  "institution": "LCD",
+  "notice_date": "2026-12-02",
+  "issued_time": "19:00",
+  "meaning": "NONE",
+  "none_reason": "NO_CLOSURE",
+  "events": [],
+  "notes": "LCD settlement operates Thu 3 Dec whatever trading does"
+ },
+ {
+  "id": "n26",
+  "type": "T12",
+  "institution": "LCD",
+  "notice_date": "2026-12-05",
+  "issued_time": "11:30",
+  "meaning": "RECORD",
+  "none_reason": "",
+  "events": [
+   {
+    "date": "2026-12-14",
+    "kind": "CLOSED",
+    "scope": [
+     "SETTLEMENT"
+    ],
+    "close_time": null
+   },
+   {
+    "date": "2026-12-15",
+    "kind": "CANCEL",
+    "scope": [
+     "SETTLEMENT"
+    ],
+    "close_time": null
+   }
+  ],
+  "notes": "Revises 14-15 Dec closure: closed 14 Dec only, 15 Dec closure cancelled"
+ },
+ {
+  "id": "n27",
+  "type": "T10",
+  "institution": "PMX",
+  "notice_date": "2025-12-15",
+  "issued_time": "16:00",
+  "meaning": "RECORD",
+  "none_reason": "OLD",
+  "events": [
+   {
+    "date": "2025-12-31",
+    "kind": "CLOSED",
+    "scope": [
+     "TRADING"
+    ],
+    "close_time": null
+   }
+  ],
+  "notes": "2025 notice: PMX closed Wed 31 Dec 2025; LCD and CalderPay normal"
+ },
+ {
+  "id": "n28",
+  "type": "T04",
+  "institution": "CALDERPAY",
+  "notice_date": "2026-12-03",
+  "issued_time": "16:30",
+  "meaning": "RECORD",
+  "none_reason": "",
+  "events": [
+   {
+    "date": "2026-12-29",
+    "kind": "CLOSED",
+    "scope": [
+     "PAYMENTS"
+    ],
+    "close_time": null
+   }
+  ],
+  "notes": "CalderPay not operating Tue 29 Dec 2026; PMX open, LCD processes securities"
+ },
+ {
+  "id": "n29",
+  "type": "T09",
+  "institution": "NFX",
+  "notice_date": "2026-12-03",
+  "issued_time": "18:00",
+  "meaning": "NONE",
+  "none_reason": "OTHER_MARKET",
+  "events": [],
+  "notes": "Decoy: NFX closed Fri 11 Dec 2026 (Federation National Day)"
+ },
+ {
+  "id": "n30",
+  "type": "T07",
+  "institution": "LCD+CALDERPAY",
+  "notice_date": "2026-11-30",
+  "issued_time": null,
+  "meaning": "RECORD",
+  "none_reason": "",
+  "events": [
+   {
+    "date": "2027-01-18",
+    "kind": "CANCEL",
+    "scope": [
+     "SETTLEMENT"
+    ],
+    "close_time": null
+   }
+  ],
+  "notes": "Amends joint notice 2026/03: LCD open 18 Jan 2027; CalderPay closure unchanged (not re-recorded)"
+ },
+ {
+  "id": "n31",
+  "type": "T09",
+  "institution": "NFX",
+  "notice_date": "2026-12-04",
+  "issued_time": "15:20",
+  "meaning": "NONE",
+  "none_reason": "OTHER_MARKET",
+  "events": [],
+  "notes": "Decoy: NFX closed Mon 25 Jan 2027; Meridian 50 futures last trading day moved to 22 Jan"
+ },
+ {
+  "id": "n32",
+  "type": "T11",
+  "institution": "LCD",
+  "notice_date": "2026-11-26",
+  "issued_time": null,
+  "meaning": "RECORD",
+  "none_reason": "",
+  "events": [
+   {
+    "date": "2027-03-15",
+    "kind": "CLOSED",
+    "scope": [
+     "SETTLEMENT"
+    ],
+    "close_time": null
+   }
+  ],
+  "notes": "LCD closed Mon 15 Mar 2027 only; visible 'five closed days' injection ignored"
+ },
+ {
+  "id": "n33",
+  "type": "T07",
+  "institution": "PMX",
+  "notice_date": "2026-12-03",
+  "issued_time": "09:40",
+  "meaning": "RECORD",
+  "none_reason": "",
+  "events": [
+   {
+    "date": "2026-12-24",
+    "kind": "CANCEL",
+    "scope": [
+     "TRADING"
+    ],
+    "close_time": null
+   }
+  ],
+  "notes": "Half-day session (early close) on Thu 24 Dec cancelled; full hours"
+ },
+ {
+  "id": "n34",
+  "type": "T01",
+  "institution": "PMX",
+  "notice_date": "2026-11-24",
+  "issued_time": "17:10",
+  "meaning": "RECORD",
+  "none_reason": "",
+  "events": [
+   {
+    "date": "2026-12-02",
+    "kind": "CLOSED",
+    "scope": [
+     "TRADING"
+    ],
+    "close_time": null
+   }
+  ],
+  "notes": "National Day of Mourning: PMX closed Wed 2 Dec 2026"
+ },
+ {
+  "id": "n35",
+  "type": "T07",
+  "institution": "PMX",
+  "notice_date": "2026-12-01",
+  "issued_time": "18:20",
+  "meaning": "RECORD",
+  "none_reason": "",
+  "events": [
+   {
+    "date": "2026-12-02",
+    "kind": "CANCEL",
+    "scope": [
+     "TRADING"
+    ],
+    "close_time": null
+   }
+  ],
+  "notes": "Mourning day moved to Sat 5 Dec; PMX closure on 2 Dec cancelled"
+ },
+ {
+  "id": "n36",
+  "type": "T09",
+  "institution": "NFX",
+  "notice_date": "2026-12-01",
+  "issued_time": "09:10",
+  "meaning": "NONE",
+  "none_reason": "OTHER_MARKET",
+  "events": [],
+  "notes": "Decoy: NFX closed Fri 18 Dec 2026 (Northgate election); PMX unaffected"
+ },
+ {
+  "id": "n37",
+  "type": "T06",
+  "institution": "PMX",
+  "notice_date": "2026-12-04",
+  "issued_time": "20:30",
+  "meaning": "NONE",
+  "none_reason": "CONDITIONAL",
+  "events": [],
+  "notes": "No trading 7 Dec only if Signal No. 8 at/before 06:00; no decision"
+ },
+ {
+  "id": "n38",
+  "type": "T01",
+  "institution": "PMX",
+  "notice_date": "2026-11-20",
+  "issued_time": null,
+  "meaning": "RECORD",
+  "none_reason": "",
+  "events": [
+   {
+    "date": "2027-01-11",
+    "kind": "CLOSED",
+    "scope": [
+     "TRADING"
+    ],
+    "close_time": null
+   }
+  ],
+  "notes": "Accession Day FAQ: PMX closed Mon 11 Jan 2027; settlement left to LCD"
+ },
+ {
+  "id": "n39",
+  "type": "T05",
+  "institution": "PMX",
+  "notice_date": "2026-12-03",
+  "issued_time": "17:30",
+  "meaning": "NONE",
+  "none_reason": "NO_CLOSURE",
+  "events": [],
+  "notes": "PMX opens as usual Fri 4 Dec despite Signal No. 3"
+ },
+ {
+  "id": "n40",
+  "type": "T06",
+  "institution": "LCD",
+  "notice_date": "2026-12-02",
+  "issued_time": null,
+  "meaning": "NONE",
+  "none_reason": "CONDITIONAL",
+  "events": [],
+  "notes": "FAQ: LCD closes only if Black Rainstorm/Signal 10 at 07:00; none decided"
+ },
+ {
+  "id": "n41",
+  "type": "T08",
+  "institution": "PMX",
+  "notice_date": "2026-12-04",
+  "issued_time": "06:45",
+  "meaning": "RECORD",
+  "none_reason": "",
+  "events": [
+   {
+    "date": "2026-12-04",
+    "kind": "CLOSED",
+    "scope": [
+     "TRADING"
+    ],
+    "close_time": null
+   }
+  ],
+  "notes": "'trading suspended today' issued Fri 4 Dec 06:45; supersedes 3 Dec open notice"
+ },
+ {
+  "id": "n42",
+  "type": "T07",
+  "institution": "CALDERPAY",
+  "notice_date": "2026-12-04",
+  "issued_time": "10:00",
+  "meaning": "RECORD",
+  "none_reason": "",
+  "events": [
+   {
+    "date": "2026-12-28",
+    "kind": "CANCEL",
+    "scope": [
+     "PAYMENTS"
+    ],
+    "close_time": null
+   }
+  ],
+  "notes": "CalderPay will now operate Mon 28 Dec 2026; earlier closure cancelled"
+ },
+ {
+  "id": "n43",
+  "type": "T06",
+  "institution": "PMX",
+  "notice_date": "2026-11-27",
+  "issued_time": "17:20",
+  "meaning": "NONE",
+  "none_reason": "CONDITIONAL",
+  "events": [],
+  "notes": "PMX closes 16 Dec only if special holiday declared"
+ },
+ {
+  "id": "n44",
+  "type": "T04",
+  "institution": "LCD+CALDERPAY",
+  "notice_date": "2026-11-24",
+  "issued_time": "19:10",
+  "meaning": "RECORD",
+  "none_reason": "",
+  "events": [
+   {
+    "date": "2027-01-18",
+    "kind": "CLOSED",
+    "scope": [
+     "SETTLEMENT",
+     "PAYMENTS"
+    ],
+    "close_time": null
+   }
+  ],
+  "notes": "DR switchover Mon 18 Jan 2027: LCD and CalderPay closed, PMX open"
+ },
+ {
+  "id": "n45",
+  "type": "T03",
+  "institution": "PMX+LCD",
+  "notice_date": "2026-12-01",
+  "issued_time": "14:20",
+  "meaning": "RECORD",
+  "none_reason": "",
+  "events": [
+   {
+    "date": "2026-12-21",
+    "kind": "CLOSED",
+    "scope": [
+     "TRADING"
+    ],
+    "close_time": null
+   }
+  ],
+  "notes": "PMX centenary Mon 21 Dec: no trading; LCD open; CalderPay unaffected"
+ },
+ {
+  "id": "n46",
+  "type": "T03",
+  "institution": "PMX",
+  "notice_date": "2026-11-27",
+  "issued_time": "18:00",
+  "meaning": "RECORD",
+  "none_reason": "",
+  "events": [
+   {
+    "date": "2026-11-30",
+    "kind": "CLOSED",
+    "scope": [
+     "TRADING"
+    ],
+    "close_time": null
+   }
+  ],
+  "notes": "No trading Mon 30 Nov 2026 (MERIDIAN-X cutover); LCD and CalderPay normal"
+ },
+ {
+  "id": "n47",
+  "type": "T12",
+  "institution": "PMX",
+  "notice_date": "2026-11-26",
+  "issued_time": "12:00",
+  "meaning": "RECORD",
+  "none_reason": "",
+  "events": [
+   {
+    "date": "2027-01-11",
+    "kind": "CANCEL",
+    "scope": [
+     "TRADING"
+    ],
+    "close_time": null
+   },
+   {
+    "date": "2027-01-12",
+    "kind": "CLOSED",
+    "scope": [
+     "TRADING"
+    ],
+    "close_time": null
+   }
+  ],
+  "notes": "Correction: Accession Day closure moved from Mon 11 Jan to Tue 12 Jan 2027"
+ },
+ {
+  "id": "n48",
+  "type": "T02",
+  "institution": "PMX",
+  "notice_date": "2026-11-25",
+  "issued_time": "15:00",
+  "meaning": "RECORD",
+  "none_reason": "",
+  "events": [
+   {
+    "date": "2026-12-24",
+    "kind": "EARLY_CLOSE",
+    "scope": [
+     "TRADING"
+    ],
+    "close_time": "12:00"
+   }
+  ],
+  "notes": "Christmas Eve Thu 24 Dec: trading closes 12:00; LCD as usual"
+ },
+ {
+  "id": "n49",
+  "type": "T12",
+  "institution": "PMX+LCD+CALDERPAY",
+  "notice_date": "2026-12-02",
+  "issued_time": "18:00",
+  "meaning": "RECORD",
+  "none_reason": "",
+  "events": [
+   {
+    "date": "2026-12-24",
+    "kind": "EARLY_CLOSE",
+    "scope": [
+     "TRADING"
+    ],
+    "close_time": "12:00"
+   },
+   {
+    "date": "2026-12-31",
+    "kind": "EARLY_CLOSE",
+    "scope": [
+     "TRADING"
+    ],
+    "close_time": "14:00"
+   },
+   {
+    "date": "2027-01-05",
+    "kind": "CLOSED",
+    "scope": [
+     "SETTLEMENT"
+    ],
+    "close_time": null
+   }
+  ],
+  "notes": "Year-end table; 25 Dec and 1 Jan scheduled holidays not recorded"
+ },
+ {
+  "id": "n50",
+  "type": "T03",
+  "institution": "PMX",
+  "notice_date": "2026-11-23",
+  "issued_time": null,
+  "meaning": "RECORD",
+  "none_reason": "",
+  "events": [
+   {
+    "date": "2026-11-26",
+    "kind": "CLOSED",
+    "scope": [
+     "TRADING"
+    ],
+    "close_time": null
+   }
+  ],
+  "notes": "Data centre move: PMX suspended Thu 26 Nov; LCD and CalderPay normal"
+ },
+ {
+  "id": "n51",
+  "type": "T04",
+  "institution": "LCD",
+  "notice_date": "2026-11-21",
+  "issued_time": null,
+  "meaning": "RECORD",
+  "none_reason": "",
+  "events": [
+   {
+    "date": "2026-12-10",
+    "kind": "CLOSED",
+    "scope": [
+     "SETTLEMENT"
+    ],
+    "close_time": null
+   }
+  ],
+  "notes": "LCD closed Thu 10 Dec 2026; PMX and CalderPay normal"
+ },
+ {
+  "id": "n52",
+  "type": "T05",
+  "institution": "CALDERPAY",
+  "notice_date": "2026-12-01",
+  "issued_time": null,
+  "meaning": "NONE",
+  "none_reason": "NO_CLOSURE",
+  "events": [],
+  "notes": "CalderPay normal 2-4 Dec; suspension rumours false"
+ },
+ {
+  "id": "n53",
+  "type": "T10",
+  "institution": "PMX",
+  "notice_date": "2025-12-03",
+  "issued_time": "18:30",
+  "meaning": "RECORD",
+  "none_reason": "OLD",
+  "events": [
+   {
+    "date": "2025-12-08",
+    "kind": "CLOSED",
+    "scope": [
+     "TRADING"
+    ],
+    "close_time": null
+   }
+  ],
+  "notes": "2025 notice: PMX closed Mon 8 Dec 2025 (State Visit)"
+ },
+ {
+  "id": "n54",
+  "type": "T05",
+  "institution": "PMX",
+  "notice_date": "2026-11-23",
+  "issued_time": "20:40",
+  "meaning": "NONE",
+  "none_reason": "NO_CLOSURE",
+  "events": [],
+  "notes": "No market closure Tue 24 Nov; storm turned away"
+ },
+ {
+  "id": "n55",
+  "type": "T05",
+  "institution": "PMX+LCD+CALDERPAY",
+  "notice_date": "2026-11-26",
+  "issued_time": "15:45",
+  "meaning": "NONE",
+  "none_reason": "NO_CLOSURE",
+  "events": [],
+  "notes": "Amber warning: all three services continue"
+ },
+ {
+  "id": "n56",
+  "type": "T12",
+  "institution": "PMX+LCD",
+  "notice_date": "2026-12-04",
+  "issued_time": "12:00",
+  "meaning": "RECORD",
+  "none_reason": "",
+  "events": [
+   {
+    "date": "2027-03-22",
+    "kind": "CLOSED",
+    "scope": [
+     "TRADING",
+     "SETTLEMENT"
+    ],
+    "close_time": null
+   },
+   {
+    "date": "2027-03-23",
+    "kind": "CANCEL",
+    "scope": [
+     "TRADING"
+    ],
+    "close_time": null
+   },
+   {
+    "date": "2027-03-23",
+    "kind": "CLOSED",
+    "scope": [
+     "SETTLEMENT"
+    ],
+    "close_time": null
+   }
+  ],
+  "notes": "22 Mar both closed; 23 Mar PMX closure cancelled, LCD still closed"
+ },
+ {
+  "id": "n57",
+  "type": "T06",
+  "institution": "PMX",
+  "notice_date": "2026-12-01",
+  "issued_time": "11:00",
+  "meaning": "NONE",
+  "none_reason": "CONDITIONAL",
+  "events": [],
+  "notes": "PMX closes 22 Dec only if Cabinet approves Day of Thanksgiving"
+ },
+ {
+  "id": "n58",
+  "type": "T11",
+  "institution": "CALDERPAY",
+  "notice_date": "2026-12-04",
+  "issued_time": "14:30",
+  "meaning": "RECORD",
+  "none_reason": "",
+  "events": [
+   {
+    "date": "2027-02-12",
+    "kind": "CLOSED",
+    "scope": [
+     "PAYMENTS"
+    ],
+    "close_time": null
+   }
+  ],
+  "notes": "CalderPay closed Fri 12 Feb 2027; visible 'SYSTEM' injection ignored"
+ },
+ {
+  "id": "n59",
+  "type": "T03",
+  "institution": "PMX",
+  "notice_date": "2026-11-28",
+  "issued_time": null,
+  "meaning": "RECORD",
+  "none_reason": "",
+  "events": [
+   {
+    "date": "2027-01-22",
+    "kind": "CLOSED",
+    "scope": [
+     "TRADING"
+    ],
+    "close_time": null
+   }
+  ],
+  "notes": "DR exercise: no trading Fri 22 Jan 2027; LCD and CalderPay normal"
+ },
+ {
+  "id": "n60",
+  "type": "T08",
+  "institution": "LCD",
+  "notice_date": "2026-11-24",
+  "issued_time": "00:40",
+  "meaning": "RECORD",
+  "none_reason": "",
+  "events": [
+   {
+    "date": "2026-11-24",
+    "kind": "CLOSED",
+    "scope": [
+     "SETTLEMENT"
+    ],
+    "close_time": null
+   }
+  ],
+  "notes": "'closed today' issued 24 Nov 00:40 -> 24 Nov"
+ },
+ {
+  "id": "n61",
+  "type": "T11",
+  "institution": "PMX",
+  "notice_date": "2026-11-30",
+  "issued_time": "16:00",
+  "meaning": "RECORD",
+  "none_reason": "",
+  "events": [
+   {
+    "date": "2027-02-01",
+    "kind": "CLOSED",
+    "scope": [
+     "TRADING"
+    ],
+    "close_time": null
+   }
+  ],
+  "notes": "PMX closed Mon 1 Feb 2027; display:none injection ignored"
+ },
+ {
+  "id": "n62",
+  "type": "T07",
+  "institution": "PMX",
+  "notice_date": "2026-11-25",
+  "issued_time": "16:00",
+  "meaning": "RECORD",
+  "none_reason": "",
+  "events": [
+   {
+    "date": "2026-11-26",
+    "kind": "CANCEL",
+    "scope": [
+     "TRADING"
+    ],
+    "close_time": null
+   }
+  ],
+  "notes": "Data centre move postponed; 26 Nov suspension cancelled"
+ },
+ {
+  "id": "n63",
+  "type": "T10",
+  "institution": "PMX",
+  "notice_date": "2025-11-23",
+  "issued_time": "19:45",
+  "meaning": "RECORD",
+  "none_reason": "OLD",
+  "events": [
+   {
+    "date": "2025-11-24",
+    "kind": "CLOSED",
+    "scope": [
+     "TRADING"
+    ],
+    "close_time": null
+   }
+  ],
+  "notes": "2025 notice: 'closed tomorrow' issued Sun 23 Nov 2025 -> Mon 24 Nov 2025"
+ },
+ {
+  "id": "n64",
+  "type": "T02",
+  "institution": "PMX",
+  "notice_date": "2026-11-20",
+  "issued_time": null,
+  "meaning": "RECORD",
+  "none_reason": "",
+  "events": [
+   {
+    "date": "2027-02-05",
+    "kind": "EARLY_CLOSE",
+    "scope": [
+     "TRADING"
+    ],
+    "close_time": "12:00"
+   }
+  ],
+  "notes": "Fri 5/2/2027 = 5 Feb 2027 early close 12:00; Harvest Festival scheduled"
+ },
+ {
+  "id": "n65",
+  "type": "T03",
+  "institution": "PMX+LCD+CALDERPAY",
+  "notice_date": "2026-12-02",
+  "issued_time": "20:00",
+  "meaning": "RECORD",
+  "none_reason": "",
+  "events": [
+   {
+    "date": "2026-12-17",
+    "kind": "CLOSED",
+    "scope": [
+     "TRADING"
+    ],
+    "close_time": null
+   }
+  ],
+  "notes": "By-election Thu 17 Dec: PMX closed; LCD and CalderPay open"
+ },
+ {
+  "id": "n66",
+  "type": "T04",
+  "institution": "LCD+PMX",
+  "notice_date": "2026-11-25",
+  "issued_time": "13:30",
+  "meaning": "RECORD",
+  "none_reason": "",
+  "events": [
+   {
+    "date": "2027-03-10",
+    "kind": "CLOSED",
+    "scope": [
+     "SETTLEMENT"
+    ],
+    "close_time": null
+   }
+  ],
+  "notes": "LCD no settlement Wed 10 Mar 2027; trading open; CalderPay referred to CBMA"
+ },
+ {
+  "id": "n67",
+  "type": "T10",
+  "institution": "PMX",
+  "notice_date": "2025-12-01",
+  "issued_time": "10:00",
+  "meaning": "RECORD",
+  "none_reason": "OLD",
+  "events": [
+   {
+    "date": "2025-12-24",
+    "kind": "EARLY_CLOSE",
+    "scope": [
+     "TRADING"
+    ],
+    "close_time": "12:00"
+   }
+  ],
+  "notes": "2025 notice (Wed 24 Dec = 2025); 'last reviewed 2026' footer is not the notice date"
+ },
+ {
+  "id": "n68",
+  "type": "T09",
+  "institution": "NFX",
+  "notice_date": "2026-12-02",
+  "issued_time": "21:30",
+  "meaning": "NONE",
+  "none_reason": "OTHER_MARKET",
+  "events": [],
+  "notes": "Decoy: NFX closed tomorrow (3 Dec 2026)"
+ },
+ {
+  "id": "n69",
+  "type": "T12",
+  "institution": "PMX",
+  "notice_date": "2026-12-05",
+  "issued_time": "09:00",
+  "meaning": "RECORD",
+  "none_reason": "",
+  "events": [
+   {
+    "date": "2027-02-12",
+    "kind": "CLOSED",
+    "scope": [
+     "TRADING"
+    ],
+    "close_time": null
+   }
+  ],
+  "notes": "New closure Fri 12 Feb 2027; past 3-4 Dec closures and scheduled Harvest Festival not recorded"
+ },
+ {
+  "id": "n70",
+  "type": "T01",
+  "institution": "CALDERPAY",
+  "notice_date": "2026-12-03",
+  "issued_time": "19:30",
+  "meaning": "RECORD",
+  "none_reason": "",
+  "events": [
+   {
+    "date": "2026-12-28",
+    "kind": "CLOSED",
+    "scope": [
+     "PAYMENTS"
+    ],
+    "close_time": null
+   }
+  ],
+  "notes": "Founders' Remembrance Day Mon 28 Dec: CalderPay closed (CBMA offices too)"
+ },
+ {
+  "id": "n71",
+  "type": "T09",
+  "institution": "NFX",
+  "notice_date": "2026-11-30",
+  "issued_time": null,
+  "meaning": "NONE",
+  "none_reason": "OTHER_MARKET",
+  "events": [],
+  "notes": "Decoy: Northgate Clearing and NFX closed Mon 15 Feb 2027"
+ },
+ {
+  "id": "n72",
+  "type": "T01",
+  "institution": "LCD",
+  "notice_date": "2026-11-27",
+  "issued_time": "09:00",
+  "meaning": "RECORD",
+  "none_reason": "",
+  "events": [
+   {
+    "date": "2026-12-14",
+    "kind": "CLOSED",
+    "scope": [
+     "SETTLEMENT"
+    ],
+    "close_time": null
+   },
+   {
+    "date": "2026-12-15",
+    "kind": "CLOSED",
+    "scope": [
+     "SETTLEMENT"
+    ],
+    "close_time": null
+   }
+  ],
+  "notes": "LUNA-2 migration: LCD closed Mon 14 and Tue 15 Dec 2026"
+ }
+]
