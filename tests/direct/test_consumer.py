@@ -100,7 +100,7 @@ def test_booking_after_the_notice_sees_it(w):
     assert w.desk.book("2026-12-03", 1, "lot 4")["deadline"] == "2026-12-07"
 
 
-@pytest.mark.parametrize("args,msg", [(("3 Dec", 1, "x"), "trade_date"), (("2026-12-03", 6, "x"), "cycle"), (("2026-12-03", 1, ""), "reference")])
+@pytest.mark.parametrize("args,msg", [(("3 Dec", 1, "x"), "trade_date"), (("2026-12-03", 6, "x"), "cycle must be"), (("2026-12-03", 1, ""), "reference")])
 def test_book_errors(w, args, msg):
     with pytest.raises(Exception) as ex:
         w.desk.book(*args)

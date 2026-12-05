@@ -139,3 +139,21 @@ def test_struck_through_text_is_not_read(env):
     bad_model = ans(events=[event(), event(date="2026-12-07", quote="The Exchange will also close on Monday, 7 December 2026.")])
     serve(env, html=html, model=bad_model)
     assert env.vm.run_validator() is False
+
+
+def test_leader_holds_fails_without_a_page(env, mod):
+    _r, ld = first(env)
+    cfg = env.c.get_calendar("PMX")["config"]
+    assert mod.leader_holds("", "F_FETCH", cfg, env.now // 60, {"weekend": [5, 6], "utc_offset_min": 480, "cutoff_bd": 2,
+                                                                  "cutoff_minute_local": 540, "days": {}}, ld) is False
+
+
+@pytest.mark.parametrize("ev", [[20791, "CLOSED", 9, -1, 0], [20791, "CLOSED", 0, -1, 0], [20791, "CLOSED", 1, 1440, 0],
+                                [20791, "CLOSED", 1, -1, 8], [20791, "CLOSED", 1, -1], [5, "CLOSED", 1, -1, 0]])
+def test_well_formed_bounds(env, mod, ev):
+    _r, ld = first(env)
+    bad = copy.deepcopy(ld)
+    bad["events"] = [ev]
+    with pytest.raises(ValueError):
+        mod.well_formed(bad)
+    assert mod.well_formed(ld) is ld

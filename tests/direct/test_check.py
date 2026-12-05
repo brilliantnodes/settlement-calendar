@@ -350,3 +350,14 @@ def test_fold_and_on_page(E):
     page = E.fold("The Exchange | will close")
     assert E.on_page(page, "the exchange will close") and not E.on_page(page, "the exchange will open")
     assert not E.on_page(page, "the")  # too short to verify anything
+
+
+def test_html_to_text_drops_struck_and_nested_hidden(E):
+    t = E.html_to_text("<p>keep<del>struck</del><s>also</s><strike>old</strike></p><div hidden><div>inner</div>tail</div><p>after</p>")
+    assert "keep" in t and "after" in t
+    for gone in ("struck", "also", "old", "inner", "tail"):
+        assert gone not in t
+
+
+def test_clean_text_applies_nfkc(E):
+    assert E.clean_text("\uff30\uff2d\uff38 closes")[0] == "PMX closes"

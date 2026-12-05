@@ -77,7 +77,7 @@ class SettlementDeadline(gl.Contract):
         if not _iso_ok(trade_date):
             raise gl.vm.UserError("trade_date must be YYYY-MM-DD")
         if isinstance(cycle, bool) or not isinstance(cycle, int) or not 0 <= cycle <= 5:
-            raise gl.vm.UserError("cycle is 0 to 5")
+            raise gl.vm.UserError("cycle must be 0 to 5")
         if not isinstance(reference, str) or not 1 <= len(reference) <= 60:
             raise gl.vm.UserError("reference is 1 to 60 characters")
         i = int(self.count)

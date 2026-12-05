@@ -70,6 +70,7 @@ def test_base_scopes_merge(direct_vm, direct_deploy):
 @pytest.mark.parametrize("url,msg", [
     ("http://notices.calderbay-markets.example.com/pmx/a.html", "https"),
     ("https://notices.calderbay-markets.example.com.evil.example/pmx/a.html", "sources"),
+    ("https://xnotices.calderbay-markets.example.com/pmx/a.html", "sources"),
     ("https://evil.example/https://notices.calderbay-markets.example.com/", "doubled"),
     ("https://evil.example/notices.calderbay-markets.example.com/pmx/a.html", "sources"),
     ("https://notices.calderbay-markets.example.com/pmx/../x.html", "dot segments"),
@@ -285,3 +286,13 @@ def test_retroactive_flag(env):
     warp(env, 3 * 86400)
     r = read(env)
     assert r["events"][0]["retroactive"] is True
+
+
+def test_clock_never_goes_backwards(env):
+    read(env)
+    first = env.c.get_events(0, 1)[0]["recorded_at"]
+    warp(env, -3600)
+    html = TYPHOON.replace("Friday, 4 December 2026", "Monday, 7 December 2026")
+    a = ans(events=[event(date="2026-12-07", quote="the Port Meridian Exchange will be closed on Monday, 7 December 2026")])
+    read(env, html=html, model=a, url=SITE + "pmx/other.html")
+    assert env.c.get_events(1, 1)[0]["recorded_at"] >= first
