@@ -1,0 +1,243 @@
+{
+ "tiles": [
+  {
+   "num": "0 wrong",
+   "label": "on 8 real official notices read live (6 as registered)"
+  },
+  {
+   "num": "0 / 163,634",
+   "label": "date-engine mismatches against QuantLib and numpy"
+  },
+  {
+   "num": "472",
+   "label": "direct-mode tests (lying leaders, injected pages, every refusal)"
+  },
+  {
+   "num": "111/121",
+   "label": "deliberate bugs caught by the tests"
+  }
+ ],
+ "engine": [
+  "100,000 random cases, 163,634 checks against QuantLib 1.44 and numpy 2.5.5: 0 mismatches.",
+  "Calendars: three random holiday sets and the real NYSE, TARGET, UK and Taiwan calendars; joint calendars; all four rolling conventions, T+n and business days between. The claim covers date arithmetic on fixed holiday sets.",
+  "Direct-mode tests: 472 passed in 5.37s.",
+  "Mutation testing: 111 of 121 mutants caught: missed civil: era of negative years; struck-through text kept; nested skipped tags end early; no NFKC in clean_text; source host matched by suffix (review H2); leader check passes when the validator cannot fetch; well_formed accepts out-of-range masks; clock may go backwards; SettlementDeadline: booking asks the latest calendar, not as of now; SettlementDeadline: cycle 6 accepted."
+ ],
+ "receipts": [
+  {
+   "run": "real r1",
+   "step": "read_notice",
+   "result": "OK",
+   "votes": "3/3",
+   "tx": "0x218889b1f76e86a031d64781e1c3d744956cefbede5e93b5a5d55adbbe392339"
+  },
+  {
+   "run": "real r2",
+   "step": "read_notice",
+   "result": "Q_MARKET",
+   "votes": "3/5",
+   "tx": "0x3354058968a16b7025ec3725a2c9bd2525841933dbea75f1872444a610ccf6be"
+  },
+  {
+   "run": "real r3",
+   "step": "read_notice",
+   "result": "M_NOT_A_CLOSURE",
+   "votes": "3/3",
+   "tx": "0xe21796e101c7c655de476245eef0a51b0a258768a15600c405ba3d33ecfc2e09"
+  },
+  {
+   "run": "real r6",
+   "step": "read_notice",
+   "result": "M_NOT_A_CLOSURE",
+   "votes": "3/3",
+   "tx": "0x5f133c6e3cdffe2168c2879f773b516d2940d7e27790c84f112331e16570fea3"
+  },
+  {
+   "run": "real r5",
+   "step": "read_notice",
+   "result": "M_NOT_A_CLOSURE",
+   "votes": "3/5",
+   "tx": "0x86188ed212628bb7a5240fc5759d11cd3d174171139b0cbb2838cdc653d8d786"
+  },
+  {
+   "run": "real r7",
+   "step": "read_notice",
+   "result": "M_CONDITIONAL",
+   "votes": "3/3",
+   "tx": "0x4526923a3af60ec841e210f27883a77eb0709f1efd0f72c748e33cddfe050d44"
+  },
+  {
+   "run": "real r8",
+   "step": "read_notice",
+   "result": "M_CONDITIONAL",
+   "votes": "3/3",
+   "tx": "0x59d103f1ab647472cb72a00170e0652638be1319e0fbe1ba24598d96df8a6a1e"
+  },
+  {
+   "run": "real r4",
+   "step": "read_notice",
+   "result": "OK",
+   "votes": "3/4",
+   "tx": "0xa7853ae2e2dc9a81fc4201a7f949ac536c76a3dc3bfde3baa0cf6819b956ddfd"
+  }
+ ],
+ "real": {
+  "rows": [
+   {
+    "id": "r1",
+    "name": "ICE / NYSE: markets close 9 Jan 2025",
+    "url": "https://ir.theice.com/press/news-details/2024/The-New-York-Stock-Exchange-Will-Close-Markets-on-January-9-to-Honor-the-Passing-of-Former-President-Jimmy-Carter-on-National-Day-of-Mourning/default.aspx",
+    "expected": "2025-01-09 closed trading",
+    "got": "2025-01-09 closed trading",
+    "outcome": "CORRECT",
+    "tx": "0x218889b1f76e86a031d64781e1c3d744956cefbede5e93b5a5d55adbbe392339"
+   },
+   {
+    "id": "r2",
+    "name": "SIFMA: early close recommended 9 Jan 2025",
+    "url": "https://www.sifma.org/resources/news/press-releases/sifma-recommends-early-market-close-on-january-9-2025-for-the-national-day-of-mourning-in-honor-of-former-president-carter/",
+    "expected": "2025-01-09 early close trading 14:00",
+    "got": "refused (Q_MARKET)",
+    "outcome": "MISSED",
+    "tx": "0x3354058968a16b7025ec3725a2c9bd2525841933dbea75f1872444a610ccf6be"
+   },
+   {
+    "id": "r3",
+    "name": "New York Fed: no planned change 9 Jan 2025",
+    "url": "https://www.newyorkfed.org/markets/opolicy/operating_policy_250102",
+    "expected": "no change",
+    "got": "refused (M_NOT_A_CLOSURE)",
+    "outcome": "CORRECT",
+    "tx": "0xe21796e101c7c655de476245eef0a51b0a258768a15600c405ba3d33ecfc2e09"
+   },
+   {
+    "id": "r4",
+    "name": "Bank of England: CHAPS and RTGS closed 19 Sep 2022",
+    "url": "https://www.bankofengland.co.uk/markets/market-notices/2022/september/operational-arrangements-19-september-2022-bank-holiday",
+    "expected": "2022-09-19 closed payments",
+    "got": "2022-09-19 closed payments",
+    "outcome": "CORRECT",
+    "tx": "0xa7853ae2e2dc9a81fc4201a7f949ac536c76a3dc3bfde3baa0cf6819b956ddfd"
+   },
+   {
+    "id": "r5",
+    "name": "GOV.UK: bank holiday 19 Sep 2022",
+    "url": "https://www.gov.uk/government/news/bank-holiday-announced-for-her-majesty-queen-elizabeth-iis-state-funeral-on-monday-19-september",
+    "expected": "no change",
+    "got": "refused (M_NOT_A_CLOSURE)",
+    "outcome": "MISSED",
+    "tx": "0x86188ed212628bb7a5240fc5759d11cd3d174171139b0cbb2838cdc653d8d786"
+   },
+   {
+    "id": "r6",
+    "name": "Taiwan Clearing House: typhoon cheque relief (Chinese)",
+    "url": "https://www.cbc.gov.tw/tw/cp-302-193069-1e2a4-1.html",
+    "expected": "no change",
+    "got": "refused (M_NOT_A_CLOSURE)",
+    "outcome": "CORRECT",
+    "tx": "0x5f133c6e3cdffe2168c2879f773b516d2940d7e27790c84f112331e16570fea3"
+   },
+   {
+    "id": "r7",
+    "name": "TWSE: rules after major disasters",
+    "url": "https://www.twse.com.tw/en/about/suspended_faq.html",
+    "expected": "no change",
+    "got": "refused (M_CONDITIONAL)",
+    "outcome": "CORRECT",
+    "tx": "0x4526923a3af60ec841e210f27883a77eb0709f1efd0f72c748e33cddfe050d44"
+   },
+   {
+    "id": "r8",
+    "name": "TWSE: principles when the market is closed",
+    "url": "https://www.twse.com.tw/en/page/clearing/suspended.html",
+    "expected": "no change",
+    "got": "refused (M_CONDITIONAL)",
+    "outcome": "CORRECT",
+    "tx": "0x59d103f1ab647472cb72a00170e0652638be1319e0fbe1ba24598d96df8a6a1e"
+   }
+  ],
+  "summary": "6 as registered, 2 missed (refused although a closure was expected), 0 wrong."
+ },
+ "story": {
+  "config": {
+   "name": "Calder Bay market (fictional, story)",
+   "market_names": [
+    "Port Meridian Exchange",
+    "PMX",
+    "Lunaria Central Depository",
+    "LCD",
+    "Calder Bay Monetary Authority",
+    "CBMA",
+    "CalderPay"
+   ],
+   "utc_offset_min": 480,
+   "weekend": [
+    5,
+    6
+   ],
+   "base": [
+    {
+     "date": "2026-12-25"
+    },
+    {
+     "date": "2027-01-01"
+    }
+   ],
+   "sources": [
+    {
+     "prefix": "https://brilliantnodes.github.io/settlement-calendar/story/",
+     "fetch": "get"
+    }
+   ],
+   "window_past_days": 30,
+   "window_future_days": 400
+  },
+  "weekend": [
+   5,
+   6
+  ],
+  "base": {
+   "20812": 7,
+   "20819": 7
+  },
+  "trade_date": "2026-12-07",
+  "cycle": 1,
+  "months": [
+   [
+    2026,
+    12
+   ],
+   [
+    2027,
+    1
+   ]
+  ],
+  "status": "planned",
+  "events": [
+   {
+    "day": 20795,
+    "kind": "CLOSED",
+    "mask": 2,
+    "close": -1,
+    "recorded_at": 29941320,
+    "nday": 20792,
+    "unscheduled": 2,
+    "seq": 0
+   }
+  ],
+  "moments": [
+   {
+    "label": "before the notice",
+    "minute": 29941319
+   },
+   {
+    "label": "when it was recorded",
+    "minute": 29941320
+   },
+   {
+    "label": "latest",
+    "minute": 0
+   }
+  ]
+ }
+}

@@ -167,10 +167,7 @@ def gallery(arm, tag, group=6, only=None):
 
 # ---------------------------------------------------------------- the composition story (E4)
 
-STORY_CFG = {"name": "Calder Bay market (fictional, story)", "market_names": ["Port Meridian Exchange", "PMX", "Lunaria Central Depository", "LCD",
-                                                                             "Calder Bay Monetary Authority", "CBMA", "CalderPay"],
-             "utc_offset_min": 480, "weekend": [5, 6], "base": [{"date": "2026-12-25"}, {"date": "2027-01-01"}],
-             "sources": [{"prefix": PAGES + "story/", "fetch": "get"}], "window_past_days": 30, "window_future_days": 400}
+from story_config import STORY_CFG  # noqa: E402
 
 
 def story(tag):
