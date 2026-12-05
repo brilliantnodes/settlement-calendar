@@ -11,7 +11,7 @@ static exhibit, real official notices read live); gallery of ~72 blind-authored 
 the B2 `prompt_comparative` ablation plus the static baseline; relative-date quote rule, announced time capped at the
 transaction, per-calendar window, scoped cancellation; Carter day used as the trading/settlement split, not as unscheduled.
 
-## 2. Design review (5 Dec 2026, 14:1x UTC, reviews/design-review.md): FIX BEFORE BUILD
+## 2. Design review (5 Dec 2026, received about 14:05 UTC, reviews/design-review.md): FIX BEFORE BUILD
 
 | # | finding | change (commit) |
 |---|---|---|
@@ -30,7 +30,7 @@ transaction, per-calendar window, scoped cancellation; Carter day used as the tr
 | H9 | TAXONOMY listed the parser's own date forms, so "blind" was not blind | the list was withdrawn in TAXONOMY v2 before the corpus was finished; the author wrote dates as real notices do (slashes, ranges, weekday-only references included) |
 | M1-M9, L1-L5 | parser gaps, loop bounds, weekday numbering, classification, leader-only fields, state, partial notices, E1 pins, pre-registration | ranges, conjunctions, ordinals, 後天 added; weekend at most 5 days, at most 4 calendars per joint call, walk cap raises; weekday pinned Monday 0 with a test; classification from the latest CLOSED statement; leader-only fields labelled `leader_*` and stored only for accepted notices; config hash stored; a notice is all-or-nothing; numpy roll mode pinned by sign in E1; scorer and thresholds committed with the label hash |
 
-## 3. Gallery labels (5 Dec 2026, 14:15 UTC)
+## 3. Gallery labels (5 Dec 2026, frozen in commit 9f1ab912 at 14:08:46 UTC)
 
 The blind author wrote 72 notices (6 per type) and labels from TAXONOMY alone; a second agent labelled the same pages without
 seeing the author's labels. All scored fields agree on 72 of 72 notices (n47 lists the same two events in another order); the
@@ -45,3 +45,45 @@ The checker flagged two notices as ambiguous; decisions:
   not used in the composition story.
 
 Labels frozen in `eval/labels.json`; SHA-256 of the labels, every notice page and TAXONOMY in `eval/FROZEN.json`.
+
+### How the corpus and the code met (disclosure, audit H3)
+
+All times below are UTC from `git log` (commits carry the +04:00 offset of the workspace clock).
+
+* 13:51:58 DESIGN.md and TAXONOMY v1 committed (211a92de). 13:58:31 first engine and contract (eb5c09c7). The date-range and
+  conjunction forms of the date-mention parser ("4 and 7 December", "24-28 December") were written in this period, before
+  the design review arrived, from the code author's own test list; TAXONOMY itself names a three-day festival "8 to 10
+  February".
+* 14:03:19 TAXONOMY v2 committed (e300dfe0); the v2 instructions were sent to the blind author while it was writing.
+* 14:06:55 the review-fix rewrite of the engine and contract (d3072a3c). The 72 notices and both label files, written by
+  the separate author and checker agents into eval/blind/, were swept into this same commit by `git add -A`. Git therefore
+  cannot show the order; the code author's account is that the notice pages were never opened by the code author (they
+  were only hashed, copied to docs/notices/ and counted by type), before or after this commit.
+* 14:08:46 labels frozen and hashed (9f1ab912). The repository is not yet pushed; before the first gallery transaction
+  the hash of FROZEN.json, PREREG.md, score.py and the contract is anchored on Studio (eval/ANCHOR.json).
+
+## 4. Final audit (5 Dec 2026, reviews/final-audit.md): FIX BEFORE SUBMISSION
+
+The auditor's 12 proof tests (reviews/audit_tests/, each passing while its defect existed) are now regression tests in
+tests/direct/test_audit_regressions.py that assert the fixed behaviour.
+
+| # | finding | change |
+|---|---|---|
+| C1 | a same-day superseded closure re-read after its cancellation re-closed the day (flip-flop, consumer deadlines moved) | every statement carries an issue key (verified notice day x 1440 + verified issue minute, 23:59 if none is quoted); the frozen pre-state holds, per day and service, the state and the key of the latest statement; a statement no newer than that is refused N_SUPERSEDED, nothing stored or counted; the issue minute is part of the canonical decision; the fold orders by key. Test `test_C1_same_day_superseded_closure_cannot_reclose` |
+| C2 | repeats were accepted and counted until the 500 cap froze the calendar; weekend statements always "live" | superseded repeats are refused; only notices that change the calendar count toward the cap; weekend services are dropped (N_NO_CHANGE); a page may be read again for a calendar only after 30 minutes. Tests `test_C2_repeats_never_fill_the_cap`, `test_C2_weekend_statements_dropped`, `test_same_url_cooldown` |
+| H1 | read order decided the calendar (a cancellation read first was dropped, the older closure then won) | a newer statement that says what the calendar already says is stored as *confirming* (code OK_CONFIRM, no change, not counted), so older notices read later are superseded. Test `test_H1_read_order_does_not_decide_the_calendar` (both orders) |
+| H2 | page and README led with the post-hoc real-notice run | both now show the pre-registered run e1 first (6 as registered, 2 missed, 0 wrong), then e2 after the one-line prompt change (same 8 notices, not held out), then e3 on the final contract, with every notice's vote count; 3-2 votes are shown as such |
+| H3 | gallery code not pinned; corpus committed with the rewrite | PREREG amendment pins the contract and B2 SHA-256 and logs every change after the original PREREG; disclosure above; hashes anchored on Studio before the gallery |
+| M1 | doc times conflicted with git | times corrected from `git log` (TAXONOMY, REVIEWS, FROZEN note, PROGRESS) |
+| M2 | one account could take all 200 calendar slots | at most 10 calendars per account; the README tells integrators to deploy their own instance and pin it |
+| M3 | leader-only fields accepted unchecked | `well_formed` checks the refusal code against the known set and its layer, bounds `detail` (160 chars) and the verdict, requires integer notice day and issue minute, and that OK / OK_CONFIRM matches the events; `announced_at` is now derived after consensus from the compared notice day and issue minute |
+| M4 | hidden-text filter and tripwire narrow | get mode also drops elements hidden by class (hidden, sr-only, visually-hidden, d-none, invisible, ...) and by stylesheet rules (`.x{display:none}`), opacity 0 and off-screen text; the tripwire matches phrases addressed to automated readers or validators and no longer fires on ordinary words such as "trade validator service"; README and DESIGN describe both as narrow filters behind the real defence (every node reads the page itself) |
+| M5 | refusal spam and slow views | per-calendar notice index (TreeMap) and a 50-row slice in `calendar_notices`; beyond 20 refusals per calendar per hour, refusals are counted but not stored |
+| M6 | consumer: anyone could confirm; no pins | `book`/`confirm` only by the deploying desk; every calendar call first checks the pinned creator and config hash; finality noted |
+| L1 | year-less dates resolved to the past | the first occurrence on or after 60 days before the notice date |
+| L2 | `..;` passed the URL check | `;`, `%25` and `%3b` refused in paths |
+| L3 | the header fallback covered any institution | the page's opening lines may name the market only if the event's own paragraph names no other institution |
+| L4 | doc drift | DESIGN no longer lists a B0 arm or a 500+ target; PREREG H3 restated as a counterfactual, not a hypothesis; "recorded exactly" replaced by the votes; QuantLib exhibit committed (tools/static_exhibit.py, examples/static-exhibit.json) |
+| L5 | gallery must run before 23 Dec 2026 | noted in PREREG and README |
+| L6 | UNDETERMINED negatives scored CORRECT | the scorer also reports CORRECT among taken transactions and how many negatives were correct only because the transaction was not taken |
+| L7 | web/node_modules committed | removed from git and ignored |

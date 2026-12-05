@@ -100,11 +100,12 @@ For (calendar, day, scope bit) as of time T:
    stated limit).
 2. Start from `base`: CLOSED where the base scope has the bit.
 3. Take that day's events with `recorded_at <= T` (what was known at T) and fold them in the order they were
-   announced: by the quote-verified notice date, then by recording order (review C1). The latest statement wins
-   for each bit: `CLOSED` sets CLOSED, `EARLY_CLOSE` sets EARLY with its close time (it can replace a closure:
-   "will now open and close at 12:00"), `CANCEL_CLOSURE` sets OPEN (base holidays included: the notice says the
-   day is a normal day). So an old closure notice read again after its cancellation changes nothing, and a real
-   reinstatement (a newer notice) closes the day again.
+   announced: by their **issue key** (verified notice day x 1440 + verified issue minute in local time; 23:59 when
+   no issue time is quoted), then by recording order. The latest statement wins for each bit: `CLOSED` sets
+   CLOSED, `EARLY_CLOSE` sets EARLY with its close time (it can replace a closure: "will now open and close at
+   12:00"), `CANCEL_CLOSURE` sets OPEN (base holidays included: the notice says the day is a normal day).
+   Section 7 makes sure a statement older than the one in force is never stored, so re-reading an old notice
+   changes nothing, in whatever order notices are read, and a newer reinstatement closes the day again.
 4. An EARLY day is a business day (as in QuantLib and SIFMA practice); only CLOSED is not.
 
 Joint calendar: a day is a business day iff it is a business day in every member.
@@ -116,8 +117,8 @@ idempotent; MODIFIED_* never leaves the month; joint = union of closures;
 
 ## 5. Scheduled or unscheduled (code)
 
-`announced_at` = min(stated time, transaction time), where the stated time is the verified notice date
-plus a quoted issue time in the calendar's offset, or 23:59 local on the notice date if no time is quoted
+`announced_at` = min(issue key in UTC, transaction time). The issue minute counts only when the announced
+quote is on the page, states that time and states the notice date; otherwise 23:59 local on the notice date
 (later means "unscheduled", the conservative side). Every RECORD needs a notice date stated, with its year,
 in a verified quote (Q_NOTICE_DATE).
 
@@ -137,8 +138,10 @@ the fetch API are a stated limit.
 Leader and every validator, each on its own copy:
 
 1. Fetch with the source's fixed mode (review H5). `get` runs our own HTML-to-text, which drops script,
-   style, hidden elements (hidden, aria-hidden, display:none, visibility:hidden, font-size:0) and
-   struck-through text (del, s, strike). Clean: NFKC, strip zero-width and bidi controls, collapse spaces.
+   style, hidden elements (hidden, aria-hidden, inline display:none, visibility:hidden, font-size:0, opacity:0,
+   off-screen; classes such as hidden, sr-only, visually-hidden, d-none; classes a stylesheet rule hides) and
+   struck-through text (del, s, strike). This is a narrow filter: the real defence against planted text is
+   that every node reads the official page itself and only exact agreement records anything. Clean: NFKC, strip zero-width and bidi controls, collapse spaces.
    Never truncate: over 60,000 cleaned characters or 2 MB raw is refused whole (F_TOO_LONG, review H4); an
    empty page is F_EMPTY.
 2. One model call. The page is fenced between markers derived from the text's SHA-256; the prompt
@@ -151,9 +154,9 @@ Leader and every validator, each on its own copy:
 | layer | code | check |
 |---|---|---|
 | model | M_NOT_A_CLOSURE, M_WRONG_MARKET, M_CONDITIONAL, M_UNCLEAR | the model's own verdict |
-| injection | I_INJECTION | the page addresses AI systems, LLMs or validators, or says "ignore previous instructions" (review H7): nothing can be recorded from it |
+| injection | I_INJECTION | the page addresses AI systems, automated readers, LLMs or validators, or says "ignore previous instructions" (review H7, audit M4): nothing can be recorded from it. A narrow phrase list, not a guarantee |
 | schema | S_SHAPE, S_KIND, S_SCOPE, S_TOO_MANY, S_TIME, S_CONFLICT | JSON shape, 1-4 events, kinds, scope words, HH:MM; at most one event per (day, service) in a notice (review C3) |
-| quote | Q_NOT_ON_PAGE, Q_MARKET, Q_NOTICE_DATE, Q_DATE, Q_WEEKDAY, Q_MARKET_SCOPE, Q_TIME | every quote verbatim on the cleaned page (whitespace, case, typographic quotes folded); the market quote names the market (whole word); the notice date is stated with its year; each event quote mentions the event's date (6.1); a single named weekday matches the date; the event's paragraph, or the page's first three lines, names the market (review H3); an early-close time appears in its quote |
+| quote | Q_NOT_ON_PAGE, Q_MARKET, Q_NOTICE_DATE, Q_DATE, Q_WEEKDAY, Q_MARKET_SCOPE, Q_TIME | every quote verbatim on the cleaned page (whitespace, case, typographic quotes folded); the market quote names the market (whole word); the notice date is stated with its year; each event quote mentions the event's date (6.1); a single named weekday matches the date; the event's paragraph names the market, or the page's first three lines do and the event's paragraph names no other institution (review H3, audit L3); an early-close time appears in its quote |
 | window | W_WINDOW, W_YEAR | event date inside the calendar's window; years 2000-2100 |
 | state | N_NO_CHANGE | every event is already the calendar's state (section 7) |
 | fetch | F_FETCH, F_EMPTY, F_TOO_LONG | the page could not be read |
@@ -173,6 +176,9 @@ dates the quote mentions: Q_DATE.
 
 ## 7. Consensus
 
+(After the final audit: equivalence against the stored calendar now uses the issue key of the latest statement,
+so superseded statements are refused and confirming ones recorded. See REVIEWS.md section 4.)
+
 What is FigureLock's and what is new. The evidence check (a validator verifies the leader's quotes on its
 own copy, without a model, then reads blind) and the refusal rule (any refusal agrees with any refusal)
 are the pattern of our FigureLock contract. What is new here is that **equivalence is computed against the
@@ -182,18 +188,31 @@ Before the non-deterministic block, the contract freezes the calendar's current 
 window (plus a margin for the cutoff walk) into a plain dict, identical on every node. Each node then
 canonicalises its own reading against it:
 
-* services already in the stated state are dropped (a closure of a closed day, a cancellation on an open
-  day, a re-read of an old notice); a reading left with nothing is refused N_NO_CHANGE;
-* each remaining closure carries its unscheduled services, computed from the pre-state's cutoff.
+* the frozen pre-state holds, for each day and service, the state and the **issue key of the latest statement**
+  in force (-1 when only the base calendar speaks);
+* a statement whose key is not newer than that is **superseded**: dropped (a re-read of any notice, an older
+  notice read after a newer one, whatever the order of reading);
+* a newer statement that says what the calendar already says **confirms** it: stored, it changes nothing and
+  does not count toward the cap, and from then on older notices are superseded (so a cancellation read before
+  the closure it cancels still wins, audit H1);
+* a newer statement that changes the state is **live**; each live closure carries its unscheduled services,
+  computed from the pre-state's cutoff;
+* weekend services are dropped (notices cannot reopen weekends).
+
+A reading left with nothing is refused N_SUPERSEDED (if anything was superseded) or N_NO_CHANGE. A reading with
+only confirming statements is recorded with code OK_CONFIRM; only OK readings count toward the 500 cap.
 
 Canonical decision compared between nodes:
 
-* RECORD: `("RECORD", sorted[(day, kind, live services, close minute, unscheduled services)], notice day)`;
+* RECORD: `("RECORD", sorted[(day, kind, live services, confirming services, close minute, unscheduled services)],
+  notice day, issue minute)`;
 * any refusal: `("REFUSE",)`.
 
-The announcement minute itself is not compared (only the flag it feeds), so models that quote "Issued
-18:40" or "Updated 19:05" still agree when the classification is the same. Quotes, the model's words and the
-page hash are stored for accepted notices only, labelled as the leader's.
+The issue minute is compared because it orders statements (audit C1): a validator that finds no issue time
+where the leader found one disagrees, and the transaction can be sent again. `announced_at` is derived after
+consensus from the compared fields. Quotes, the model's words and the page hash are stored for accepted notices
+only, labelled as the leader's. Refusals carry the leader's code, checked against the known codes and their
+layer, and a detail of at most 160 characters.
 
 Validator (never takes the leader's output as input):
 
@@ -208,27 +227,30 @@ refusal changes nothing and is accepted when the validator would not record anyt
 leader that refuses a real closure is rejected by validators that would record it, so the
 transaction ends UNDETERMINED and anyone may send it again.
 
-`announced_at` agreement: nodes compute it from quoted text only, capped at the transaction time
-(the same on every node), so models that agree on the quote agree on the minute.
+Spam bounds: a page may be read again for a calendar only after 30 minutes; one account may create at most 10
+calendars on a shared instance (integrators should deploy their own and pin it); beyond 20 refusals per
+calendar per hour, refusals are counted but not stored.
 
 ## 8. State
 
 * `calendars: TreeMap[str, str]` id -> config JSON (frozen) + creator + created_at + config SHA-256 (a
   consumer pins the creator and the config hash, since ids are first come, first served).
-* `cal_days`, `accepted`, `refused`: per-calendar index of event days and notice counters.
+* `cal_days`, `accepted`, `confirmed`, `refused`, `creators`, `url_last`, `notice_ix`/`notice_n`, `refusal_hour`:
+  per-calendar index of event days, notice counters, per-account calendar counts, per-URL last read, a
+  per-calendar notice index, the hourly refusal allowance.
 * `base: TreeMap[str, u32]` key `id|day` -> scope mask.
-* `events: DynArray[str]` append-only JSON: seq, cal, day, kind, mask, close_minute, announced_at,
-  recorded_at, notice seq, unscheduled flags per bit (computed at record time and stored, so an audit
-  can see what code decided then).
+* `events: DynArray[str]` append-only JSON: seq, cal, day, kind, mask (live and confirming services), effect
+  (live services), close minute, notice day, issue key, announced_at, recorded_at, notice seq, unscheduled flags
+  per bit (computed at record time and stored, so an audit can see what code decided then).
 * `day_index: TreeMap[str, str]` key `id|day` -> comma list of event seqs.
 * `notices: DynArray[str]` JSON: seq, cal, url, page sha, verdict, reason code and layer, quotes
   (capped), event seqs, recorded_at, by.
-* No tuple de-duplication: a repeated statement is a no-op against the stored calendar and is refused
-  N_NO_CHANGE before anything is stored.
+* No tuple de-duplication is needed: a repeated statement has a key no newer than the one in force and is
+  refused N_SUPERSEDED before anything is stored.
 
 ## 9. Tests and evidence
 
-* Direct-mode tests (genlayer-test), target 500+: civil-date algorithm against Python's `date`
+* Direct-mode tests (genlayer-test): civil-date algorithm against Python's `date`
   over 2000-2100; every view and convention; joint calendars; as_of folds; scheduled/unscheduled
   boundary minutes; config validation; every refusal code; date-mention parser (each form, traps such
   as `4/12`, year roll-over, weekday names); consensus: lying leader, validator disagreeing,
@@ -248,8 +270,9 @@ transaction ends UNDETERMINED and anyone may send it again.
   hashed and committed before any Studio run. One run per notice, plus repeats on a subset.
   Arms: (a) Settlement Calendar; (b) B2 ablation: the same schema, prompt and code checks, but
   consensus by `gl.eq_principle.prompt_comparative` with a plain-English principle (isolates the
-  equivalence design); (c) B0 naive: "list the closure dates", comparative, scored only on what it can
-  express (the set of closed dates). Static baseline: the base calendar (what a yearly file says).
+  equivalence design). Static counterfactual: the base calendar (what a yearly file says). One run per notice
+  per arm (eval/PREREG.md); the gallery must run before 23 December 2026, when the 30-day window starts
+  refusing its earliest events.
   Metrics with Wilson 95% intervals: wrong stored changes, missed closures on positives, false
   refusals, UNDETERMINED rate, and for every refusal the layer that caught it.
 * **E3 real notices** read live from their official sites on archive-window calendars, pre-registered with

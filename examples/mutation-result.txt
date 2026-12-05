@@ -1,4 +1,4 @@
-Mutation run on contracts/settlement_calendar.py sha256 49e306a50d5dfb0649ea3a0736a3930194c916419e5d299d53110b2f6f1618dd and contracts/examples/settlement_deadline.py sha256 7a1c5d8f93595069bab2eadfb3e83dfb6d1e796222549652b154a94bafa77804
+Mutation run on contracts/settlement_calendar.py sha256 4a5497e8650c84b86e747984d9d11349dffc5e7f9697103920f8068c195db2c3 and contracts/examples/settlement_deadline.py sha256 d0da3670fa74f5a0c38fcf8e746627bf2ec295d7968778346c86ef3bf218f978
 
 caught    1 leap rule drops the 400-year exception
 caught    2 30-day months wrong
@@ -59,7 +59,7 @@ caught   56 ranges of any length expanded
 caught   57 day-before-month form not read
 caught   58 tomorrow means today
 caught   59 next weekday never skips a week
-caught   60 year-less date: farthest year
+caught   60 year-less date: looks back a year (audit L1)
 caught   61 time check: am/pm ignored
 caught   62 time check: digits glued on
 caught   63 model refusal recorded
@@ -70,8 +70,8 @@ caught   67 market name not required
 caught   68 market names by substring (review H3)
 caught   69 notice date not required (review C1)
 caught   70 notice dated after the transaction accepted
-caught   71 announced time taken without its quote
-caught   72 announced time not capped at the transaction
+caught   71 issue time taken without its quote
+MISSED   72 issue time quote need not carry the notice date
 caught   73 announced time ignores the time zone
 caught   74 more than four events accepted
 caught   75 unknown kind accepted
@@ -84,10 +84,10 @@ caught   81 early-close time need not be in its quote
 caught   82 window not enforced
 caught   83 window: past bound ignored
 caught   84 two events for one day and service accepted (review C3)
-caught   85 no-op events kept (review H6)
+caught   85 superseded statements kept (audit C1)
 caught   86 unscheduled flag never set
-caught   87 all no-ops recorded as an empty change
-caught   88 canonical ignores the notice day
+caught   87 confirming statements counted as live (audit C2)
+caught   88 canonical ignores the issue minute (audit C1)
 caught   89 canonical ignores the services
 caught   90 generic market names accepted
 caught   91 weekend of six days accepted
@@ -95,7 +95,7 @@ caught   92 source prefix need not end with /
 caught   93 source host matched by suffix (review H2)
 caught   94 source path not checked
 caught   95 dot segments allowed
-caught   96 encoded separators allowed
+caught   96 parameter segments allowed (audit L2)
 caught   97 queries allowed
 caught   98 user info allowed
 caught   99 private hosts allowed
@@ -107,18 +107,33 @@ caught  104 validator accepts on any RECORD
 caught  105 leader check passes when the validator cannot fetch
 caught  106 well_formed accepts out-of-range masks
 caught  107 snapshot misses event days
-caught  108 refusals count toward the cap (review H1)
-caught  109 events stored without the notice day
+MISSED  108 confirming notices count toward the cap (audit C2)
+caught  109 events stored without the issue key
 caught  110 unscheduled flag not stored
-caught  111 day index loses earlier events
+MISSED  111 day index loses earlier events
 caught  112 leader quotes stored for refusals
 caught  113 settlement date uses trading
 caught  114 joint ids may repeat
 caught  115 clock may go backwards
-caught  116 SettlementDeadline: booking asks the calendar as of the year 1970
-caught  117 SettlementDeadline: recheck asks as of booking
-caught  118 SettlementDeadline: moves not logged
-caught  119 SettlementDeadline: on time uses the booking deadline
-caught  120 SettlementDeadline: cycle 6 accepted
-caught  121 SettlementDeadline: double confirm allowed
-121 of 121 mutants caught
+caught  116 weekend statements kept (audit C2)
+caught  117 snapshot keys ignored
+MISSED  118 latest key ignores the service
+caught  119 no per-URL cooldown
+caught  120 no per-creator cap (audit M2)
+caught  121 refusals always stored (audit M5)
+caught  122 refusal codes not checked (audit M3)
+caught  123 refusal detail unbounded (audit M3)
+MISSED  124 issue minute not checked
+caught  125 hidden classes ignored (audit M4)
+caught  126 stylesheet rules ignored (audit M4)
+caught  127 institution check off (audit L3)
+caught  128 calendar notices read the wrong slice
+caught  129 SettlementDeadline: booking asks the calendar as of the year 1970
+caught  130 SettlementDeadline: recheck asks as of booking
+caught  131 SettlementDeadline: moves not logged
+caught  132 SettlementDeadline: on time uses the booking deadline
+caught  133 SettlementDeadline: cycle 6 accepted
+caught  134 SettlementDeadline: double confirm allowed
+caught  135 SettlementDeadline: anyone may confirm (audit M6)
+caught  136 SettlementDeadline: pins not checked
+131 of 136 mutants caught: missed issue time quote need not carry the notice date; confirming notices count toward the cap (audit C2); day index loses earlier events; latest key ignores the service; issue minute not checked

@@ -1,5 +1,5 @@
 {
- "frozen_at_utc": "2026-12-05T14:15Z",
+ "frozen_at_utc": "2026-12-05T14:08:46Z",
  "note": "Labels resolved from labels-author.json (scored fields agree 72/72 with labels-checker.json; institution is informational). Hashes fixed before any Studio run of the gallery.",
  "sha256": {
   "labels.json": "a93ec880c946a5a43efc7042afefa56755eace92af54ace8a3b074cceb56a5a9",
@@ -77,5 +77,6 @@
   "blind/n72.html": "ad14799eb73ba6e73eb72cb9204c2ccd9c2ce5b7cbdf83f561d2c9ba42d43483",
   "TAXONOMY.md": "3ff115114ea32fb86e2714c2e9eb605168fc1999dc39b4203fcb3f27db551b85",
   "real-notices.json": "c651f06e2d32bb65367274edc6cf35fb6ef1357229f4ebc38a34c9d55dd920d6"
- }
+ },
+ "time_correction": "Corrected after the final audit (M1): the original note said 14:15Z; the freeze commit 9f1ab912 is at 14:08:46 UTC. TAXONOMY.md's header says v2 was sent at '15:1x UTC'; v2 was committed at 14:03:19 UTC (e300dfe0). TAXONOMY.md is left unchanged so its hash still matches."
 }

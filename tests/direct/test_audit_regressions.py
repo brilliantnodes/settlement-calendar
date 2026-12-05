@@ -161,3 +161,53 @@ def test_M5_refusals_beyond_the_hourly_allowance_are_counted_not_stored(env, mod
     assert c["refused_notices"] == mod.MAX_REFUSALS_STORED_PER_HOUR + 3
     assert env.c.totals()["notices"] == mod.MAX_REFUSALS_STORED_PER_HOUR
     assert len(env.c.calendar_notices("PMX")) == mod.MAX_REFUSALS_STORED_PER_HOUR
+
+
+def test_issue_time_needs_its_date_in_the_same_quote(E):
+    """An issue time counts only from a quote that also states the notice date ("Updated 18:40" alone does not)."""
+    from .test_check import chk
+    html = TYPHOON.replace("<p>Owing", "<p>Updated 18:40.</p><p>Owing")
+    a = ans(announced_time="18:40", announced_quote="Updated 18:40.")
+    assert chk(E, a, html)["issue_minute"] == 1439
+    assert chk(E, ans(), html)["issue_minute"] == 18 * 60 + 40
+
+
+def test_confirming_notices_do_not_count(env):
+    read(env, B2_HTML, B2_ANS, url=UB)  # a cancellation of an open day: confirms
+    c = env.c.get_calendar("PMX")
+    assert c["accepted_notices"] == 0 and c["confirming_notices"] == 1
+
+
+def test_day_history_keeps_every_statement(env):
+    read(env, A_HTML, A_ANS, url=UA)
+    t_closed = env.now // 60
+    warp(env, 120)
+    read(env, B_HTML, B_ANS, url=UB)
+    assert open_on_8th(env) is True
+    assert open_on_8th(env, t_closed) is False  # as of between the two readings, the closure was in force
+    assert len(env.c.day_status("PMX", "2026-12-08", 0)["events"]) == 2
+
+
+def test_latest_key_is_per_service(env):
+    """A newer trading statement does not supersede an older first statement about settlement on the same day."""
+    read(env, B_HTML.replace("is cancelled; trading proceeds as normal", "is confirmed"), ans(
+        notice_date="2026-12-03", notice_date_quote="Issued 3 December 2026, 18:00", announced_time="18:00",
+        announced_quote="Issued 3 December 2026, 18:00", market_quote="The closure of the Port Meridian Exchange",
+        events=[event(date="2026-12-08", quote="The closure of the Port Meridian Exchange on Tuesday, 8 December 2026 is confirmed")]), url=UB)
+    warp(env, 60)
+    lcd = A_HTML.replace("the Port Meridian Exchange will be closed", "PMX settlement will be closed")
+    a = json.loads(json.dumps(A_ANS).replace("the Port Meridian Exchange will be closed", "PMX settlement will be closed"))
+    a["events"][0]["scope"] = ["SETTLEMENT"]
+    a["market_quote"] = "PMX settlement will be closed"
+    r = read(env, lcd, a, url=UA)  # issued 09:00, older than the 18:00 trading statement, but the first about settlement
+    assert r["code"] == "OK" and r["events"][0]["effect"] == 2
+
+
+def test_well_formed_issue_minute(env, mod):
+    read(env)
+    ld = leader(env)
+    for v in (1440, -1, "18:40", None):
+        bad = copy.deepcopy(ld)
+        bad["issue_minute"] = v
+        with pytest.raises(ValueError):
+            mod.well_formed(bad)
