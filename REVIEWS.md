@@ -105,3 +105,22 @@ tests/direct/test_audit_regressions.py that assert the fixed behaviour.
   describes superseded and confirming statements, and the "Read again" step says what to expect.
 * **Try contract** deployed from the final contract file (examples/try-contract.json) and smoke-tested on Studio: a
   copy of the story calendar moved T+1 for 7 December from the 8th to the 9th after the depository's notice.
+
+## 6. Second final audit (reviews/final-audit-2.md) and the demonstration run
+
+| # | finding | change |
+|---|---|---|
+| H1 | the README credited the code checks, not the models, with stopping every wrong change; the records show the models' verdicts refused 20 of 26 negatives, B2's validators rejected one wrong proposal (n69) and SC's two no-majority reads had correct proposals | the README now says exactly that and that 0 against 0 cannot tell the consensus modes apart; the page states the same |
+| H2 | no live run had exercised the superseded / confirming rule | demonstration declared before the run (eval/demo-supersede.json, then -v2.json) and run on the try contract: d2 met all 7 declared outcomes (OK, OK; OK_CONFIRM then N_SUPERSEDED; N_SUPERSEDED again after 32 minutes), 7 of 7 transactions match the chain. The first attempt, d1, found a bug (below) |
+| bug (d1) | `check_reading` compared the notice's local date with the transaction's UTC date, so in a UTC+08:00 calendar a notice dated "today" was refused (Q_NOTICE_DATE, "dated after the transaction") for the first 8 hours of every local day | the transaction's day is now its local day (`(now + utc_offset_min) // 1440`) in lib/ and both contracts (synced). Test `test_notice_dated_today_in_local_time_before_utc_midnight`. Contract now 16f5caff; tests 512; mutation 136/136 on it. New try contract 0x0bD63AD5…; the gallery and real-notice runs used 4a5497e8, kept in contracts/archive/ (with B2 92788212). The gallery notices were dated no later than 5 Dec and read after that date in local time, so the bug could not affect them |
+| d1 expectation | the first declaration expected A to be unscheduled; A was announced before the 9:00 cutoff two business days ahead, so it is scheduled | corrected in the second declaration, before d2 |
+| M1 | two same-day statements with no issue time: the first read wins | documented in README, page and here; pinned by `test_limit_same_day_notices_without_issue_time_first_read_wins`; no code change (it would come after the pre-registration) |
+| M2 | confirm bits in the compared result made n69 fail in SC | disclosed in the gallery paragraph and Limits; the planned change (leave confirm-only bits on days with no earlier statement out of the comparison) is not made now |
+| M3 | README scorer command crashed | now runs tools/gallery_reads.py first |
+| M4 | headline hid coverage; layer line mixed refusals and misses; e1 framing | tile "29 of 46 announced changes recorded (63%, 95% CI 49-75%)"; separate lines for negatives refused and closures missed; e1 "2 of 4 real closures recorded, 4 of 4 non-closures refused" |
+| L1-L3 | n49 wording; margins; B2's n17 | reworded (the leader's reading listed more than 4 events); 3 of 29 SC records passed 3-2 and 104 of 144 SC create/read transactions had 3 votes; B2 55 among taken transactions |
+| L4 | stale DESIGN / PROGRESS | DESIGN section 9 and 10 updated; PROGRESS times corrected |
+| L5-L6 | page gaps; hero views not recorded | page lists the issue minute, the new limits and the "no difference" caveat; gallery and demo transactions added to the receipts; the demo records the as-of, trading-open and classify views |
+| L7 | only n01 shown on chain to match its frozen file | the pages1 probe is now cited, with what it does and does not show |
+| L8 | the first final auditor quoted corpus text before recommending post-freeze changes | noted here; the only post-freeze parser change was the year-inference rule (L1 of the first audit); PREREG.md itself is unchanged because its hash is anchored on Studio |
+| L9 | reviews/audit_tests now fails 11 of 12 | header explains why |

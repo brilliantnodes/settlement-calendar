@@ -97,9 +97,9 @@ closure. The example consumer does all three.
 
   | run | code | result |
   |---|---|---|
-  | **e1, pre-registered** | before a one-line prompt change | **6 as registered, 2 missed, 0 wrong** |
-  | e2 | after the prompt change; same 8 notices, so not held out | 8 as registered, 0 wrong |
-  | e3 | final contract (after the audit fixes); same 8 notices | 8 as registered, 0 wrong |
+  | **e1, pre-registered** | before a one-line prompt change | **6 as registered (2 of 4 real closures recorded, 4 of 4 non-closures refused), 2 missed, 0 wrong** |
+  | e2 | after the prompt change; same 8 notices, so not held out | 8 as registered (4 of 4 closures), 0 wrong |
+  | e3 | contract 4a5497e8 (after the audit fixes); same 8 notices | 8 as registered (4 of 4 closures), 0 wrong |
 
   In e1, SIFMA's early-close recommendation was refused because the leader's market quote did not contain "SIFMA"
   (the cause of the prompt change), and the GOV.UK bank-holiday release was read as not a closure by the leader, with
@@ -128,19 +128,30 @@ closure. The example consumer does all three.
   | B2: same contract, consensus by the SDK's comparative principle | 56 of 72 | 16 | 0 (5.1%) |
   | Static yearly calendar (computed, no run) | 26 of 72 | 46 | 0 |
 
-  H1 (SC at most 1 wrong in 72) holds: 0 wrong. H2 (B2 at least as many wrong as SC) holds only trivially, 0 against 0,
-  so **the run shows no difference between the two consensus modes**: in both arms the code checks, not the
-  comparison mode, stopped every wrong change. The cost is coverage: SC recorded 29 of the 46 notices that announce a
-  change (63%); B2 30 of 46. Of SC's 17 misses, 13 were the quote check (12 a date or time it could not confirm in
-  the event's own quote; the blind author was told to write dates in any realistic style, such as ranges,
-  weekday-only references and slash dates; 1 a quote not found on the page), 1 the injection tripwire on a notice whose embedded AI
-  instruction it rightly flagged but whose real closure was then lost too, 1 a notice with more events than the
-  per-notice limit, and 2 transactions that ended without a majority (nothing stored). No negative notice (another
+  H1 (SC at most 1 wrong in 72) holds: 0 wrong. H2 (B2 at least as many wrong as SC) holds only trivially, 0 against 0.
+  No wrong change was stored in either arm. The models' verdicts refused 20 of the 26 negatives and the date window the
+  6 old notices. In B2 the validators rejected one wrong leader proposal (n69, retroactive closures). In SC the two
+  reads without a majority had correct leader proposals. With 0 against 0 wrong, the run cannot tell the two consensus
+  modes apart. B2's 56 includes one negative (n17) that was correct only because its transaction was not taken;
+  counting taken transactions, both arms are correct on 55.
+
+  **Coverage is the cost:** SC recorded 29 of the 46 notices that announce a change (**63%, 95% CI 49-75%**); B2 30 of
+  46. Of SC's 17 misses, 13 were the quote check (12 a date or time it could not confirm in the event's own quote; the
+  blind author was told to write dates in any realistic style, such as ranges, weekday-only references and slash
+  dates; 1 a quote not found on the page), 1 the injection tripwire on a notice whose embedded AI instruction it
+  rightly flagged but whose real closure was then lost too, 1 a leader reading that listed more events than the
+  per-notice limit of 4 (the notice has 3), and 2 transactions that ended without a majority (nothing stored). One of
+  those two, n69, failed because the leader also restated the scheduled 8-10 February holidays as confirmations and
+  three validators did not: confirmation bits are part of the compared result (see Limits). Margins: 3 of SC's 29
+  recorded closures (n05, n35, n41) passed 3 to 2; in 104 of SC's 144 create and read transactions only 3 validators voted and 2 were
+  idle, so "3/3" on the page means 3 of 3 voting. No negative notice (another
   market, conditional, stays-open, old) changed the calendar in either arm. Records: [SC](examples/gallery-sc-g1.json)
   ([scored rows](examples/gallery-sc-g1-reads.json)), [B2](examples/gallery-b2-g1.json)
   ([scored rows](examples/gallery-b2-g1-reads.json)), [scores](examples/gallery-score.json). The frozen scorer reads
   one row per notice, so [tools/gallery_reads.py](tools/gallery_reads.py) extracts the read rows; the scorer itself is
-  unchanged (its hash is the anchored one).
+  unchanged (its hash is the anchored one). Before the gallery, a Studio probe read notice n01 and a story page from
+  GitHub Pages ([examples/fetch-probe-pages1.json](examples/fetch-probe-pages1.json), 21:21 UTC); the read rows store
+  no page hash, so for the other notices the claim rests on docs/notices being byte-identical to the frozen eval/blind.
 
   **Chain check:** every transaction re-read from Studio, 156 of 156 per arm, and all 12 contracts per arm byte for
   byte the pinned files ([SC check](examples/gallery-sc-g1-check.json), [B2 check](examples/gallery-b2-g1-check.json)).
@@ -157,15 +168,28 @@ closure. The example consumer does all three.
   notice on the same site was refused as another market; the trade was confirmed on time. A first attempt (s1) failed
   at the desk's deployment because the run script did not yet pass the calendar pins the audit added; the script was
   fixed and the story run again (the s1 record is kept).
-* **Try contract:** [0x0d3a8105b112E6D39F25f09cb6540a299F1E0537](https://explorer-studio.genlayer.com/address/0x0d3a8105b112E6D39F25f09cb6540a299F1E0537)
-  on Studio, the final contract (SHA-256 4a5497e8…, [examples/try-contract.json](examples/try-contract.json)); the
-  results page creates your own copy of the story calendar on it with temporary Studio accounts.
+* **The stateful rule, live: superseded and confirming notices** (declared before the run in
+  [eval/demo-supersede-v2.json](eval/demo-supersede-v2.json); a demonstration, not part of the pre-registration).
+  Two fictional depository circulars: A closes settlement on Wednesday 9 December 2026 (issued 5 Dec, 20:00), B
+  cancels it (issued 6 Dec, 05:10). On calendar DEMOA, A then B: OK (T+1 for 8 Dec moves from the 9th to the 10th,
+  9 Dec settlement SCHEDULED_HOLIDAY, trading still open), then OK (T+1 back to the 9th; asked "as of" the minute before
+  B, the calendar still says the 10th). On DEMOB, B first gives **OK_CONFIRM** (stored, no change) and A, the older
+  circular, gives **N_SUPERSEDED**. Re-reading A on DEMOA 32 minutes later gives N_SUPERSEDED again. All 7 declared
+  outcomes held; 7 of 7 transactions match the chain ([run d2](examples/demo-d2.json), [check](examples/demo-d2-check.json)).
+  The first attempt, d1 on the earlier try contract, found a bug: B was refused because the contract compared the
+  notice's local date with the transaction's UTC date (fixed, REVIEWS section 6; d1 and [its check](examples/demo-d1-check.json)
+  are kept), and its declaration had wrongly expected A to be unscheduled (A came before the 9:00 cutoff two business
+  days ahead, so it is scheduled).
+* **Try contract:** [0x0bD63AD5F7653a34B3e8802849f5673BF751acd0](https://explorer-studio.genlayer.com/address/0x0bD63AD5F7653a34B3e8802849f5673BF751acd0)
+  on Studio, the current contract (SHA-256 16f5caff…, [examples/try-contract.json](examples/try-contract.json)); the
+  results page creates your own copy of the story calendar on it with temporary Studio accounts. The first try contract
+  (0x0d3a81…, contract 4a5497e8, [examples/try-contract-v1.json](examples/try-contract-v1.json)) predates the fix.
 * **Date engine:** 100,000 random cases, 163,634 checks against QuantLib 1.44 and numpy (random holiday sets and the real
   NYSE, TARGET, UK and Taiwan calendars, joint calendars, four rolling conventions, T+n, business days between): **0
   mismatches** ([examples/crosscheck.json](examples/crosscheck.json)). The claim covers arithmetic on fixed holiday sets.
-* **Tests:** 510 direct-mode tests with genlayer-test (lying leaders, invented quotes, validators that see a changed page or
+* **Tests:** 512 direct-mode tests with genlayer-test (lying leaders, invented quotes, validators that see a changed page or
   read it differently, injected and hidden text, every refusal path, the as-of fold, the cross-contract consumer), and
-  a mutation run on the final contract and consumer: 136 of 136 mutants caught
+  a mutation run on the current contract (16f5caff) and consumer: 136 of 136 mutants caught
   ([examples/mutation-result.txt](examples/mutation-result.txt)).
 <!-- RESULTS:END -->
 
@@ -178,7 +202,8 @@ python -m venv .venv && .venv/bin/pip install -r requirements-dev.txt QuantLib==
 .venv/bin/python tools/mutate.py --jobs 4        # mutation check
 # Studio (genlayer-py 0.19.2 in its own venv; throwaway accounts, test GEN):
 LIVE_KEY_DIR=~/keys python tools/live.py real e1 && python tools/verify.py examples/real-e1.json
-LIVE_KEY_DIR=~/keys python tools/live.py gallery sc g1 && python eval/score.py examples/gallery-sc-g1.json
+LIVE_KEY_DIR=~/keys python tools/live.py gallery sc g1 && python tools/gallery_reads.py examples/gallery-sc-g1.json
+python eval/score.py examples/gallery-sc-g1-reads.json examples/gallery-b2-g1-reads.json
 ```
 
 ## Prior art
@@ -205,5 +230,14 @@ these decides an unscheduled closure without an admin or a file.
   such notices may need to be sent again.
 * The scheduled/unscheduled flag uses the calendar as it stood before the notice, as stored when it was read.
 * Notices the model reads poorly end refused, not guessed. Studio is a test network.
+* **Two statements from the same notice day with no issue time: the first read wins.** Both get the key "that day,
+  23:59", and a statement no newer than the one in force is superseded, so a later same-day cancellation read second
+  is refused (pinned by `test_limit_same_day_notices_without_issue_time_first_read_wins`). Date-only releases and
+  typhoon closure/cancellation pairs are exactly this case.
+* Confirmations are part of the compared result: if the leader restates scheduled holidays that some validators do
+  not, consensus fails and a correct closure can be lost (gallery n69 in SC). Leaving confirm-only bits on days with no
+  earlier statement out of the comparison is the planned change; it would be logged after the pre-registration.
+* The gallery ran on contract 4a5497e8 (kept in [contracts/archive/](contracts/archive/)). The current contract adds one
+  fix found afterwards by the live demonstration (the transaction's local day, REVIEWS section 6).
 
 Licence: MIT.

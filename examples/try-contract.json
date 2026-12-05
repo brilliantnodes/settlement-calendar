@@ -1,9 +1,10 @@
 {
  "kind": "try",
- "contract": "0x0d3a8105b112E6D39F25f09cb6540a299F1E0537",
- "deploy_tx": "0x5d1de3b37511bd4b912b47b89c2754154687fe48c53e7b3d15ebdb7e43c66494",
+ "contract": "0x0bD63AD5F7653a34B3e8802849f5673BF751acd0",
+ "deploy_tx": "0x4599ecbd79dd07e5722897cacf42b3f7fc41a0b91b096f27e2fcdf2d2c380e7c",
  "status": "ACCEPTED",
  "execution": "SUCCESS",
- "code_sha256": "4a5497e8650c84b86e747984d9d11349dffc5e7f9697103920f8068c195db2c3",
- "at": "2026-12-05 21:55:00"
+ "code_sha256": "16f5caff9b01cd882881889b04563b5c5356cb451ff45ae14996c4e6f014f1d7",
+ "at": "2026-12-05 22:50:54",
+ "replaces": "examples/try-contract-v1.json (0x0d3a81..., contract 4a5497e8, before the local-day fix of REVIEWS section 6)"
 }

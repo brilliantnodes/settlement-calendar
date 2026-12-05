@@ -1,5 +1,8 @@
 """Final audit: proofs for the findings in reviews/final-audit.md. Each test PASSES when the defect is present.
 
+The defects are fixed, so 11 of these 12 tests now FAIL, as expected (the twelfth, a forged announced_at, is moot:
+announced_at is now derived after consensus). The fixed behaviour is pinned in tests/direct/test_audit_regressions.py.
+
 Run:  .venv/bin/python -m pytest -q reviews/audit_tests
 """
 import copy

@@ -809,7 +809,7 @@ def check_reading(page_text: str, ans, cfg: dict, now_minute: int, pre=None) -> 
         return refusal("Q_NOT_ON_PAGE", verdict, "market quote")
     if not _names_in(fold(mq), names):
         return refusal("Q_MARKET", verdict)
-    tx_day = now_minute // DAY_MIN
+    tx_day = (now_minute + cfg["utc_offset_min"]) // DAY_MIN  # the transaction's local day (live run d1)
     # the notice date is required and must be stated, with its year, in its own verified quote (review C1, C4)
     nd, ndq = ans.get("notice_date"), ans.get("notice_date_quote")
     notice_day = parse_iso(nd) if isinstance(nd, str) else -1

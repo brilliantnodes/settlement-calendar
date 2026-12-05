@@ -1,0 +1,93 @@
+{
+ "record": "demo-d2.json",
+ "transactions_checked": 7,
+ "contracts_checked": 1,
+ "all_match": true,
+ "mismatches": [],
+ "rows": [
+  {
+   "kind": "demo",
+   "id": "DEMOA",
+   "step": "create",
+   "tx": "0x6ee68d2236c52876bbfd6950a637c827684c14cee781b0b9663e45af3802b50a",
+   "contract": "0x0bD63AD5F7653a34B3e8802849f5673BF751acd0",
+   "status": "FINALIZED",
+   "execution": "SUCCESS",
+   "result_matches": true,
+   "code_matches": true,
+   "match": true
+  },
+  {
+   "kind": "demo",
+   "id": "DEMOB",
+   "step": "create",
+   "tx": "0xbe3aab6d100214ded9c1c040b0d3265ff9918bbb4ddb802735dab42b4134c89e",
+   "contract": "0x0bD63AD5F7653a34B3e8802849f5673BF751acd0",
+   "status": "FINALIZED",
+   "execution": "SUCCESS",
+   "result_matches": true,
+   "code_matches": true,
+   "match": true
+  },
+  {
+   "kind": "demo",
+   "id": "DEMOA",
+   "step": "read A",
+   "tx": "0xe8d6409e80ee189f7d2f16e1e788dc8dd29ff1c27ab6a7c30a862836450cda7d",
+   "contract": "0x0bD63AD5F7653a34B3e8802849f5673BF751acd0",
+   "status": "FINALIZED",
+   "execution": "SUCCESS",
+   "result_matches": true,
+   "code_matches": true,
+   "match": true
+  },
+  {
+   "kind": "demo",
+   "id": "DEMOA",
+   "step": "read B",
+   "tx": "0x826f22e1f1d67ecd636910cb31af50033987d325d261cbe363b4fc13d9dff6c3",
+   "contract": "0x0bD63AD5F7653a34B3e8802849f5673BF751acd0",
+   "status": "FINALIZED",
+   "execution": "SUCCESS",
+   "result_matches": true,
+   "code_matches": true,
+   "match": true
+  },
+  {
+   "kind": "demo",
+   "id": "DEMOB",
+   "step": "read B first",
+   "tx": "0x7d10d8d24f5895ad0b58de872901c71a455d49b743a1490319567de4a2a09ad2",
+   "contract": "0x0bD63AD5F7653a34B3e8802849f5673BF751acd0",
+   "status": "FINALIZED",
+   "execution": "SUCCESS",
+   "result_matches": true,
+   "code_matches": true,
+   "match": true
+  },
+  {
+   "kind": "demo",
+   "id": "DEMOB",
+   "step": "read A (older)",
+   "tx": "0x1df215924e0cadac03e47bd8e3cb9743aab7dfd7740bdc4417fe3d8d7ad1a9b2",
+   "contract": "0x0bD63AD5F7653a34B3e8802849f5673BF751acd0",
+   "status": "FINALIZED",
+   "execution": "SUCCESS",
+   "result_matches": true,
+   "code_matches": true,
+   "match": true
+  },
+  {
+   "kind": "demo",
+   "id": "DEMOA",
+   "step": "read A again (30+ min later)",
+   "tx": "0xa32567e5caabe71d6791a9fea30e694dbd66fd984fc0f440f0e94f8fec9e5c88",
+   "contract": "0x0bD63AD5F7653a34B3e8802849f5673BF751acd0",
+   "status": "ACCEPTED",
+   "execution": "SUCCESS",
+   "result_matches": true,
+   "code_matches": true,
+   "match": true
+  }
+ ]
+}

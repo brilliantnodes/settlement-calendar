@@ -211,3 +211,18 @@ def test_well_formed_issue_minute(env, mod):
         bad["issue_minute"] = v
         with pytest.raises(ValueError):
             mod.well_formed(bad)
+
+
+def test_limit_same_day_notices_without_issue_time_first_read_wins(env):
+    """Documented limit (reviews/final-audit-2.md M1; README Limits): two statements from the same notice day with no
+    quoted issue time get the same key (that day at 23:59), and a statement no newer than the one in force is
+    superseded, so whichever is read first wins. Here the closure is read first and the later cancellation is refused."""
+    a_html = A_HTML.replace("Issued 3 December 2026, 09:00", "Issued 3 December 2026")
+    b_html = B_HTML.replace("Issued 3 December 2026, 18:00", "Issued 3 December 2026")
+    a = json.loads(json.dumps(A_ANS).replace("Issued 3 December 2026, 09:00", "Issued 3 December 2026"))
+    b = json.loads(json.dumps(B_ANS).replace("Issued 3 December 2026, 18:00", "Issued 3 December 2026"))
+    a["announced_time"], a["announced_quote"], b["announced_time"], b["announced_quote"] = None, None, None, None
+    assert read(env, a_html, a, url=UA)["code"] == "OK"
+    warp(env, 60)
+    assert read(env, b_html, b, url=UB)["code"] == "N_SUPERSEDED"
+    assert open_on_8th(env) is False  # the day stays closed: the limit, pinned

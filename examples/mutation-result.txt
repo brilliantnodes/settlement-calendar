@@ -1,4 +1,4 @@
-Mutation run on contracts/settlement_calendar.py sha256 4a5497e8650c84b86e747984d9d11349dffc5e7f9697103920f8068c195db2c3 and contracts/examples/settlement_deadline.py sha256 d0da3670fa74f5a0c38fcf8e746627bf2ec295d7968778346c86ef3bf218f978
+Mutation run on contracts/settlement_calendar.py sha256 16f5caff9b01cd882881889b04563b5c5356cb451ff45ae14996c4e6f014f1d7 and contracts/examples/settlement_deadline.py sha256 d0da3670fa74f5a0c38fcf8e746627bf2ec295d7968778346c86ef3bf218f978
 
 caught    1 leap rule drops the 400-year exception
 caught    2 30-day months wrong

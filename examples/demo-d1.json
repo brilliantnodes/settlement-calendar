@@ -1,0 +1,308 @@
+{
+ "kind": "demo",
+ "tag": "d1",
+ "code_sha256": "4a5497e8650c84b86e747984d9d11349dffc5e7f9697103920f8068c195db2c3",
+ "contract": "0x0d3a8105b112E6D39F25f09cb6540a299F1E0537",
+ "declared": "eval/demo-supersede.json",
+ "declared_sha256": "e2c0e36aa4e2ddf451c47b2fd8b4ae92a251856f65f5d23e506e60b54b4d134e",
+ "rows": [
+  {
+   "kind": "demo",
+   "id": "DEMOA",
+   "step": "create",
+   "contract": "0x0d3a8105b112E6D39F25f09cb6540a299F1E0537",
+   "tx": "0x8b9b6ebe60e694870872318bf98bdd3dea27482bbe5605747143a48a03a8b5a0",
+   "status": "ACCEPTED",
+   "execution": "SUCCESS",
+   "result": {
+    "base_holidays": 2,
+    "config_sha256": "8a192b614eea714c06b67826ac5c2bf71f0d35d2dd1af902bdcce84852591eea",
+    "created_at": "2026-12-05T22:42Z",
+    "id": "DEMOA"
+   },
+   "votes": {
+    "0x23A15A452F19D1B616276fedC5B8B51d69082959": "agree",
+    "0x4eeaD269a60bB89c98a23c1BCd0bd101CafD90E0": "agree",
+    "0x534af64FFB6796Bc69aBf4C26c50788F1fFAfe56": "agree",
+    "0x88E148Da14d45c5a5DD2DB25E776eBCBCe0Df539": "idle",
+    "0xE74a9088aD4d6dBf3C8cABcC0B91072d2a8c8afa": "agree"
+   },
+   "at": "2026-12-05 22:42:50",
+   "decision": null,
+   "code": null,
+   "layer": null,
+   "events": []
+  },
+  {
+   "kind": "demo",
+   "id": "DEMOB",
+   "step": "create",
+   "contract": "0x0d3a8105b112E6D39F25f09cb6540a299F1E0537",
+   "tx": "0xc386ed82585f8859a54cc328e381aa2ed0bee5e87fde2d14238b296c53403600",
+   "status": "ACCEPTED",
+   "execution": "SUCCESS",
+   "result": {
+    "base_holidays": 2,
+    "config_sha256": "8a192b614eea714c06b67826ac5c2bf71f0d35d2dd1af902bdcce84852591eea",
+    "created_at": "2026-12-05T22:42Z",
+    "id": "DEMOB"
+   },
+   "votes": {
+    "0x19a02f95418A6c76091CDA37C4fc542CA82805c9": "idle",
+    "0x534af64FFB6796Bc69aBf4C26c50788F1fFAfe56": "idle",
+    "0x5744305308D62592B7De585e1999c4Ea51E03C29": "agree",
+    "0x62718FbDf0509A398aA525C152D60c1F7A9d33D3": "agree",
+    "0x6DC61b906F74F44612c5545b0b79486133B3556d": "agree"
+   },
+   "at": "2026-12-05 22:42:57",
+   "decision": null,
+   "code": null,
+   "layer": null,
+   "events": []
+  },
+  {
+   "kind": "demo",
+   "id": "DEMOA",
+   "step": "read A",
+   "contract": "0x0d3a8105b112E6D39F25f09cb6540a299F1E0537",
+   "tx": "0x3e29501524a6e090782ca3dd2b005dd97ccf6be1765eef2f8095603540bbc406",
+   "status": "ACCEPTED",
+   "execution": "SUCCESS",
+   "result": {
+    "announced_at": "2026-12-05T12:00Z",
+    "changed": true,
+    "code": "OK",
+    "decision": "RECORD",
+    "events": [
+     {
+      "announced_at": 29941200,
+      "cal": "DEMOA",
+      "close": -1,
+      "date": "2026-12-09",
+      "day": 20796,
+      "effect": 2,
+      "issue_time": "20:00",
+      "key": 29941680,
+      "kind": "CLOSED",
+      "mask": 2,
+      "nday": 20792,
+      "notice": 1,
+      "notice_date": "2026-12-05",
+      "recorded_at": 29941843,
+      "retroactive": false,
+      "scope": [
+       "SETTLEMENT"
+      ],
+      "seq": 1,
+      "unscheduled": 0
+     }
+    ],
+    "issue_time": "20:00",
+    "layer": "",
+    "notice": 1,
+    "notice_date": "2026-12-05",
+    "stored": true
+   },
+   "votes": {
+    "0x19a02f95418A6c76091CDA37C4fc542CA82805c9": "idle",
+    "0x23A15A452F19D1B616276fedC5B8B51d69082959": "agree",
+    "0x62718FbDf0509A398aA525C152D60c1F7A9d33D3": "agree",
+    "0x725Ab89db6A9DD886Ba71Bc5E63a01070C325bE3": "disagree",
+    "0x88E148Da14d45c5a5DD2DB25E776eBCBCe0Df539": "agree"
+   },
+   "at": "2026-12-05 22:43:24",
+   "decision": "RECORD",
+   "code": "OK",
+   "layer": "",
+   "events": [
+    {
+     "day": 20796,
+     "kind": "CLOSED",
+     "mask": 2,
+     "effect": 2,
+     "close": -1,
+     "unscheduled": 0
+    }
+   ],
+   "cal": "DEMOA",
+   "url": "https://brilliantnodes.github.io/settlement-calendar/demo/lcd-closure-9dec.html"
+  },
+  {
+   "kind": "demo",
+   "id": "DEMOA",
+   "step": "read B",
+   "contract": "0x0d3a8105b112E6D39F25f09cb6540a299F1E0537",
+   "tx": "0x0b0ad7ae1497155e42683b36ac9b53d3ac724979938c88f286d4947cbad6cc98",
+   "status": "ACCEPTED",
+   "execution": "SUCCESS",
+   "result": {
+    "announced_at": "",
+    "changed": false,
+    "code": "Q_NOTICE_DATE",
+    "decision": "REFUSE",
+    "events": [],
+    "issue_time": "",
+    "layer": "quote",
+    "notice": 2,
+    "notice_date": "",
+    "stored": true
+   },
+   "votes": {
+    "0x19a02f95418A6c76091CDA37C4fc542CA82805c9": "idle",
+    "0x1B490819e040562a5fb40CD64B1c70D4419c38d1": "agree",
+    "0x4eeaD269a60bB89c98a23c1BCd0bd101CafD90E0": "agree",
+    "0x813890bC5bEDEB4F5437570962379F04738F18Cb": "idle",
+    "0x88E148Da14d45c5a5DD2DB25E776eBCBCe0Df539": "agree"
+   },
+   "at": "2026-12-05 22:43:42",
+   "decision": "REFUSE",
+   "code": "Q_NOTICE_DATE",
+   "layer": "quote",
+   "events": [],
+   "cal": "DEMOA",
+   "url": "https://brilliantnodes.github.io/settlement-calendar/demo/lcd-cancel-9dec.html"
+  },
+  {
+   "kind": "demo",
+   "id": "DEMOB",
+   "step": "read B first",
+   "contract": "0x0d3a8105b112E6D39F25f09cb6540a299F1E0537",
+   "tx": "0x581e6551c0ca2fe1ddbf8b361afbb9c07f92e1db28273badc5f88a558ffbcf97",
+   "status": "ACCEPTED",
+   "execution": "SUCCESS",
+   "result": {
+    "announced_at": "",
+    "changed": false,
+    "code": "Q_NOTICE_DATE",
+    "decision": "REFUSE",
+    "events": [],
+    "issue_time": "",
+    "layer": "quote",
+    "notice": 3,
+    "notice_date": "",
+    "stored": true
+   },
+   "votes": {
+    "0x22Eda431B7fBC1216baE3b077a78c973a8719c58": "agree",
+    "0x240d2d7c8DF220110c26cfFFC532479319Cca0dC": "agree",
+    "0x4eeaD269a60bB89c98a23c1BCd0bd101CafD90E0": "agree",
+    "0x6DC61b906F74F44612c5545b0b79486133B3556d": "idle",
+    "0xe358f855C96d8E7243836cf986eb037175B9467e": "idle"
+   },
+   "at": "2026-12-05 22:44:00",
+   "decision": "REFUSE",
+   "code": "Q_NOTICE_DATE",
+   "layer": "quote",
+   "events": [],
+   "cal": "DEMOB",
+   "url": "https://brilliantnodes.github.io/settlement-calendar/demo/lcd-cancel-9dec.html"
+  },
+  {
+   "kind": "demo",
+   "id": "DEMOB",
+   "step": "read A (older)",
+   "contract": "0x0d3a8105b112E6D39F25f09cb6540a299F1E0537",
+   "tx": "0xe733f3a26747dcf08bb3a89918c6cdb18000f6b3d4de04427d1fc63d453531db",
+   "status": "ACCEPTED",
+   "execution": "SUCCESS",
+   "result": {
+    "announced_at": "2026-12-05T12:00Z",
+    "changed": true,
+    "code": "OK",
+    "decision": "RECORD",
+    "events": [
+     {
+      "announced_at": 29941200,
+      "cal": "DEMOB",
+      "close": -1,
+      "date": "2026-12-09",
+      "day": 20796,
+      "effect": 2,
+      "issue_time": "20:00",
+      "key": 29941680,
+      "kind": "CLOSED",
+      "mask": 2,
+      "nday": 20792,
+      "notice": 4,
+      "notice_date": "2026-12-05",
+      "recorded_at": 29941844,
+      "retroactive": false,
+      "scope": [
+       "SETTLEMENT"
+      ],
+      "seq": 2,
+      "unscheduled": 0
+     }
+    ],
+    "issue_time": "20:00",
+    "layer": "",
+    "notice": 4,
+    "notice_date": "2026-12-05",
+    "stored": true
+   },
+   "votes": {
+    "0x62718FbDf0509A398aA525C152D60c1F7A9d33D3": "agree",
+    "0x6fe9DE3d0adc76D6416A13CD8107aaE49A3CF98F": "idle",
+    "0x88E148Da14d45c5a5DD2DB25E776eBCBCe0Df539": "idle",
+    "0xe358f855C96d8E7243836cf986eb037175B9467e": "agree",
+    "0xee46B9Dc4c860149B1d140840284e5374854e746": "agree"
+   },
+   "at": "2026-12-05 22:44:16",
+   "decision": "RECORD",
+   "code": "OK",
+   "layer": "",
+   "events": [
+    {
+     "day": 20796,
+     "kind": "CLOSED",
+     "mask": 2,
+     "effect": 2,
+     "close": -1,
+     "unscheduled": 0
+    }
+   ],
+   "cal": "DEMOB",
+   "url": "https://brilliantnodes.github.io/settlement-calendar/demo/lcd-closure-9dec.html"
+  }
+ ],
+ "started": "2026-12-05 22:42:43",
+ "views": {
+  "DEMOA": [
+   {
+    "label": "before any notice",
+    "as_of": 0,
+    "settlement_date_2026-12-08_T+1": "2026-12-09",
+    "is_business_day_2026-12-09_TRADING": true,
+    "is_business_day_2026-12-09_SETTLEMENT": true,
+    "classify_2026-12-09_SETTLEMENT": "BUSINESS_DAY"
+   },
+   {
+    "label": "after A",
+    "as_of": 0,
+    "settlement_date_2026-12-08_T+1": "2026-12-10",
+    "is_business_day_2026-12-09_TRADING": true,
+    "is_business_day_2026-12-09_SETTLEMENT": false,
+    "classify_2026-12-09_SETTLEMENT": "SCHEDULED_HOLIDAY"
+   },
+   {
+    "label": "after B",
+    "as_of": 0,
+    "settlement_date_2026-12-08_T+1": "2026-12-10",
+    "is_business_day_2026-12-09_TRADING": true,
+    "is_business_day_2026-12-09_SETTLEMENT": false,
+    "classify_2026-12-09_SETTLEMENT": "SCHEDULED_HOLIDAY"
+   }
+  ],
+  "DEMOB": [
+   {
+    "label": "after B then A",
+    "as_of": 0,
+    "settlement_date_2026-12-08_T+1": "2026-12-10",
+    "is_business_day_2026-12-09_TRADING": true,
+    "is_business_day_2026-12-09_SETTLEMENT": false,
+    "classify_2026-12-09_SETTLEMENT": "SCHEDULED_HOLIDAY"
+   }
+  ]
+ },
+ "finished_phase1": "2026-12-05 22:44:18"
+}

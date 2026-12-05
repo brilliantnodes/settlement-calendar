@@ -134,9 +134,7 @@ function evidence() {
   if (!G || G.status !== "scored") g.append(el("p", "pending", "Studio runs of the gallery pending: results appear here when they are recorded."));
   else {
     bars(g, G.arms);
-    if (G.layers) {
-      const p = el("p", "dim"); p.textContent = "Which layer refused, for Settlement Calendar: " + Object.entries(G.layers).map(([k, v]) => `${k} ${v}`).join(", ") + "."; g.append(p);
-    }
+    if (R.gallery_lines) for (const line of R.gallery_lines) g.append(el("p", "dim", line));
     if (G.note) g.append(el("p", "dim", G.note));
   }
   const r = $("real"); r.replaceChildren();
@@ -159,6 +157,16 @@ function evidence() {
     t.append(tb); const w = el("div", "scroll"); w.append(t); r.append(w);
     for (const c of cols) r.append(el("p", "dim", `Run ${c.run}, ${c.note}: ${c.summary}.`));
     r.append(el("p", "dim", "Votes are agree/voted. A refusal by the leader is accepted when a majority would not record anything either; a 3-2 vote means two validators read the notice differently."));
+  }
+  const dm = $("demo"); if (dm) { dm.replaceChildren();
+    if (R && R.demo) {
+      const t = el("table", "mini"); t.innerHTML = "<thead><tr><th>Calendar</th><th>Step</th><th>Result</th><th>Votes</th><th>Tx</th></tr></thead>";
+      const tb = el("tbody");
+      for (const x of R.demo.steps) { const tr = el("tr"); tr.append(el("td", null, x.cal), el("td", null, x.step), el("td", null, x.result), el("td", null, x.votes)); const td = el("td"); if (x.tx) td.append(link(`${EXPLORER}/tx/${x.tx}`, "tx")); tr.append(td); tb.append(tr); }
+      t.append(tb); const w = el("div", "scroll"); w.append(t); dm.append(w);
+      const va = (R.demo.views || {}).DEMOA || [];
+      for (const v of va) dm.append(el("p", "dim", `DEMOA ${v.label}: T+1 for 8 Dec = ${v["settlement_date_2026-12-08_T+1"]}; 9 Dec settlement ${v["is_business_day_2026-12-09_SETTLEMENT"] ? "open" : "closed"} (${v["classify_2026-12-09_SETTLEMENT"]}), trading ${v["is_business_day_2026-12-09_TRADING"] ? "open" : "closed"}.`));
+    } else dm.append(el("p", "pending", "Demonstration run pending."));
   }
   const e = $("engine"); e.replaceChildren();
   if (R && R.engine) for (const line of R.engine) e.append(el("p", null, line));

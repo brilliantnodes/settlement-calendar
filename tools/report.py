@@ -17,6 +17,15 @@ sys.path.insert(0, str(ROOT / "lib"))
 sys.path.insert(0, str(ROOT / "tools"))
 import calendar_engine as E  # noqa: E402
 
+
+def wilson(k, n, z=1.96):
+    import math
+    p = k / n
+    d = 1 + z * z / n
+    m = (p + z * z / (2 * n)) / d
+    h = z * math.sqrt(p * (1 - p) / n + z * z / (4 * n * n)) / d
+    return max(0.0, m - h), min(1.0, m + h)
+
 NAMES = {"r1": "ICE / NYSE: markets close 9 Jan 2025", "r2": "SIFMA: early close recommended 9 Jan 2025", "r3": "New York Fed: no planned change 9 Jan 2025",
          "r4": "Bank of England: CHAPS and RTGS closed 19 Sep 2022", "r5": "GOV.UK: bank holiday 19 Sep 2022", "r6": "Taiwan Clearing House: typhoon cheque relief (Chinese)",
          "r7": "TWSE: rules after major disasters", "r8": "TWSE: principles when the market is closed"}
@@ -76,7 +85,7 @@ def main():
             rows.append({"id": nid, "name": NAMES.get(nid, nid), "url": n["url"], "expected": exp, "runs": table.get(nid, {})})
         out["real"] = {"columns": cols, "rows": rows}
         first = json.loads(Path(runs[0]).read_text())["summary"]
-        out["tiles"].append({"num": f"{first['WRONG']} wrong", "label": f"on 8 real official notices, pre-registered run ({first['CORRECT']} as registered, {first['MISSED']} missed)"})
+        out["tiles"].append({"num": f"{first['WRONG']} wrong", "label": f"on 8 real official notices, pre-registered run ({first['CORRECT']} as registered: 2 of 4 real closures recorded, 4 of 4 non-closures refused)"})
 
     # gallery
     gs = ROOT / "examples" / "gallery-score.json"
@@ -91,6 +100,21 @@ def main():
                          "note": f"wrong ≤ {100 * s['wrong_rate_ci95'][1]:.1f}% (95%)"})
             if s.get("arm") == "sc":
                 layers = s["refusal_layers"]
+                neg_by, miss_by = {}, {}
+                for r in block["rows"]:
+                    taken = r["status"] in ("ACCEPTED", "FINALIZED")
+                    if not r["positive"] and taken and r["code"] not in ("OK", ""):
+                        neg_by[r["layer"]] = neg_by.get(r["layer"], 0) + 1
+                    if r["outcome"] == "MISSED":
+                        k = "no majority" if not taken else {"schema": "too many events in the leader's reading"}.get(r["layer"], r["layer"])
+                        miss_by[k] = miss_by.get(k, 0) + 1
+                out["gallery_lines"] = [
+                    "Negatives refused, for Settlement Calendar, by: " + ", ".join(f"{k} {v}" for k, v in sorted(neg_by.items(), key=lambda x: -x[1])) + ".",
+                    "Closures missed, by: " + ", ".join(f"{k} {v}" for k, v in sorted(miss_by.items(), key=lambda x: -x[1])) + ".",
+                    "With 0 against 0 wrong the run cannot tell the two consensus modes apart; B2's 56 includes one negative (n17) correct only because its transaction was not taken (55 each among taken transactions)."]
+                pc, pn = s["positives_correct"], s["positives"]
+                lo, hi = wilson(pc, pn)
+                out["tiles"].insert(1, {"num": f"{pc} of {pn}", "label": f"announced changes recorded ({100 * pc / pn:.0f}%, 95% CI {100 * lo:.0f}-{100 * hi:.0f}%): the cost of refusing what it cannot check"})
             neg = s["negatives"]
             if s.get("arm") == "sc":
                 out["tiles"].insert(0, {"num": f"{s['WRONG']} of {s['notices']}", "label": "blind trap notices led to a wrong calendar change"})
@@ -102,6 +126,20 @@ def main():
         for block in data:
             for r in block["rows"]:
                 pass
+
+    # gallery receipts (SC reads) and the superseded/confirming demonstration
+    gsc = ROOT / "examples" / "gallery-sc-g1.json"
+    if gsc.exists():
+        for r in json.loads(gsc.read_text())["rows"]:
+            if r.get("step") == "read" and r.get("tx"):
+                out["receipts"].append({"run": "gallery SC", "step": r["id"], "result": r.get("code") or r["status"], "votes": votes(r.get("votes")), "tx": r["tx"]})
+    dm = ROOT / "examples" / "demo-d2.json"
+    if dm.exists():
+        drec = json.loads(dm.read_text())
+        out["demo"] = {"steps": [{"cal": r["id"], "step": r["step"], "result": r.get("code") or r["status"], "votes": votes(r.get("votes")), "tx": r.get("tx")}
+                                 for r in drec["rows"] if r.get("step") not in ("create",)], "views": drec.get("views", {})}
+        for x in out["demo"]["steps"]:
+            out["receipts"].append({"run": "demo d2", "step": f'{x["cal"]}: {x["step"]}', "result": x["result"], "votes": x["votes"], "tx": x["tx"]})
 
     # story
     st = latest("story-*.json")

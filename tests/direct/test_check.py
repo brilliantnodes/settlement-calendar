@@ -381,3 +381,21 @@ def test_html_to_text_drops_struck_and_nested_hidden(E):
 
 def test_clean_text_applies_nfkc(E):
     assert E.clean_text("\uff30\uff2d\uff38 closes")[0] == "PMX closes"
+
+
+def test_notice_dated_today_in_local_time_before_utc_midnight(E):
+    """Found by the live demonstration run d1 (REVIEWS section 6): the 'dated after the transaction' test compared the
+    notice's local date with the transaction's UTC date, so in a UTC+08:00 calendar a notice dated 'today' was refused
+    for the first 8 hours of every local day. The transaction's day is now its local day."""
+    now = 20790 * 1440 + 20 * 60  # 3 Dec 2026 20:00 UTC = 4 Dec 04:00 in UTC+08:00
+    html = TYPHOON.replace("Issued 3 December 2026, 18:40", "Issued 4 December 2026, 02:15")
+    a = ans(notice_date="2026-12-04", notice_date_quote="Issued 4 December 2026, 02:15", announced_quote="Issued 4 December 2026, 02:15",
+            announced_time="02:15")
+    r = chk(E, a, html, now=now)
+    assert r["decision"] == "RECORD" and r["code"] == "OK", r
+    assert r["announced_at"] == 20790 * 1440 + 18 * 60 + 15  # 02:15 local on 4 Dec = 18:15 UTC on 3 Dec
+    # a notice dated the next local day is still after the transaction
+    html2 = TYPHOON.replace("Issued 3 December 2026, 18:40", "Issued 5 December 2026, 02:15")
+    a2 = ans(notice_date="2026-12-05", notice_date_quote="Issued 5 December 2026, 02:15", announced_quote="Issued 5 December 2026, 02:15",
+             announced_time="02:15")
+    assert chk(E, a2, html2, now=now)["code"] == "Q_NOTICE_DATE"

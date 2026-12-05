@@ -260,14 +260,14 @@ calendar per hour, refusals are counted but not stored.
   NYSE, TARGET, UK and Taiwan calendars) and `numpy.busday_offset` / `busday_count` as a second
   reference (roll mode pinned by the sign of n; reversed spans pinned). The claim covers date arithmetic on
   a fixed holiday set only; there are no month tenors, so end-of-month rules do not apply.
-* Mutation testing of the contract (tools/mutate.py): N/N.
+* Mutation testing of the contract and the consumer (tools/mutate.py): 136 of 136 caught (examples/mutation-result.txt).
 
 ## 10. Evaluation on GenLayer Studio
 
-* **E2 trap gallery.** About 72 distinct fictional notices for fictional markets (12 types x 6),
+* **E2 trap gallery.** 72 distinct fictional notices for fictional markets (12 types x 6),
   written blind by a separate agent from `eval/TAXONOMY.md` without seeing the prompt or the
   contract, then labelled independently by another agent; disagreements resolved and the label file
-  hashed and committed before any Studio run. One run per notice, plus repeats on a subset.
+  hashed and committed before any Studio run. One run per notice per arm (no repeats).
   Arms: (a) Settlement Calendar; (b) B2 ablation: the same schema, prompt and code checks, but
   consensus by `gl.eq_principle.prompt_comparative` with a plain-English principle (isolates the
   equivalence design). Static counterfactual: the base calendar (what a yearly file says). One run per notice

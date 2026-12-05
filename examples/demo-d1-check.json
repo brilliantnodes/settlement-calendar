@@ -1,0 +1,81 @@
+{
+ "record": "demo-d1.json",
+ "transactions_checked": 6,
+ "contracts_checked": 1,
+ "all_match": true,
+ "mismatches": [],
+ "rows": [
+  {
+   "kind": "demo",
+   "id": "DEMOA",
+   "step": "create",
+   "tx": "0x8b9b6ebe60e694870872318bf98bdd3dea27482bbe5605747143a48a03a8b5a0",
+   "contract": "0x0d3a8105b112E6D39F25f09cb6540a299F1E0537",
+   "status": "FINALIZED",
+   "execution": "SUCCESS",
+   "result_matches": true,
+   "code_matches": true,
+   "match": true
+  },
+  {
+   "kind": "demo",
+   "id": "DEMOB",
+   "step": "create",
+   "tx": "0xc386ed82585f8859a54cc328e381aa2ed0bee5e87fde2d14238b296c53403600",
+   "contract": "0x0d3a8105b112E6D39F25f09cb6540a299F1E0537",
+   "status": "FINALIZED",
+   "execution": "SUCCESS",
+   "result_matches": true,
+   "code_matches": true,
+   "match": true
+  },
+  {
+   "kind": "demo",
+   "id": "DEMOA",
+   "step": "read A",
+   "tx": "0x3e29501524a6e090782ca3dd2b005dd97ccf6be1765eef2f8095603540bbc406",
+   "contract": "0x0d3a8105b112E6D39F25f09cb6540a299F1E0537",
+   "status": "FINALIZED",
+   "execution": "SUCCESS",
+   "result_matches": true,
+   "code_matches": true,
+   "match": true
+  },
+  {
+   "kind": "demo",
+   "id": "DEMOA",
+   "step": "read B",
+   "tx": "0x0b0ad7ae1497155e42683b36ac9b53d3ac724979938c88f286d4947cbad6cc98",
+   "contract": "0x0d3a8105b112E6D39F25f09cb6540a299F1E0537",
+   "status": "FINALIZED",
+   "execution": "SUCCESS",
+   "result_matches": true,
+   "code_matches": true,
+   "match": true
+  },
+  {
+   "kind": "demo",
+   "id": "DEMOB",
+   "step": "read B first",
+   "tx": "0x581e6551c0ca2fe1ddbf8b361afbb9c07f92e1db28273badc5f88a558ffbcf97",
+   "contract": "0x0d3a8105b112E6D39F25f09cb6540a299F1E0537",
+   "status": "FINALIZED",
+   "execution": "SUCCESS",
+   "result_matches": true,
+   "code_matches": true,
+   "match": true
+  },
+  {
+   "kind": "demo",
+   "id": "DEMOB",
+   "step": "read A (older)",
+   "tx": "0xe733f3a26747dcf08bb3a89918c6cdb18000f6b3d4de04427d1fc63d453531db",
+   "contract": "0x0d3a8105b112E6D39F25f09cb6540a299F1E0537",
+   "status": "FINALIZED",
+   "execution": "SUCCESS",
+   "result_matches": true,
+   "code_matches": true,
+   "match": true
+  }
+ ]
+}

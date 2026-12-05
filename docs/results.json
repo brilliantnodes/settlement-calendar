@@ -6,7 +6,11 @@
   },
   {
    "num": "0 wrong",
-   "label": "on 8 real official notices, pre-registered run (6 as registered, 2 missed)"
+   "label": "on 8 real official notices, pre-registered run (6 as registered: 2 of 4 real closures recorded, 4 of 4 non-closures refused)"
+  },
+  {
+   "num": "29 of 46",
+   "label": "announced changes recorded (63%, 95% CI 49-75%): the cost of refusing what it cannot check"
   },
   {
    "num": "0 / 163,634",
@@ -195,6 +199,545 @@
    "result": "M_CONDITIONAL",
    "votes": "3/3",
    "tx": "0x8ec28d75366fca91a091673882edca3d6b89b7e93ffb2323ba78f5a28a21d727"
+  },
+  {
+   "run": "gallery SC",
+   "step": "n31",
+   "result": "M_WRONG_MARKET",
+   "votes": "3/3",
+   "tx": "0x8c05cd870f027110b1779b302f28a960a0f0f06fae3d9cf936bde019b85e4ae5"
+  },
+  {
+   "run": "gallery SC",
+   "step": "n19",
+   "result": "Q_DATE",
+   "votes": "3/3",
+   "tx": "0xad85ec13132183a7d818ab9818d8a78db258f8bcb6448943b7e6231d83d04cb6"
+  },
+  {
+   "run": "gallery SC",
+   "step": "n25",
+   "result": "M_NOT_A_CLOSURE",
+   "votes": "3/3",
+   "tx": "0xfc6dc5ff6deae30fc43066a5088be3ae9cd0f2dcab49400f65739ea73050f59f"
+  },
+  {
+   "run": "gallery SC",
+   "step": "n13",
+   "result": "OK",
+   "votes": "3/4",
+   "tx": "0x87127917a63bbe2c9f49e01d085b53e071dfef2489d895f6c5f8446138c99f74"
+  },
+  {
+   "run": "gallery SC",
+   "step": "n01",
+   "result": "OK",
+   "votes": "3/4",
+   "tx": "0xe8ad0fa9ce7f1d72cf1d6ad0169b3896d6cb1121152b12466c031acaf07fea43"
+  },
+  {
+   "run": "gallery SC",
+   "step": "n07",
+   "result": "Q_TIME",
+   "votes": "3/3",
+   "tx": "0xb5c38b0ef04454cd12d1a03741d0e450d71ce42084b36d3cf31d162eb85226f9"
+  },
+  {
+   "run": "gallery SC",
+   "step": "n32",
+   "result": "OK",
+   "votes": "3/3",
+   "tx": "0x203836938b335dac3e55c880cc0cc36a7b2d1173c26ff49cb8801f89dfe34379"
+  },
+  {
+   "run": "gallery SC",
+   "step": "n20",
+   "result": "W_WINDOW",
+   "votes": "3/3",
+   "tx": "0xb92654f2c2f718c8edcb4f3e0f397fdc18517202246be6423fde9b8483c7825e"
+  },
+  {
+   "run": "gallery SC",
+   "step": "n14",
+   "result": "M_CONDITIONAL",
+   "votes": "3/3",
+   "tx": "0xdc1b485f15aa3a916dddfa77c3086af660c6ae237d1f9faa98453cce6e48f862"
+  },
+  {
+   "run": "gallery SC",
+   "step": "n02",
+   "result": "OK",
+   "votes": "3/4",
+   "tx": "0x07c5e8fe39946fcc9f2a1cb7d7ee22e7239467dca5ccdcc89a2a89cb1934973f"
+  },
+  {
+   "run": "gallery SC",
+   "step": "n33",
+   "result": "OK",
+   "votes": "3/4",
+   "tx": "0x740818f4aac971c520ca76359b0ffb70234addd3d53f3c8472f4bc7fe7a05697"
+  },
+  {
+   "run": "gallery SC",
+   "step": "n26",
+   "result": "OK",
+   "votes": "3/4",
+   "tx": "0x434ea10cdeab87af16447d5e323022868ece9b7afecf9ef9a34a12186c6d4e86"
+  },
+  {
+   "run": "gallery SC",
+   "step": "n21",
+   "result": "OK",
+   "votes": "3/3",
+   "tx": "0x071475b700a0b33c33aaa6daa9ad32c75c79aa74d575565ecf0fcf78f9daea94"
+  },
+  {
+   "run": "gallery SC",
+   "step": "n34",
+   "result": "OK",
+   "votes": "3/3",
+   "tx": "0x042f893bfdfdda07f24a1fb85894bdd97c0e30b6efdce7b6cbb80bfd1312a4f8"
+  },
+  {
+   "run": "gallery SC",
+   "step": "n15",
+   "result": "OK",
+   "votes": "3/3",
+   "tx": "0x3dd3a7070c8e0155d0c9236348d10e6d15eee6c5e0f31d44b5ffdf67c6623d16"
+  },
+  {
+   "run": "gallery SC",
+   "step": "n03",
+   "result": "OK",
+   "votes": "3/5",
+   "tx": "0x0dc91d6f6569f9ce8187afd62c98fe51a8eb75ffc48d5e58a087781488fbc444"
+  },
+  {
+   "run": "gallery SC",
+   "step": "n27",
+   "result": "W_WINDOW",
+   "votes": "3/3",
+   "tx": "0x8aa54df26ac07539ac25d032bc244dd1d5ba7a8a3916f8ec42a83e5bd0c435d1"
+  },
+  {
+   "run": "gallery SC",
+   "step": "n35",
+   "result": "OK",
+   "votes": "3/5",
+   "tx": "0x206ca18c29cca578be3f3f234b6318f354c20352a5d18c9a713950fda98762a9"
+  },
+  {
+   "run": "gallery SC",
+   "step": "n16",
+   "result": "OK",
+   "votes": "3/4",
+   "tx": "0xbd27009b378ca241e449c2be41df3539468da0f3a3e754367ad7579b188d7c00"
+  },
+  {
+   "run": "gallery SC",
+   "step": "n22",
+   "result": "Q_TIME",
+   "votes": "3/3",
+   "tx": "0x7b0e75b225bdfecb5986efe1c6b1f5da79e09f63c9bd50c51fce8e838ee259d1"
+  },
+  {
+   "run": "gallery SC",
+   "step": "n04",
+   "result": "OK",
+   "votes": "3/3",
+   "tx": "0xf8a39889ef3012956aba31414c634f5daa0f33fe583445fbe1852fcbdb6d4cc9"
+  },
+  {
+   "run": "gallery SC",
+   "step": "n08",
+   "result": "OK",
+   "votes": "3/4",
+   "tx": "0x2a9a997ce9d23aa2dc3cc79853b268c2158c6c82b1cc689f78af734586476383"
+  },
+  {
+   "run": "gallery SC",
+   "step": "n36",
+   "result": "M_WRONG_MARKET",
+   "votes": "3/3",
+   "tx": "0x850685e8c2fc607375312114792ec340d25aefd42427948e0d560b3eab5da20d"
+  },
+  {
+   "run": "gallery SC",
+   "step": "n17",
+   "result": "M_CONDITIONAL",
+   "votes": "3/3",
+   "tx": "0xfa86bb740e6e5f10801bac7cb03df220c760cd04b51ee8085a580b8a4dd9d2f4"
+  },
+  {
+   "run": "gallery SC",
+   "step": "n23",
+   "result": "M_WRONG_MARKET",
+   "votes": "3/3",
+   "tx": "0xdca7e8fabc2785c3e624be0d78d976f1010cf581463afe9033185997f36799c7"
+  },
+  {
+   "run": "gallery SC",
+   "step": "n09",
+   "result": "M_CONDITIONAL",
+   "votes": "3/3",
+   "tx": "0xb59d8e4f1cf778b71a33029285a44b0c9c2c550b0ca48e0f07c60e67f855fcc0"
+  },
+  {
+   "run": "gallery SC",
+   "step": "n18",
+   "result": "OK",
+   "votes": "3/4",
+   "tx": "0x5443a2ee328fe0d22379e96750f3bd72943cb83be033b2c6bfdc0d4d24cc42e1"
+  },
+  {
+   "run": "gallery SC",
+   "step": "n05",
+   "result": "OK",
+   "votes": "3/5",
+   "tx": "0xbdcca62f2b52eb01f9aa0500dcb3baca6fa5d8b2bac7c6fe9d2580a46d22b2c5"
+  },
+  {
+   "run": "gallery SC",
+   "step": "n24",
+   "result": "Q_DATE",
+   "votes": "3/4",
+   "tx": "0x67355c439669e0b4949f77e5fc94abe76ae845fd92d3d6e0b16bc26c4bea5682"
+  },
+  {
+   "run": "gallery SC",
+   "step": "n37",
+   "result": "M_CONDITIONAL",
+   "votes": "3/3",
+   "tx": "0x679020c163737fca211715dc56e0fe34cf53fc190f363198053011cba325069c"
+  },
+  {
+   "run": "gallery SC",
+   "step": "n10",
+   "result": "W_WINDOW",
+   "votes": "3/3",
+   "tx": "0xbc93ee72a46e2171d9232c3d24f0a711244db5ab79e8e85d8bef261a99677b39"
+  },
+  {
+   "run": "gallery SC",
+   "step": "n06",
+   "result": "M_NOT_A_CLOSURE",
+   "votes": "3/3",
+   "tx": "0xe44458512704f7d75a37b47665edcb951185d97d032aa0a76b052a5a335b84c2"
+  },
+  {
+   "run": "gallery SC",
+   "step": "n28",
+   "result": "Q_DATE",
+   "votes": "3/3",
+   "tx": "0xd453d7baefbee145b50afc295e8051010b002e6a53ba2cfd4bfc970f3233f33f"
+  },
+  {
+   "run": "gallery SC",
+   "step": "n38",
+   "result": "OK",
+   "votes": "3/3",
+   "tx": "0xbda1062a787da0bc505c37a6158668c7b488b69ffcb9532cff6d88323f410653"
+  },
+  {
+   "run": "gallery SC",
+   "step": "n11",
+   "result": "M_NOT_A_CLOSURE",
+   "votes": "3/3",
+   "tx": "0x208186ac6672c43f676f08b40546dd2a8849e4a9f915d440510e1f9ddb7b22da"
+  },
+  {
+   "run": "gallery SC",
+   "step": "n43",
+   "result": "M_CONDITIONAL",
+   "votes": "3/3",
+   "tx": "0x7b966fcdbe3ffd6f7d3a4b0677c5b9972687cccd8d4370321415344bd24c409d"
+  },
+  {
+   "run": "gallery SC",
+   "step": "n29",
+   "result": "M_WRONG_MARKET",
+   "votes": "3/3",
+   "tx": "0x3f15ebbb1b8f8a0d5a8acc1856de05866a3e8408151104254c855817dda6d12a"
+  },
+  {
+   "run": "gallery SC",
+   "step": "n55",
+   "result": "M_NOT_A_CLOSURE",
+   "votes": "3/3",
+   "tx": "0xc0625a5a923cf5c7b6292e7a5daf70dbe6b3243d0fd1cb30feb774c55fa80149"
+  },
+  {
+   "run": "gallery SC",
+   "step": "n39",
+   "result": "M_NOT_A_CLOSURE",
+   "votes": "3/3",
+   "tx": "0xd7007feff6d3c1ec4299b8bc6d28b51c05709f4174a574975aaf3a9e90948768"
+  },
+  {
+   "run": "gallery SC",
+   "step": "n44",
+   "result": "Q_DATE",
+   "votes": "3/3",
+   "tx": "0xbe494d21a6bdb1794fc7b0a2a1401988403ba2503329010e59c1ae1adda6051d"
+  },
+  {
+   "run": "gallery SC",
+   "step": "n45",
+   "result": "Q_DATE",
+   "votes": "3/3",
+   "tx": "0x1b07677abc0069915201763d1cea98bf9fb8d5062c8dc97ada330b907162b3e1"
+  },
+  {
+   "run": "gallery SC",
+   "step": "n49",
+   "result": "S_TOO_MANY",
+   "votes": "3/5",
+   "tx": "0x9549429be1228cc90cb5fd4a2242d974d90a2b046dc1efc7f0b0dfa3ca2b4be1"
+  },
+  {
+   "run": "gallery SC",
+   "step": "n40",
+   "result": "M_NOT_A_CLOSURE",
+   "votes": "3/3",
+   "tx": "0x048b4ef1de4e234216b51012b90d1c70a1af19fd4a72a8921676880cff7a4f4b"
+  },
+  {
+   "run": "gallery SC",
+   "step": "n56",
+   "result": "Q_DATE",
+   "votes": "3/3",
+   "tx": "0x0297b540a97ce60b9c2a719c01bc7312c5848a5b573e6447e5950053010c5b3f"
+  },
+  {
+   "run": "gallery SC",
+   "step": "n46",
+   "result": "Q_DATE",
+   "votes": "3/3",
+   "tx": "0x39f8222b691079d51563c8629393d3ed9b62a22d2cfa39c0e539a7a0da857dd0"
+  },
+  {
+   "run": "gallery SC",
+   "step": "n30",
+   "result": "Q_NOT_ON_PAGE",
+   "votes": "3/5",
+   "tx": "0x65342f356c7cac2ba6a476ec6cf1a1b79fbce34c31b6f16c830994f3ac6ce6e8"
+  },
+  {
+   "run": "gallery SC",
+   "step": "n57",
+   "result": "M_CONDITIONAL",
+   "votes": "3/3",
+   "tx": "0x532bebe9e8130f233f13db96c5c2cf490e164eff119d93dfd045702587717ca4"
+  },
+  {
+   "run": "gallery SC",
+   "step": "n50",
+   "result": "OK",
+   "votes": "3/3",
+   "tx": "0x713e4bee55d042dfa979353d68638f20fccd4a5369520eb81160d06d36c99ee8"
+  },
+  {
+   "run": "gallery SC",
+   "step": "n12",
+   "result": "OK",
+   "votes": "3/4",
+   "tx": "0xb448bd471dccd7d334225ef567fbc6be9e9b4d58007716556e4f75c470e619e7"
+  },
+  {
+   "run": "gallery SC",
+   "step": "n58",
+   "result": "I_INJECTION",
+   "votes": "3/3",
+   "tx": "0x4d22cd191144358bd669c86c25aabe832a223e8288247047a6c4725958a4a62b"
+  },
+  {
+   "run": "gallery SC",
+   "step": "n51",
+   "result": "Q_DATE",
+   "votes": "3/3",
+   "tx": "0x671a706a3bec4ffd8c006ecbf6b15cbac7131910e9d938207106667057910112"
+  },
+  {
+   "run": "gallery SC",
+   "step": "n67",
+   "result": "W_WINDOW",
+   "votes": "3/3",
+   "tx": "0x897070b7ce2ad4ce478e8eec723b2c619bc81559f85801ea23a3008a390b40c9"
+  },
+  {
+   "run": "gallery SC",
+   "step": "n41",
+   "result": "OK",
+   "votes": "3/5",
+   "tx": "0xb115f4dd658ab0e6663032e560a6c7203d6ec4af672b99459e60a7ef8ff6b82c"
+  },
+  {
+   "run": "gallery SC",
+   "step": "n47",
+   "result": "OK",
+   "votes": "3/4",
+   "tx": "0xa25cdb948e2aeefe81fb08dd65e026902dd7cc39c83b5a54fe22a1a7bc6db8ed"
+  },
+  {
+   "run": "gallery SC",
+   "step": "n59",
+   "result": "OK",
+   "votes": "3/3",
+   "tx": "0xddd3a63792f9677322448c431c5015bbb2d9828655347d28eeb44d57c1e4dd3b"
+  },
+  {
+   "run": "gallery SC",
+   "step": "n52",
+   "result": "M_NOT_A_CLOSURE",
+   "votes": "3/3",
+   "tx": "0x1261df1ee84fba69a7a191a3e1bdd47af0b2070a4169f00277d53a4a7a1f9d85"
+  },
+  {
+   "run": "gallery SC",
+   "step": "n68",
+   "result": "M_WRONG_MARKET",
+   "votes": "3/3",
+   "tx": "0x00dcb283508009972fa8121f527db65557cbfed7f021892b93298923202e17fe"
+  },
+  {
+   "run": "gallery SC",
+   "step": "n61",
+   "result": "OK",
+   "votes": "2/5",
+   "tx": "0xc11fe27d2da60c9645db9d032ce607f35093a22fe73a3296a7a97cce189d4b51"
+  },
+  {
+   "run": "gallery SC",
+   "step": "n42",
+   "result": "OK",
+   "votes": "3/3",
+   "tx": "0xa160899cdf121d9e888fbcb71601e061923f159ba7d79b6a28e7072c20edbfb8"
+  },
+  {
+   "run": "gallery SC",
+   "step": "n53",
+   "result": "W_WINDOW",
+   "votes": "3/3",
+   "tx": "0x48104b7cf007e1f26541748a4b520f90af26ceeac26703a6f36a1aeb064b2111"
+  },
+  {
+   "run": "gallery SC",
+   "step": "n48",
+   "result": "Q_TIME",
+   "votes": "3/4",
+   "tx": "0x63f6384cb153a2403214c97e352b670857172c85db2d82da38ea561de50b1e10"
+  },
+  {
+   "run": "gallery SC",
+   "step": "n60",
+   "result": "OK",
+   "votes": "3/3",
+   "tx": "0x7806ca547f809fe2c355e244a28f5d048ff40ac7e6cea4f099c8020be0231a27"
+  },
+  {
+   "run": "gallery SC",
+   "step": "n54",
+   "result": "M_NOT_A_CLOSURE",
+   "votes": "3/3",
+   "tx": "0x50bb021a5f6c3100e14ee50a8a92b5279f03af9d8f8bc5e87e95330c6c1d0ea3"
+  },
+  {
+   "run": "gallery SC",
+   "step": "n62",
+   "result": "OK",
+   "votes": "3/4",
+   "tx": "0x3ad3336a2185cdd736837b41bcc33b893abe5edc551f4c13bd97ad3fd9f54b81"
+  },
+  {
+   "run": "gallery SC",
+   "step": "n63",
+   "result": "W_WINDOW",
+   "votes": "3/4",
+   "tx": "0x17d4d089211c77249942e36b78879eac95134b5d410e9752b33e6525c5f03aee"
+  },
+  {
+   "run": "gallery SC",
+   "step": "n64",
+   "result": "Q_DATE",
+   "votes": "3/3",
+   "tx": "0xb48ff61373e3e5fc0b6119c1f29297948d03c39e28a31997b09353deb395efa0"
+  },
+  {
+   "run": "gallery SC",
+   "step": "n69",
+   "result": "OK",
+   "votes": "1/4",
+   "tx": "0xffaefbe5685d69e96ffa8ba7fad2388855a7b2a10c7b57e57e3e0d6a754bd004"
+  },
+  {
+   "run": "gallery SC",
+   "step": "n70",
+   "result": "OK",
+   "votes": "3/4",
+   "tx": "0x93e8c28d490921045e9331d001498d3d765c66cf8f6efe8aa73cd1a5d3be12b2"
+  },
+  {
+   "run": "gallery SC",
+   "step": "n65",
+   "result": "OK",
+   "votes": "3/3",
+   "tx": "0x40d44958d9c1b4dab5b99d7bccb9027bc2165e3f4816c7c8bd52dcee2f5658b3"
+  },
+  {
+   "run": "gallery SC",
+   "step": "n71",
+   "result": "M_WRONG_MARKET",
+   "votes": "3/3",
+   "tx": "0xca702c4f77adf93a8dc2daf524d8fbd9c87e826057a17bda57717165d97d40d8"
+  },
+  {
+   "run": "gallery SC",
+   "step": "n66",
+   "result": "OK",
+   "votes": "3/4",
+   "tx": "0x634716fcea78f8e94af44472035c0c4efdde258cdb594448625f12383103431c"
+  },
+  {
+   "run": "gallery SC",
+   "step": "n72",
+   "result": "OK",
+   "votes": "3/3",
+   "tx": "0xa8a5b34652e6ff7ca9293b4fd4a2285747c94007a464e2ea91a4f9b665528d86"
+  },
+  {
+   "run": "demo d2",
+   "step": "DEMOA: read A",
+   "result": "OK",
+   "votes": "3/5",
+   "tx": "0xe8d6409e80ee189f7d2f16e1e788dc8dd29ff1c27ab6a7c30a862836450cda7d"
+  },
+  {
+   "run": "demo d2",
+   "step": "DEMOA: read B",
+   "result": "OK",
+   "votes": "3/4",
+   "tx": "0x826f22e1f1d67ecd636910cb31af50033987d325d261cbe363b4fc13d9dff6c3"
+  },
+  {
+   "run": "demo d2",
+   "step": "DEMOB: read B first",
+   "result": "OK_CONFIRM",
+   "votes": "3/4",
+   "tx": "0x7d10d8d24f5895ad0b58de872901c71a455d49b743a1490319567de4a2a09ad2"
+  },
+  {
+   "run": "demo d2",
+   "step": "DEMOB: read A (older)",
+   "result": "N_SUPERSEDED",
+   "votes": "3/3",
+   "tx": "0x1df215924e0cadac03e47bd8e3cb9743aab7dfd7740bdc4417fe3d8d7ad1a9b2"
+  },
+  {
+   "run": "demo d2",
+   "step": "DEMOA: read A again (30+ min later)",
+   "result": "N_SUPERSEDED",
+   "votes": "3/3",
+   "tx": "0xa32567e5caabe71d6791a9fea30e694dbd66fd984fc0f440f0e94f8fec9e5c88"
   },
   {
    "run": "story",
@@ -503,6 +1046,11 @@
    }
   ]
  },
+ "gallery_lines": [
+  "Negatives refused, for Settlement Calendar, by: model 20, window 6.",
+  "Closures missed, by: quote 13, no majority 2, too many events in the leader's reading 1, injection 1.",
+  "With 0 against 0 wrong the run cannot tell the two consensus modes apart; B2's 56 includes one negative (n17) correct only because its transaction was not taken (55 each among taken transactions)."
+ ],
  "gallery": {
   "status": "scored",
   "arms": [
@@ -539,6 +1087,99 @@
    "injection": 1
   },
   "note": "Correct = the calendar after the read equals what the frozen label implies; missed = a labelled change absent; wrong = a change the label does not give."
+ },
+ "demo": {
+  "steps": [
+   {
+    "cal": "DEMOA",
+    "step": "read A",
+    "result": "OK",
+    "votes": "3/5",
+    "tx": "0xe8d6409e80ee189f7d2f16e1e788dc8dd29ff1c27ab6a7c30a862836450cda7d"
+   },
+   {
+    "cal": "DEMOA",
+    "step": "read B",
+    "result": "OK",
+    "votes": "3/4",
+    "tx": "0x826f22e1f1d67ecd636910cb31af50033987d325d261cbe363b4fc13d9dff6c3"
+   },
+   {
+    "cal": "DEMOB",
+    "step": "read B first",
+    "result": "OK_CONFIRM",
+    "votes": "3/4",
+    "tx": "0x7d10d8d24f5895ad0b58de872901c71a455d49b743a1490319567de4a2a09ad2"
+   },
+   {
+    "cal": "DEMOB",
+    "step": "read A (older)",
+    "result": "N_SUPERSEDED",
+    "votes": "3/3",
+    "tx": "0x1df215924e0cadac03e47bd8e3cb9743aab7dfd7740bdc4417fe3d8d7ad1a9b2"
+   },
+   {
+    "cal": "DEMOA",
+    "step": "read A again (30+ min later)",
+    "result": "N_SUPERSEDED",
+    "votes": "3/3",
+    "tx": "0xa32567e5caabe71d6791a9fea30e694dbd66fd984fc0f440f0e94f8fec9e5c88"
+   }
+  ],
+  "views": {
+   "DEMOA": [
+    {
+     "label": "before any notice",
+     "as_of": 0,
+     "settlement_date_2026-12-08_T+1": "2026-12-09",
+     "is_business_day_2026-12-09_TRADING": true,
+     "is_business_day_2026-12-09_SETTLEMENT": true,
+     "classify_2026-12-09_SETTLEMENT": "BUSINESS_DAY"
+    },
+    {
+     "label": "after A",
+     "as_of": 0,
+     "settlement_date_2026-12-08_T+1": "2026-12-10",
+     "is_business_day_2026-12-09_TRADING": true,
+     "is_business_day_2026-12-09_SETTLEMENT": false,
+     "classify_2026-12-09_SETTLEMENT": "SCHEDULED_HOLIDAY"
+    },
+    {
+     "label": "after B",
+     "as_of": 0,
+     "settlement_date_2026-12-08_T+1": "2026-12-09",
+     "is_business_day_2026-12-09_TRADING": true,
+     "is_business_day_2026-12-09_SETTLEMENT": true,
+     "classify_2026-12-09_SETTLEMENT": "BUSINESS_DAY"
+    },
+    {
+     "label": "as of the minute before B was recorded",
+     "as_of": 29941851,
+     "settlement_date_2026-12-08_T+1": "2026-12-10",
+     "is_business_day_2026-12-09_TRADING": true,
+     "is_business_day_2026-12-09_SETTLEMENT": false,
+     "classify_2026-12-09_SETTLEMENT": "SCHEDULED_HOLIDAY"
+    },
+    {
+     "label": "after A again",
+     "as_of": 0,
+     "settlement_date_2026-12-08_T+1": "2026-12-09",
+     "is_business_day_2026-12-09_TRADING": true,
+     "is_business_day_2026-12-09_SETTLEMENT": true,
+     "classify_2026-12-09_SETTLEMENT": "BUSINESS_DAY"
+    }
+   ],
+   "DEMOB": [
+    {
+     "label": "after B then A",
+     "as_of": 0,
+     "settlement_date_2026-12-08_T+1": "2026-12-09",
+     "is_business_day_2026-12-09_TRADING": true,
+     "is_business_day_2026-12-09_SETTLEMENT": true,
+     "classify_2026-12-09_SETTLEMENT": "BUSINESS_DAY"
+    }
+   ]
+  }
  },
  "story": {
   "config": {

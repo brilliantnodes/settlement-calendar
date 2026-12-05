@@ -6,7 +6,7 @@
   <title>Settlement Calendar: business days that change only when validators agree on the official notice</title>
   <meta name="description" content="A GenLayer Intelligent Contract: a business-day calendar other contracts call, with closures recorded only when validators agree on what an official notice means." />
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='3' y='5' width='26' height='24' rx='4' fill='%23257de0'/%3E%3Crect x='3' y='5' width='26' height='7' rx='3' fill='%231b64be'/%3E%3Crect x='8' y='16' width='5' height='4' rx='1' fill='%23fff'/%3E%3Crect x='19' y='16' width='5' height='4' rx='1' fill='%23fff' opacity='.5'/%3E%3Crect x='8' y='22' width='5' height='4' rx='1' fill='%23fff' opacity='.5'/%3E%3C/svg%3E" />
-  <script type="module" crossorigin src="./assets/main-Dap-mzAP.js"></script>
+  <script type="module" crossorigin src="./assets/main-BYys_koK.js"></script>
   <link rel="modulepreload" crossorigin href="./assets/utils-CvolawGo.js">
   <link rel="modulepreload" crossorigin href="./assets/withTimeout-FTdAQnb1.js">
   <link rel="modulepreload" crossorigin href="./assets/secp256k1-C_uDjK81.js">
@@ -78,6 +78,11 @@ is_business_day("CALDERBAY", "2026-12-08", "TRADING", 0)  →  true      <span c
           <p class="dim">Eight pages from the institutions' own sites, read on archive-window calendars, expected outcomes registered and hashed before the run.</p>
           <div id="real"></div>
         </article>
+        <article class="card" id="card-demo">
+          <h3>The stateful rule, live: superseded and confirming notices</h3>
+          <p class="dim">Declared before the run (eval/demo-supersede-v2.json), on the try contract: a depository closes settlement on 9 December (notice A), then cancels it (notice B, issued later). Read in either order, the newest notice wins.</p>
+          <div id="demo"></div>
+        </article>
         <article class="card" id="card-engine">
           <h3>The date engine</h3>
           <div id="engine"></div>
@@ -102,7 +107,7 @@ is_business_day("CALDERBAY", "2026-12-08", "TRADING", 0)  →  true      <span c
       <div class="how">
         <div><h3>What validators judge</h3><ul><li>Is this the official notice of <i>this</i> market? (another exchange's notice on the same site changes nothing)</li><li>Which services close: trading, settlement, payments</li><li>Confirmed, or only "will close if…"</li><li>Closure, early close (with its time) or cancellation</li><li>Which day, including "tomorrow" in a notice dated the evening before</li></ul></div>
         <div><h3>What code does</h3><ul><li>Every quote must be on the page; the date must be in its quote; the notice date must be stated with its year</li><li>The market must be named in the event's paragraph; pages addressing AI systems or validators are refused</li><li>Window, joint calendars, five business-day conventions, T+n</li><li>Scheduled or unscheduled: announced after 09:00 two business days before (the EMTA/ISDA idea)</li><li>The "as of" view: what the calendar said at any past moment</li></ul></div>
-        <div><h3>How validators agree</h3><p>Before the reading, the contract freezes the calendar's current state; every node judges the notice against it. Each statement carries its issue time: a statement no newer than the one in force is refused as superseded (not stored, not counted), a newer one that says the same thing confirms, and only a newer one that changes the state is recorded. So the newest official notice wins whatever order notices are read in. A recording needs every node's net change (day, kind, services, close time, unscheduled services, notice date) to be identical; any refusal agrees with any refusal. The leader's quotes are checked on each validator's own copy of the page, without a model, before it reads blind. The evidence check and the refusal rule follow our FigureLock contract; equivalence computed against the stored calendar is new.</p></div>
+        <div><h3>How validators agree</h3><p>Before the reading, the contract freezes the calendar's current state; every node judges the notice against it. Each statement carries its issue time: a statement no newer than the one in force is refused as superseded (not stored, not counted), a newer one that says the same thing confirms, and only a newer one that changes the state is recorded. So the newest official notice wins whatever order notices are read in. A recording needs every node's net change (day, kind, services, close time, unscheduled services, notice date, issue minute) to be identical; any refusal agrees with any refusal. The leader's quotes are checked on each validator's own copy of the page, without a model, before it reads blind. The evidence check and the refusal rule follow our FigureLock contract; equivalence computed against the stored calendar is new.</p></div>
       </div>
       <p class="sub">Read the <a href="https://github.com/brilliantnodes/settlement-calendar/blob/main/DESIGN.md">design</a>, the <a href="https://github.com/brilliantnodes/settlement-calendar/blob/main/REVIEWS.md">independent reviews</a> and the <a href="https://github.com/brilliantnodes/settlement-calendar/blob/main/contracts/settlement_calendar.py">contract</a>.</p>
     </section>
@@ -113,6 +118,10 @@ is_business_day("CALDERBAY", "2026-12-08", "TRADING", 0)  →  true      <span c
         <li>The calendar trusts the source sites chosen when it is created; a compromised official site, or an open redirect on it, is out of scope.</li>
         <li>Weekends cannot be reopened (make-up working days are not modelled). Early-close times are local clock times in the calendar's fixed offset.</li>
         <li>Refusal reasons stored on chain are the leader's; validators do not report theirs.</li>
+        <li>Two statements from the same notice day with no issue time get the same key, so the first one read wins; a later same-day cancellation read second is refused.</li>
+        <li>Confirmations are part of the compared result: a leader that restates scheduled holidays which some validators do not can make consensus fail (gallery notice n69).</li>
+        <li>A validator that finds no issue time where the leader found one disagrees, so such notices may need to be sent again.</li>
+        <li>Coverage: 29 of 46 announced changes in the blind gallery were recorded (63%); most misses were dates the quote check could not confirm.</li>
         <li>Calendar ids are first come, first served: a consumer pins the creator and the config hash.</li>
         <li>Studio is a test network. The trap notices and the Calder Bay market are fictional; the real notices are public pages of real institutions, read as they are.</li>
       </ul>
