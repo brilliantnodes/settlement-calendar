@@ -1,0 +1,233 @@
+{
+ "tag": "r3",
+ "started": "2026-12-05 14:07:18",
+ "runs": [
+  {
+   "url": "https://www.bankofengland.co.uk/markets/market-notices/2022/september/operational-arrangements-19-september-2022-bank-holiday",
+   "needle": "19 September",
+   "mode": "get",
+   "contract": "0x45c2aff0C9F1be04fc55329a702DD615d7e8679f",
+   "deploy_tx": "0x30a272e1705328ce2dcf081aff8bdf88ac67afbcf96afd9c5b2b2b897d33bf42",
+   "tx": "0xce778746da84d29b6bf073b5e072f1b37c67232c53e0a4ef375010d4acf92809",
+   "status": "ACCEPTED",
+   "result": {
+    "around": "le\" href=\"/-/media/css/cludosearchmin.css?ver=99CF8F\" /> <meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge\"> <meta http-equiv=\"Content-type\" content=\"text/html; charset=utf-8\"> <meta content=\"width=device-width, initial-scale=1.0\" name=\"viewport\" /> <title>Operational Arrangements \u2013 Market Notice 19 September 2022 Bank Holiday | Bank of England \u2013 the UK&#39;s central bank</title> <meta name=\"description\" content=\"\"/> <meta name=\"apple-mobile-web-app-title\" content=\"Bank of England\" /> <meta name=\"format-detection\" content=\"telephone=no\" /> <link rel=\"canonical\" href=\"https://www.bankofengland.co.uk/markets/market-notices/2022/september/operational-arrangements-19-september-2022-bank-holiday\" /> <meta property=\"og:title\" content=\"Operational Arrangements \u2013 Market Notice 19 September 2022 ",
+    "error": "",
+    "head": "<!DOCTYPE html> <!--[if IE 9]><html lang=\"en\" class=\"ie9 no-js\"><![endif]--> <!--[if !IE]><!--> <html lang=\"en\" class=\"no-js menu-closed\"> <!--<![endif]--> <head> <!-- rhgjk --> <link rel=\"preload\" as=\"style\" href=\"/styles/boe.vendor.min.css?ver=98f91\" /> <link rel=\"preload\" as=\"style\" href=\"/styles",
+    "length": 49001,
+    "needle_at": 654,
+    "ok": true,
+    "sha256": "194b9ab513a5445e8b8365b3c20c54988ee5d5c2eb9c9146bcc425b2c69a12e0",
+    "status": 200
+   }
+  },
+  {
+   "url": "https://www.bankofengland.co.uk/markets/market-notices/2022/september/operational-arrangements-19-september-2022-bank-holiday",
+   "needle": "19 September",
+   "mode": "render",
+   "contract": "0x45c2aff0C9F1be04fc55329a702DD615d7e8679f",
+   "deploy_tx": "0x30a272e1705328ce2dcf081aff8bdf88ac67afbcf96afd9c5b2b2b897d33bf42",
+   "tx": "0xfef1e859585142fe96242a8ca12fd9482ff4d07dd14d060f1bb8172e4cb97bcd",
+   "status": "ACCEPTED",
+   "result": {
+    "error": "{'causes': ['WEBPAGE_LOAD_FAILED'], 'ctx': {'body': 'Access Denied\\nYou don\\'t have permission to access \"http://www.bankofengland.co.uk/markets/market-notices/2022/september/operational-arrangements-19-september-2022-bank-holiday\" on this server.\\n\\nReference #18.f78ce17.1796479655.7ec1812a\\n\\nhttp",
+    "head": "",
+    "length": 0,
+    "ok": false,
+    "sha256": "",
+    "status": 0
+   }
+  },
+  {
+   "url": "https://www.gov.uk/government/news/bank-holiday-announced-for-her-majesty-queen-elizabeth-iis-state-funeral-on-monday-19-september",
+   "needle": "bank holiday",
+   "mode": "get",
+   "contract": "0xcA30A2ac7e5C97Ca3BEb0f600882Ae08B406806a",
+   "deploy_tx": "0xf29175b519e67398ad8489a9f15f6628071af4520858faae776950b3be4b257f",
+   "tx": "0x355378d652c0300ce1c1d8a3ad12ad97ddd6e4ad67073086efdac0ec093ad939",
+   "status": "ACCEPTED",
+   "result": {
+    "around": "<!DOCTYPE html> <html class=\"govuk-template\" lang=\"en\"> <head> <meta charset=\"utf-8\"> <title lang=\"en\">Bank holiday announced for Her Majesty Queen Elizabeth II\u2019s State Funeral on Monday 19 September - GOV.UK</title> <script src=\"/assets/frontend/govuk_publishing_components/vendor/lux/lux-measurer-d66192b1b665d415e1874e49a48138b7ae339548aa6cdb8687c7f9933e72b969.js\" async=\"async\"></script> <script src=\"/assets/frontend/govuk_publishing_components/rum-custom-data-b9e1806d1da2fa8ef1855d01aa71ba5eb0afc010dd2c4de3672cc7c7a39b0c8c.js\" type=\"module\"></script> <script src=\"/assets/frontend/govuk_publishi",
+    "error": "",
+    "head": "<!DOCTYPE html> <html class=\"govuk-template\" lang=\"en\"> <head> <meta charset=\"utf-8\"> <title lang=\"en\">Bank holiday announced for Her Majesty Queen Elizabeth II\u2019s State Funeral on Monday 19 September - GOV.UK</title> <script src=\"/assets/frontend/govuk_publishing_components/vendor/lux/lux-measurer-d",
+    "length": 69056,
+    "needle_at": 103,
+    "ok": true,
+    "sha256": "ee5b45ac217f92e4a607aad18563018d413b5d78c48461a35cedaf213d91fc8e",
+    "status": 200
+   }
+  },
+  {
+   "url": "https://www.gov.uk/government/news/bank-holiday-announced-for-her-majesty-queen-elizabeth-iis-state-funeral-on-monday-19-september",
+   "needle": "bank holiday",
+   "mode": "render",
+   "contract": "0xcA30A2ac7e5C97Ca3BEb0f600882Ae08B406806a",
+   "deploy_tx": "0xf29175b519e67398ad8489a9f15f6628071af4520858faae776950b3be4b257f",
+   "tx": "0xda6d692e11a91fdcc0ac4c80faa10713081df2581f5edfa127b8aff2f0778272",
+   "status": "ACCEPTED",
+   "result": {
+    "around": "ber your settings and improve government services. We also use cookies set by other sites to help us deliver content from their services. Accept additional cookies Reject additional cookies View cookies Skip to main content Navigation menu Menu Search GOV.UK Home Business and industry Press release Bank holiday announced for Her Majesty Queen Elizabeth II\u2019s State Funeral on Monday 19 September Monday 19 September, the date of Her Majesty Queen Elizabeth II\u2019s State Funeral, will be a national bank holiday. From: Department for Business, Energy & Industrial Strategy Published: 10 September 2022 This was first published under the 2022 Truss Conservative government Notice. Monday 19th September. Bank Holiday for the State Funeral of Queen Elizabeth II. Monday 19 September will be a bank holida",
+    "error": "",
+    "head": "Cookies on GOV.UK We use some essential cookies to make this website work. We\u2019d like to set additional cookies to understand how you use GOV.UK, remember your settings and improve government services. We also use cookies set by other sites to help us deliver content from their services. Accept addit",
+    "length": 5404,
+    "needle_at": 450,
+    "ok": true,
+    "sha256": "3f43b98470bb05382ebd43cefcfa07ba11ee0a44bc4a35409c70d0af983265cd",
+    "status": 200
+   }
+  },
+  {
+   "url": "https://www.twse.com.tw/pcversion/en/announcement/announcement_detail/45EA6228CCB211EEAA0D005056BE380E",
+   "needle": "2024",
+   "mode": "get",
+   "contract": "0xA6F17009d06539A0D1716ac5Ce26c46cc4DA9E47",
+   "deploy_tx": "0x960ea02a6a356c0edef5382ef6df29aa933556d1d5f9520bf5bf055322442cca",
+   "tx": "0x2e17ab28a7d233bcfd6584ece0f047e064e0d63329c8c7e420a4727e862a3fc1",
+   "status": "ACCEPTED",
+   "result": {
+    "around": "",
+    "error": "",
+    "head": "<!DOCTYPE html> <html lang=\"zh-Hant-tw\"> <head> <meta charset=\"utf-8\"> <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"> <title>404</title> <meta name=\"layout\" content=\"blank\"/> <link href=\"/res/css/error.css?fQP1\" rel=\"stylesheet\"> </head> <body class=\"\"> <article class=\"error-",
+    "length": 629,
+    "needle_at": -1,
+    "ok": true,
+    "sha256": "e3053dbf1ccc1d337cc6c1f493029663d4318281b2665aef3ede4d3eb1e20caa",
+    "status": 200
+   }
+  },
+  {
+   "url": "https://www.twse.com.tw/pcversion/en/announcement/announcement_detail/45EA6228CCB211EEAA0D005056BE380E",
+   "needle": "2024",
+   "mode": "render",
+   "contract": "0xA6F17009d06539A0D1716ac5Ce26c46cc4DA9E47",
+   "deploy_tx": "0x960ea02a6a356c0edef5382ef6df29aa933556d1d5f9520bf5bf055322442cca",
+   "tx": "0x1c25ba64f9daf71155b4727ced85d421607e168de55e936aee7260720abc7c60",
+   "status": "ACCEPTED",
+   "result": {
+    "around": "",
+    "error": "",
+    "head": "\u6b64\u7db2\u9801\u4e0d\u5b58\u5728 \u8acb\u56de\u5230\u672c\u516c\u53f8 \u9996\u9801,\u67e5\u627e\u60a8\u6240\u9700\u8981\u7684\u8cc7\u8a0a This page does not exist. Please return to our homepage to find the information you need.",
+    "length": 116,
+    "needle_at": -1,
+    "ok": true,
+    "sha256": "de4f387aa4cff717c0aeb2de7e2596849c160b5f537a364246dac2457167b9e8",
+    "status": 200
+   }
+  },
+  {
+   "url": "https://www.twse.com.tw/en/page/clearing/suspended.html",
+   "needle": "typhoon",
+   "mode": "get",
+   "contract": "0x0D9161Ac6230479F86B32A2b8AA7Bd58371F8334",
+   "deploy_tx": "0x1f67a3137826f737e953c22a22cdda3881a1f9b1ea6feaa65d903bf517fb2465",
+   "tx": "0xa5690f6de51fe0b1cc0b322e7acc533cbe5536f13be51c17930e21565c21b329",
+   "status": "ACCEPTED",
+   "result": {
+    "around": " <li></li> <li></li> <li></li> </ul> </nav> </section> </aside> <main> <a href=\"#C\" title=\"Page Content (Alt-C)\" accesskey=\"C\">:::</a> <div id=\"crumbs\"></div> <article> <h2>Special Principles of Operation when the Market is Closed</h2> <section> <!-- \u82f1\u6587\u7db2\u9801\u5167\u5bb9 --> <p> The TWSE market closes in case of typhoons or natural disasters when<br> </p><p> (1) When Taipei City (where TWSE is located) announces that the city's government institutions will be closed during the trading time. TWSE will remain open and finish the trading day. If Taipei City announces the closure of city government offices the evening or morning before the trading day begins, TWSE's market will be closed for the entire day.</p> <p> (2) When Taipei City announces that the city's government institutions will be closed for the",
+    "error": "",
+    "head": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0, minimum-scale=1.0, maximum-scale=1.0, user-scalable=no\"> <meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge\"> <title>Special Principles of Operation when the Market i",
+    "length": 9578,
+    "needle_at": 5972,
+    "ok": true,
+    "sha256": "0e501d9f1ef89785cac782f920ba7dd1afd8c917fc9ff3947f5c8a74122fb541",
+    "status": 200
+   }
+  },
+  {
+   "url": "https://www.twse.com.tw/en/page/clearing/suspended.html",
+   "needle": "typhoon",
+   "mode": "render",
+   "contract": "0x0D9161Ac6230479F86B32A2b8AA7Bd58371F8334",
+   "deploy_tx": "0x1f67a3137826f737e953c22a22cdda3881a1f9b1ea6feaa65d903bf517fb2465",
+   "tx": "0xddc11f49507840ad3841c64fe2226eb7269128f39f541881cbc97552d9ee2819",
+   "status": "ACCEPTED",
+   "result": {
+    "around": "::: ::: Home Clearing Services Special Principles of Operation when the Market is Closed \u4e2d\u6587 Special Principles of Operation when the Market is Closed The TWSE market closes in case of typhoons or natural disasters when (1) When Taipei City (where TWSE is located) announces that the city's government institutions will be closed during the trading time. TWSE will remain open and finish the trading day. If Taipei City announces the closure of city government offices the evening or morning before the trading day begins, TWSE's market will be closed for the entire day. (2) When Taipei City announces that the city's government institutions will be closed for the afternoon of the gi",
+    "error": "",
+    "head": "::: ::: Home Clearing Services Special Principles of Operation when the Market is Closed \u4e2d\u6587 Special Principles of Operation when the Market is Closed The TWSE market closes in case of typhoons or natural disasters when (1) When Taipei City (where TWSE is located) announces that the city's government",
+    "length": 1901,
+    "needle_at": 184,
+    "ok": true,
+    "sha256": "55b1319e8c5a3b5b289f16f5686516b36c5f0508f3562f1b6fadde4146784bdb",
+    "status": 200
+   }
+  },
+  {
+   "url": "https://www.hkex.com.hk/News/Market-Communications/2024/240906news",
+   "needle": "holiday",
+   "mode": "get",
+   "contract": "0x6cBb71aC043C365f93fB7E2e5c363e4d5C25a9CB",
+   "deploy_tx": "0xc04b5fb04210868ba883f8fd66bb227c66b0530a86bcfd09298cd9d5a8456502",
+   "tx": "0xf85b18dd69733f068784afe630189a1ef70c689e63f38db4f72f01458063c1f8",
+   "status": "ACCEPTED",
+   "result": {
+    "around": "ar\" /></a><div class=\"mega-menu__highlights-content\"><a class=\"mega-menu__highlight-link \" href=\"/News/HKEX-Calendar?sc_lang=en\" target=\"_self\" title=\"HKEX Calendar\">HKEX Calendar</a><div class=\"mega-menu__highlight-text\">Subscribe to our calendar containing trading and clearing information, public holidays and more</div></div></li><li class=\"mega-menu__highlights-item\"><a href=\"/News/Research-Reports?sc_lang=en\" target=\"_self\" title=\"Research Reports\"><img class=\"mega-menu__highlights-image\" src=\"/-/media/Market-System/megamenu/traffic_300x200.jpg\" alt=\"HKEX Calendar\" /></a><div class=\"mega-menu__highlights-content\"><a class=\"mega-menu__highlight-link \" href=\"/News/Research-Reports?sc_lang=en\" target=\"_self\" title=\"Research Reports\">Research Reports</a><div class=\"mega-menu__highlight-tex",
+    "error": "",
+    "head": "<!DOCTYPE html> <html xmlns=\"http://www.w3.org/1999/xhtml\" lang=\"en\" xml:lang=\"en\" data-wf-page=\"5e37e0bcc62330e0912344e8\" class=\"market-hkex\" prefix=\"og: http://ogp.me/ns#\"> <head><title> Securities and Derivatives Market Trading Arrangements under Typhoon Signal No. 8 </title><meta charset=\"utf-8\"",
+    "length": 267083,
+    "needle_at": 237617,
+    "ok": true,
+    "sha256": "91efaccf976d2f3a20791763340ca1872674d3f5be73e3517a0adb3f854810fd",
+    "status": 200
+   }
+  },
+  {
+   "url": "https://www.hkex.com.hk/News/Market-Communications/2024/240906news",
+   "needle": "holiday",
+   "mode": "render",
+   "contract": "0x6cBb71aC043C365f93fB7E2e5c363e4d5C25a9CB",
+   "deploy_tx": "0xc04b5fb04210868ba883f8fd66bb227c66b0530a86bcfd09298cd9d5a8456502",
+   "tx": "0x0bf85e39cc4762210d06c48b5b7074fa734e363cf7766761466a59d6f348a329",
+   "status": "ACCEPTED",
+   "result": {
+    "around": "",
+    "error": "",
+    "head": "Latest Market Data Refresh Market Turnover - - - |||||| - - - Our Products Our Services Join Our Markets Listing Regulations News Centre Connect Programmes Market Data HKEX - News Centre Market Communications 2024 Securities and Derivatives Market Trading Arrangements under Typhoon Signal No. 8 Secu",
+    "length": 3008,
+    "needle_at": -1,
+    "ok": true,
+    "sha256": "c44f9dea69685bffff1616cc6ffa374e69daf5f25d1533bde14036eb87e4ea27",
+    "status": 200
+   }
+  },
+  {
+   "url": "https://www.ukfinance.org.uk/policy-and-guidance/guidance/financial-market-infrastructures-approaches-bank-holiday-19-september",
+   "needle": "CHAPS",
+   "mode": "get",
+   "contract": "0xdabcF7E90274e3313C7378123CaF5A989284931b",
+   "deploy_tx": "0xcb035662c299d5d036c81ca0c8bd894e265bd7180776ce760317bdd792603ce5",
+   "tx": "0xab2f8641364ffa9ce17e554d4d15cc0f39fd888cba9ddf600fffc12409afd9d3",
+   "status": "ACCEPTED",
+   "result": {
+    "around": "",
+    "error": "",
+    "head": "<HTML><HEAD> <TITLE>Access Denied</TITLE> </HEAD><BODY> <H1>Access Denied</H1> You don't have permission to access \"http&#58;&#47;&#47;www&#46;ukfinance&#46;org&#46;uk&#47;policy&#45;and&#45;guidance&#47;guidance&#47;financial&#45;market&#45;infrastructures&#45;approaches&#45;bank&#45;holiday&#45;19",
+    "length": 517,
+    "needle_at": -1,
+    "ok": false,
+    "sha256": "930e57d28416e53f932f2163a4d6c41b68a776675ba0d74ac9d0a61c71dafb51",
+    "status": 403
+   }
+  },
+  {
+   "url": "https://www.ukfinance.org.uk/policy-and-guidance/guidance/financial-market-infrastructures-approaches-bank-holiday-19-september",
+   "needle": "CHAPS",
+   "mode": "render",
+   "contract": "0xdabcF7E90274e3313C7378123CaF5A989284931b",
+   "deploy_tx": "0xcb035662c299d5d036c81ca0c8bd894e265bd7180776ce760317bdd792603ce5",
+   "tx": "0x6cdd9c71dc857b876f6af7903ccde1663a0d5ee2c2abad4f484e9ff01d8b59ed",
+   "status": "ACCEPTED",
+   "result": {
+    "around": "",
+    "error": "",
+    "head": "Skip to main content Error message Access denied. You must log in to view this page. Log in Reset your password The new 'My UK Finance' Portal is now live. From 14 August 2023 all users will need to register by clicking on the 'My UK Finance' button on the website homepage. USERNAME * PASSWORD * CAP",
+    "length": 651,
+    "needle_at": -1,
+    "ok": true,
+    "sha256": "dcbbf55985c8a9f42afa651a07e82e83ccc8c3a989a8813e88517b6a0be48a35",
+    "status": 200
+   }
+  }
+ ],
+ "finished": "2026-12-05 14:08:24"
+}
