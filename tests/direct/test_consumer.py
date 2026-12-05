@@ -4,6 +4,8 @@ deadline across contracts with gl.get_contract_at(...).view().settlement_date(..
 Direct mode runs one contract per VM storage; the calendar and the consumer each get their own storage manager,
 and a call hook routes the consumer's cross-contract view to the calendar instance (the reply is encoded as
 GenVM's sub-VM result: a code byte, then calldata). Pattern reused from FigureLock's CovenantGate tests."""
+import json
+
 import pytest
 
 from .common import CONSUMER, CONTRACT, DEPLOY, SITE, URL, TYPHOON, ans, cj, event, page, serve, ts, iso_ts
@@ -43,10 +45,12 @@ def w(direct_vm, direct_deploy):
     e.vm, e.now = direct_vm, ts(DEPLOY)
     e.cal = direct_deploy(CONTRACT)
     e.cal.create_calendar("CB", cj(market_names=["Port Meridian Exchange", "PMX", "Lunaria Central Depository", "LCD"]))
+    info = e.cal.get_calendar("CB")
+    e.pins = json.dumps({"CB": {"creator": info["creator"], "config_sha256": info["config_sha256"]}})
     direct_vm._storage = InmemManager()
     import genlayer.gl.genvm_contracts as gc
     setattr(gc, "__known_contract__", None)
-    e.desk = direct_deploy(CONSUMER, CAL_ADDR, "CB")
+    e.desk = direct_deploy(CONSUMER, CAL_ADDR, "CB", e.pins)
     e.hook = Hook(e.cal)
     direct_vm._gl_call_hook = e.hook
     e.c = e.cal
@@ -123,7 +127,34 @@ def test_calendar_error_propagates(w):
 
 
 def test_constructor_checks(direct_vm, direct_deploy):
-    with pytest.raises(Exception):
-        direct_deploy(CONSUMER, "0x123", "CB")
-    with pytest.raises(Exception):
-        direct_deploy(CONSUMER, CAL_ADDR, "")
+    good = json.dumps({"CB": {"creator": "0x" + "ab" * 20, "config_sha256": "0" * 64}})
+    for args in (("0x123", "CB", good), (CAL_ADDR, "", good), (CAL_ADDR, "CB", "{}"), (CAL_ADDR, "CB", "not json"),
+                 (CAL_ADDR, "CB", json.dumps({"CB": {"creator": "x", "config_sha256": "0" * 64}}))):
+        with pytest.raises(Exception):
+            direct_deploy(CONSUMER, *args)
+
+
+def test_only_the_desk_books_and_confirms(w, direct_bob):
+    """Audit M6: confirm() and book() are the deploying desk's only."""
+    w.desk.book("2026-12-07", 1, "lot")
+    w.vm.sender = direct_bob
+    for call in (lambda: w.desk.book("2026-12-07", 1, "lot"), lambda: w.desk.confirm(0, "2026-12-08")):
+        with pytest.raises(Exception) as ex:
+            call()
+        assert "only the desk" in str(ex.value)
+    assert w.desk.recheck(0)["deadline"] == "2026-12-08"  # anyone may refresh a deadline
+
+
+def test_unpinned_calendar_refused(w):
+    """A calendar whose creator or config differs from the pin is refused before its answer is used."""
+    real = w.hook.cal.get_calendar
+
+    class Fake:
+        def __getattr__(self, name):
+            if name == "get_calendar":
+                return lambda cid: dict(real(cid), config_sha256="f" * 64)
+            return getattr(w.cal, name)
+    w.hook.cal = Fake()
+    with pytest.raises(Exception) as ex:
+        w.desk.book("2026-12-07", 1, "lot")
+    assert "not the pinned one" in str(ex.value)

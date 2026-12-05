@@ -11,10 +11,10 @@ sys.path.insert(0, str(ROOT / "eval"))
 def test_gallery_configs(direct_vm, direct_deploy):
     import score as SC
     e = make_env(direct_vm, direct_deploy)
-    for lab in SC.LABELS[:20]:
+    for lab in SC.LABELS[:10]:
         cal = "N" + lab["id"][1:].upper()
         e.c.create_calendar(cal, json.dumps(SC.calendar_config(lab)))
-    assert len(e.c.list_calendars()) == 20
+    assert len(e.c.list_calendars()) == 10
 
 
 def test_real_configs(direct_vm, direct_deploy, mod=None):

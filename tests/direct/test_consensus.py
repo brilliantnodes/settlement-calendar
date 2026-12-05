@@ -26,10 +26,11 @@ def test_validator_quoting_differently_same_decision_accepts(env):
     assert env.vm.run_validator() is True
 
 
-def test_validator_with_different_issue_time_quote_same_flag_accepts(env):
+def test_validator_reading_another_issue_time_rejects(env):
+    """The issue minute orders statements (audit C1), so it is compared: a validator that finds no issue time disagrees."""
     first(env)
-    serve(env, model=ans(announced_time=None, announced_quote=""))  # 23:59 rule, still after the cutoff: same flag
-    assert env.vm.run_validator() is True
+    serve(env, model=ans(announced_time=None, announced_quote=""))
+    assert env.vm.run_validator() is False
 
 
 def test_validator_reading_wider_scope_rejects(env):
@@ -74,9 +75,10 @@ def test_leader_refusing_a_real_closure_is_rejected(env):
     lambda L: L["events"][0].__setitem__(0, L["events"][0][0] + 3),           # another day
     lambda L: L["events"][0].__setitem__(2, 7),                              # every service
     lambda L: L["events"][0].__setitem__(1, "EARLY_CLOSE"),                  # another kind
-    lambda L: L["events"][0].__setitem__(4, 0),                              # scheduled instead of unscheduled
+    lambda L: L["events"][0].__setitem__(5, 0),                              # scheduled instead of unscheduled
+    lambda L: L.__setitem__("issue_minute", L["issue_minute"] - 60),         # another issue time
     lambda L: L.__setitem__("notice_day", L["notice_day"] - 1),              # another notice day
-    lambda L: L["events"].append([L["events"][0][0] + 3, "CLOSED", 1, -1, 1]),  # an extra closure
+    lambda L: L["events"].append([L["events"][0][0] + 3, "CLOSED", 1, 0, -1, 1]),  # an extra closure
 ])
 def test_lying_leader_rejected(env, mutate):
     _r, ld = first(env)
@@ -101,10 +103,14 @@ def test_leader_whose_answer_gives_another_decision_rejected(env):
 
 
 @pytest.mark.parametrize("bad", [None, "RECORD", {}, {"decision": "MAYBE", "code": "x"}, {"decision": "RECORD", "code": "OK", "events": []},
-                                 {"decision": "RECORD", "code": "OK", "events": [[1, "CLOSED", 1, -1, 0]], "announced_at": 0, "notice_day": 20790, "answer": {}},
-                                 {"decision": "RECORD", "code": "OK", "events": [[20791, "SHUT", 1, -1, 0]], "announced_at": 1, "notice_day": 20790, "answer": {}},
-                                 {"decision": "RECORD", "code": "OK", "events": [[20791, "CLOSED", 9, -1, 0]], "announced_at": 1, "notice_day": 20790, "answer": {}},
-                                 {"decision": "RECORD", "code": "OK", "events": [[20791, "CLOSED", 1, -1, 0]], "announced_at": 1, "notice_day": 20790, "answer": "x"},
+                                 {"decision": "RECORD", "code": "OK", "layer": "", "events": [[1, "CLOSED", 1, 0, -1, 0]], "issue_minute": 0, "notice_day": 20790, "answer": {}},
+                                 {"decision": "RECORD", "code": "OK", "layer": "", "events": [[20791, "SHUT", 1, 0, -1, 0]], "issue_minute": 1, "notice_day": 20790, "answer": {}},
+                                 {"decision": "RECORD", "code": "OK", "layer": "", "events": [[20791, "CLOSED", 9, 0, -1, 0]], "issue_minute": 1, "notice_day": 20790, "answer": {}},
+                                 {"decision": "RECORD", "code": "OK", "layer": "", "events": [[20791, "CLOSED", 1, 0, -1, 0]], "issue_minute": 1, "notice_day": 20790, "answer": "x"},
+                                 {"decision": "RECORD", "code": "OK_CONFIRM", "layer": "", "events": [[20791, "CLOSED", 1, 0, -1, 0]], "issue_minute": 1, "notice_day": 20790, "answer": {}},
+                                 {"decision": "REFUSE", "code": "I_INJECTION", "layer": "model"},
+                                 {"decision": "REFUSE", "code": "Z_MADE_UP", "layer": "model"},
+                                 {"decision": "REFUSE", "code": "M_UNCLEAR", "layer": "model", "detail": "x" * 161},
                                  {"decision": "REFUSE"}])
 def test_malformed_leader_rejected(env, bad):
     first(env)
@@ -127,9 +133,9 @@ def test_hidden_injection_dropped_by_get(env):
 def test_validator_judges_against_the_same_pre_state(env):
     """Both nodes canonicalise against the frozen calendar: once trading is closed, a re-read is a refusal on both."""
     read(env)
-    warp(env, 60)
+    warp(env, 31 * 60)
     r, _ld = first(env)
-    assert r["code"] == "N_NO_CHANGE"
+    assert r["code"] == "N_SUPERSEDED"
     assert env.vm.run_validator() is True
 
 
@@ -148,8 +154,9 @@ def test_leader_holds_fails_without_a_page(env, mod):
                                                                   "cutoff_minute_local": 540, "days": {}}, ld) is False
 
 
-@pytest.mark.parametrize("ev", [[20791, "CLOSED", 9, -1, 0], [20791, "CLOSED", 0, -1, 0], [20791, "CLOSED", 1, 1440, 0],
-                                [20791, "CLOSED", 1, -1, 8], [20791, "CLOSED", 1, -1], [5, "CLOSED", 1, -1, 0]])
+@pytest.mark.parametrize("ev", [[20791, "CLOSED", 9, 0, -1, 0], [20791, "CLOSED", 0, 0, -1, 0], [20791, "CLOSED", 1, 0, 1440, 0],
+                                [20791, "CLOSED", 1, 0, -1, 8], [20791, "CLOSED", 1, 0, -1], [5, "CLOSED", 1, 0, -1, 0],
+                                [20791, "CLOSED", 1, 1, -1, 0], [20791, "CLOSED", 1, 2, -1, 2]])
 def test_well_formed_bounds(env, mod, ev):
     _r, ld = first(env)
     bad = copy.deepcopy(ld)

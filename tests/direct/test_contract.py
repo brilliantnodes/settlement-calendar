@@ -158,11 +158,11 @@ def test_model_outage(env):
     assert r["decision"] == "REFUSE"
 
 
-def test_rereading_the_same_notice_is_no_change(env):
+def test_rereading_the_same_notice_is_superseded(env):
     assert read(env)["decision"] == "RECORD"
-    warp(env, 120)
+    warp(env, 31 * 60)
     r = read(env)
-    assert r["code"] == "N_NO_CHANGE" and r["layer"] == "state"
+    assert r["code"] == "N_SUPERSEDED" and r["layer"] == "state"
     assert env.c.totals()["events"] == 1 and env.c.get_calendar("PMX")["refused_notices"] == 1
 
 
@@ -180,10 +180,11 @@ def test_cancellation_then_old_notice_reread(env):
     r = read(env, html=CANCEL, model=CANCEL_ANS, url=SITE + "pmx/2026-12-04-reopen.html")
     assert r["decision"] == "RECORD" and r["events"][0]["kind"] == "CANCEL_CLOSURE"
     assert env.c.is_business_day("PMX", "2026-12-04", "TRADING", 0) is True
-    warp(env, 600)
+    warp(env, 31 * 60)
     r = read(env)  # the 3 December closure notice, still online
-    assert r["decision"] == "RECORD"  # against the stored calendar (open) it is a change ...
-    assert env.c.is_business_day("PMX", "2026-12-04", "TRADING", 0) is True  # ... but it is older than the cancellation
+    assert r["code"] == "N_SUPERSEDED"  # older than the cancellation: refused, nothing stored, nothing counted
+    assert env.c.is_business_day("PMX", "2026-12-04", "TRADING", 0) is True
+    assert env.c.get_calendar("PMX")["accepted_notices"] == 2
 
 
 def test_as_of_view_and_settlement_shift(direct_vm, direct_deploy):
@@ -208,7 +209,7 @@ def test_as_of_view_and_settlement_shift(direct_vm, direct_deploy):
 def test_cap_counts_accepted_only(env, mod):
     """Review H1: refusals never fill the cap."""
     for i in range(5):
-        warp(env, 60)
+        warp(env, 31 * 60)
         read(env, model=ans(verdict="UNCLEAR", events=[]))
     assert env.c.get_calendar("PMX")["refused_notices"] == 5
     assert mod.MAX_ACCEPTED_PER_CAL == 500
@@ -269,7 +270,7 @@ def test_check_preview(env):
     read(env)
     r = env.c.check_preview("PMX", "Issued 3 December 2026, 18:40\nthe Port Meridian Exchange will be closed on Friday, 4 December 2026",
                             json.dumps(TYPHOON_ANS), 0)
-    assert r["code"] == "N_NO_CHANGE"
+    assert r["code"] == "N_SUPERSEDED"
 
 
 def test_rules(env):

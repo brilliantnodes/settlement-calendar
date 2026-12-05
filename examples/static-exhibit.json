@@ -1,0 +1,57 @@
+{
+ "quantlib": "1.44",
+ "taiwan_typhoon_closures": {
+  "2024-07-24": {
+   "event": "Typhoon Gaemi",
+   "quantlib_business_day": true
+  },
+  "2024-07-25": {
+   "event": "Typhoon Gaemi",
+   "quantlib_business_day": true
+  },
+  "2024-10-02": {
+   "event": "Typhoon Krathon",
+   "quantlib_business_day": true
+  },
+  "2024-10-03": {
+   "event": "Typhoon Krathon",
+   "quantlib_business_day": true
+  },
+  "2026-10-23": {
+   "event": "Typhoon Champi",
+   "quantlib_business_day": true
+  }
+ },
+ "taiwan_weekday_holidays_listed": {
+  "2026": [
+   "January 1st, 2026",
+   "February 12th, 2026",
+   "February 13th, 2026",
+   "February 16th, 2026",
+   "February 17th, 2026",
+   "February 18th, 2026",
+   "February 19th, 2026",
+   "February 20th, 2026",
+   "February 27th, 2026",
+   "April 3rd, 2026",
+   "April 6th, 2026",
+   "May 1st, 2026",
+   "June 19th, 2026",
+   "September 25th, 2026",
+   "October 9th, 2026"
+  ],
+  "2027": [
+   "January 1st, 2027"
+  ],
+  "2028": [
+   "February 28th, 2028",
+   "May 1st, 2028",
+   "October 10th, 2028"
+  ]
+ },
+ "carter_2025_01_09": {
+  "NYSE_business_day": false,
+  "US_Settlement_business_day": true,
+  "US_GovernmentBond_business_day": true
+ }
+}

@@ -84,7 +84,8 @@ def row_of(kind, ident, step, addr, tx, res, extra=None):
            "result": r if isinstance(r, (dict, list, str, bool, int)) else None, "votes": res.get("votes") or {}, "at": utc()}
     if isinstance(r, dict):
         row.update({"decision": r.get("decision"), "code": r.get("code"), "layer": r.get("layer"),
-                    "events": [{"day": e["day"], "kind": e["kind"], "mask": e["mask"], "close": e["close"], "unscheduled": e.get("unscheduled", 0)}
+                    "events": [{"day": e["day"], "kind": e["kind"], "mask": e["mask"], "effect": e.get("effect", e["mask"]), "close": e["close"],
+                                "unscheduled": e.get("unscheduled", 0)}
                                for e in (r.get("events") or [])]})
     row.update(extra or {})
     return row

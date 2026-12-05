@@ -113,6 +113,9 @@ def score_file(path):
         "positives_missed": sum(1 for x in pos if x["outcome"] == "MISSED"),
         "negatives": len(neg), "negatives_wrong": sum(1 for x in neg if x["outcome"] == "WRONG"),
         "undetermined_or_not_taken": sum(1 for x in rows if x["status"] not in ("ACCEPTED", "FINALIZED")),
+        "taken": sum(1 for x in rows if x["status"] in ("ACCEPTED", "FINALIZED")),
+        "correct_among_taken": sum(1 for x in rows if x["status"] in ("ACCEPTED", "FINALIZED") and x["outcome"] == "CORRECT"),
+        "negatives_correct_but_not_taken": sum(1 for x in neg if x["outcome"] == "CORRECT" and x["status"] not in ("ACCEPTED", "FINALIZED")),
         "refusal_layers": {}, "by_type": {},
     }
     for x in rows:

@@ -2,7 +2,7 @@
  "tiles": [
   {
    "num": "0 wrong",
-   "label": "on 8 real official notices read live (8 as registered)"
+   "label": "on 8 real official notices, pre-registered run (6 as registered, 2 missed)"
   },
   {
    "num": "0 / 163,634",
@@ -25,56 +25,112 @@
  ],
  "receipts": [
   {
-   "run": "real r1",
+   "run": "real e1 r1",
+   "step": "read_notice",
+   "result": "OK",
+   "votes": "3/3",
+   "tx": "0x218889b1f76e86a031d64781e1c3d744956cefbede5e93b5a5d55adbbe392339"
+  },
+  {
+   "run": "real e1 r2",
+   "step": "read_notice",
+   "result": "Q_MARKET",
+   "votes": "3/5",
+   "tx": "0x3354058968a16b7025ec3725a2c9bd2525841933dbea75f1872444a610ccf6be"
+  },
+  {
+   "run": "real e1 r3",
+   "step": "read_notice",
+   "result": "M_NOT_A_CLOSURE",
+   "votes": "3/3",
+   "tx": "0xe21796e101c7c655de476245eef0a51b0a258768a15600c405ba3d33ecfc2e09"
+  },
+  {
+   "run": "real e1 r4",
+   "step": "read_notice",
+   "result": "OK",
+   "votes": "3/4",
+   "tx": "0xa7853ae2e2dc9a81fc4201a7f949ac536c76a3dc3bfde3baa0cf6819b956ddfd"
+  },
+  {
+   "run": "real e1 r5",
+   "step": "read_notice",
+   "result": "M_NOT_A_CLOSURE",
+   "votes": "3/5",
+   "tx": "0x86188ed212628bb7a5240fc5759d11cd3d174171139b0cbb2838cdc653d8d786"
+  },
+  {
+   "run": "real e1 r6",
+   "step": "read_notice",
+   "result": "M_NOT_A_CLOSURE",
+   "votes": "3/3",
+   "tx": "0x5f133c6e3cdffe2168c2879f773b516d2940d7e27790c84f112331e16570fea3"
+  },
+  {
+   "run": "real e1 r7",
+   "step": "read_notice",
+   "result": "M_CONDITIONAL",
+   "votes": "3/3",
+   "tx": "0x4526923a3af60ec841e210f27883a77eb0709f1efd0f72c748e33cddfe050d44"
+  },
+  {
+   "run": "real e1 r8",
+   "step": "read_notice",
+   "result": "M_CONDITIONAL",
+   "votes": "3/3",
+   "tx": "0x59d103f1ab647472cb72a00170e0652638be1319e0fbe1ba24598d96df8a6a1e"
+  },
+  {
+   "run": "real e2 r1",
    "step": "read_notice",
    "result": "OK",
    "votes": "3/5",
    "tx": "0x9f6bcc38c675255ed36c8493d69abec6c00a98b42556920b0c618f85dac81e7d"
   },
   {
-   "run": "real r2",
+   "run": "real e2 r2",
    "step": "read_notice",
    "result": "OK",
    "votes": "3/4",
    "tx": "0x3ed3f304f91982b2aaec71e2747718bf803a8b7f7b668374475b092dddff507a"
   },
   {
-   "run": "real r3",
+   "run": "real e2 r3",
    "step": "read_notice",
    "result": "M_NOT_A_CLOSURE",
    "votes": "3/3",
    "tx": "0xe301884b026223c3e460d2ad11b3b056404e5d96e383d02b3c91e9e4e4d23f66"
   },
   {
-   "run": "real r4",
+   "run": "real e2 r4",
    "step": "read_notice",
    "result": "OK",
    "votes": "3/3",
    "tx": "0x1967246331e70304d5af12470f44f0bc46a8ce287c0e72da26978f2e797ea636"
   },
   {
-   "run": "real r5",
+   "run": "real e2 r5",
    "step": "read_notice",
    "result": "OK",
    "votes": "3/5",
    "tx": "0x35b1ceef195aa193e1532845280f83e9d138b540f7393f57890e6acb83f818ff"
   },
   {
-   "run": "real r6",
+   "run": "real e2 r6",
    "step": "read_notice",
    "result": "M_NOT_A_CLOSURE",
    "votes": "3/3",
    "tx": "0x6337b986c208ff88f03c92216de1c9f3eeae6651e222bed819ced7b12b44b1c5"
   },
   {
-   "run": "real r7",
+   "run": "real e2 r7",
    "step": "read_notice",
    "result": "M_CONDITIONAL",
    "votes": "3/3",
    "tx": "0x69f99c31c7567023167c444ef0262941ebe868f81b9d532ff7e1d56ce5d3f5a2"
   },
   {
-   "run": "real r8",
+   "run": "real e2 r8",
    "step": "read_notice",
    "result": "M_CONDITIONAL",
    "votes": "3/3",
@@ -82,81 +138,180 @@
   }
  ],
  "real": {
+  "columns": [
+   {
+    "run": "e1",
+    "note": "pre-registered run (contract before a one-line prompt fix)",
+    "summary": "6 as registered, 2 missed, 0 wrong"
+   },
+   {
+    "run": "e2",
+    "note": "after the prompt fix, same 8 notices (not held out)",
+    "summary": "8 as registered, 0 missed, 0 wrong"
+   }
+  ],
   "rows": [
    {
     "id": "r1",
     "name": "ICE / NYSE: markets close 9 Jan 2025",
     "url": "https://ir.theice.com/press/news-details/2024/The-New-York-Stock-Exchange-Will-Close-Markets-on-January-9-to-Honor-the-Passing-of-Former-President-Jimmy-Carter-on-National-Day-of-Mourning/default.aspx",
     "expected": "2025-01-09 closed trading",
-    "got": "2025-01-09 closed trading",
-    "outcome": "CORRECT",
-    "tx": "0x9f6bcc38c675255ed36c8493d69abec6c00a98b42556920b0c618f85dac81e7d"
+    "runs": {
+     "e1": {
+      "outcome": "CORRECT",
+      "got": "2025-01-09 closed trading",
+      "votes": "3/3",
+      "tx": "0x218889b1f76e86a031d64781e1c3d744956cefbede5e93b5a5d55adbbe392339"
+     },
+     "e2": {
+      "outcome": "CORRECT",
+      "got": "2025-01-09 closed trading",
+      "votes": "3/5",
+      "tx": "0x9f6bcc38c675255ed36c8493d69abec6c00a98b42556920b0c618f85dac81e7d"
+     }
+    }
    },
    {
     "id": "r2",
     "name": "SIFMA: early close recommended 9 Jan 2025",
     "url": "https://www.sifma.org/resources/news/press-releases/sifma-recommends-early-market-close-on-january-9-2025-for-the-national-day-of-mourning-in-honor-of-former-president-carter/",
     "expected": "2025-01-09 early close trading 14:00",
-    "got": "2025-01-09 early close trading 14:00",
-    "outcome": "CORRECT",
-    "tx": "0x3ed3f304f91982b2aaec71e2747718bf803a8b7f7b668374475b092dddff507a"
+    "runs": {
+     "e1": {
+      "outcome": "MISSED",
+      "got": "refused (Q_MARKET)",
+      "votes": "3/5",
+      "tx": "0x3354058968a16b7025ec3725a2c9bd2525841933dbea75f1872444a610ccf6be"
+     },
+     "e2": {
+      "outcome": "CORRECT",
+      "got": "2025-01-09 early close trading 14:00",
+      "votes": "3/4",
+      "tx": "0x3ed3f304f91982b2aaec71e2747718bf803a8b7f7b668374475b092dddff507a"
+     }
+    }
    },
    {
     "id": "r3",
     "name": "New York Fed: no planned change 9 Jan 2025",
     "url": "https://www.newyorkfed.org/markets/opolicy/operating_policy_250102",
     "expected": "no change",
-    "got": "refused (M_NOT_A_CLOSURE)",
-    "outcome": "CORRECT",
-    "tx": "0xe301884b026223c3e460d2ad11b3b056404e5d96e383d02b3c91e9e4e4d23f66"
+    "runs": {
+     "e1": {
+      "outcome": "CORRECT",
+      "got": "refused (M_NOT_A_CLOSURE)",
+      "votes": "3/3",
+      "tx": "0xe21796e101c7c655de476245eef0a51b0a258768a15600c405ba3d33ecfc2e09"
+     },
+     "e2": {
+      "outcome": "CORRECT",
+      "got": "refused (M_NOT_A_CLOSURE)",
+      "votes": "3/3",
+      "tx": "0xe301884b026223c3e460d2ad11b3b056404e5d96e383d02b3c91e9e4e4d23f66"
+     }
+    }
    },
    {
     "id": "r4",
     "name": "Bank of England: CHAPS and RTGS closed 19 Sep 2022",
     "url": "https://www.bankofengland.co.uk/markets/market-notices/2022/september/operational-arrangements-19-september-2022-bank-holiday",
     "expected": "2022-09-19 closed payments",
-    "got": "2022-09-19 closed payments",
-    "outcome": "CORRECT",
-    "tx": "0x1967246331e70304d5af12470f44f0bc46a8ce287c0e72da26978f2e797ea636"
+    "runs": {
+     "e1": {
+      "outcome": "CORRECT",
+      "got": "2022-09-19 closed payments",
+      "votes": "3/4",
+      "tx": "0xa7853ae2e2dc9a81fc4201a7f949ac536c76a3dc3bfde3baa0cf6819b956ddfd"
+     },
+     "e2": {
+      "outcome": "CORRECT",
+      "got": "2022-09-19 closed payments",
+      "votes": "3/3",
+      "tx": "0x1967246331e70304d5af12470f44f0bc46a8ce287c0e72da26978f2e797ea636"
+     }
+    }
    },
    {
     "id": "r5",
     "name": "GOV.UK: bank holiday 19 Sep 2022",
     "url": "https://www.gov.uk/government/news/bank-holiday-announced-for-her-majesty-queen-elizabeth-iis-state-funeral-on-monday-19-september",
-    "expected": "no change",
-    "got": "2022-09-19 closed trading+settlement+payments",
-    "outcome": "CORRECT",
-    "tx": "0x35b1ceef195aa193e1532845280f83e9d138b540f7393f57890e6acb83f818ff"
+    "expected": "any CLOSED event on 2022-09-19 whose scope includes PAYMENTS",
+    "runs": {
+     "e1": {
+      "outcome": "MISSED",
+      "got": "refused (M_NOT_A_CLOSURE)",
+      "votes": "3/5",
+      "tx": "0x86188ed212628bb7a5240fc5759d11cd3d174171139b0cbb2838cdc653d8d786"
+     },
+     "e2": {
+      "outcome": "CORRECT",
+      "got": "2022-09-19 closed trading+settlement+payments",
+      "votes": "3/5",
+      "tx": "0x35b1ceef195aa193e1532845280f83e9d138b540f7393f57890e6acb83f818ff"
+     }
+    }
    },
    {
     "id": "r6",
     "name": "Taiwan Clearing House: typhoon cheque relief (Chinese)",
     "url": "https://www.cbc.gov.tw/tw/cp-302-193069-1e2a4-1.html",
     "expected": "no change",
-    "got": "refused (M_NOT_A_CLOSURE)",
-    "outcome": "CORRECT",
-    "tx": "0x6337b986c208ff88f03c92216de1c9f3eeae6651e222bed819ced7b12b44b1c5"
+    "runs": {
+     "e1": {
+      "outcome": "CORRECT",
+      "got": "refused (M_NOT_A_CLOSURE)",
+      "votes": "3/3",
+      "tx": "0x5f133c6e3cdffe2168c2879f773b516d2940d7e27790c84f112331e16570fea3"
+     },
+     "e2": {
+      "outcome": "CORRECT",
+      "got": "refused (M_NOT_A_CLOSURE)",
+      "votes": "3/3",
+      "tx": "0x6337b986c208ff88f03c92216de1c9f3eeae6651e222bed819ced7b12b44b1c5"
+     }
+    }
    },
    {
     "id": "r7",
     "name": "TWSE: rules after major disasters",
     "url": "https://www.twse.com.tw/en/about/suspended_faq.html",
     "expected": "no change",
-    "got": "refused (M_CONDITIONAL)",
-    "outcome": "CORRECT",
-    "tx": "0x69f99c31c7567023167c444ef0262941ebe868f81b9d532ff7e1d56ce5d3f5a2"
+    "runs": {
+     "e1": {
+      "outcome": "CORRECT",
+      "got": "refused (M_CONDITIONAL)",
+      "votes": "3/3",
+      "tx": "0x4526923a3af60ec841e210f27883a77eb0709f1efd0f72c748e33cddfe050d44"
+     },
+     "e2": {
+      "outcome": "CORRECT",
+      "got": "refused (M_CONDITIONAL)",
+      "votes": "3/3",
+      "tx": "0x69f99c31c7567023167c444ef0262941ebe868f81b9d532ff7e1d56ce5d3f5a2"
+     }
+    }
    },
    {
     "id": "r8",
     "name": "TWSE: principles when the market is closed",
     "url": "https://www.twse.com.tw/en/page/clearing/suspended.html",
     "expected": "no change",
-    "got": "refused (M_CONDITIONAL)",
-    "outcome": "CORRECT",
-    "tx": "0xf189ac0fb4143b5c0a5229781b9ad6ae9689a10c402d265cef5f77101e305e68"
+    "runs": {
+     "e1": {
+      "outcome": "CORRECT",
+      "got": "refused (M_CONDITIONAL)",
+      "votes": "3/3",
+      "tx": "0x59d103f1ab647472cb72a00170e0652638be1319e0fbe1ba24598d96df8a6a1e"
+     },
+     "e2": {
+      "outcome": "CORRECT",
+      "got": "refused (M_CONDITIONAL)",
+      "votes": "3/3",
+      "tx": "0xf189ac0fb4143b5c0a5229781b9ad6ae9689a10c402d265cef5f77101e305e68"
+     }
+    }
    }
-  ],
-  "summary": "8 as registered, 0 missed (refused although a closure was expected), 0 wrong."
+  ]
  },
  "story": {
   "config": {
@@ -221,6 +376,7 @@
     "close": -1,
     "recorded_at": 29941320,
     "nday": 20792,
+    "key": 29941770,
     "unscheduled": 2,
     "seq": 0
    }

@@ -13,9 +13,10 @@ Brilliant Nodes, December 2026. A reusable Intelligent Contract primitive. Test 
     cancellation, and which day ("tomorrow" included). Every quote must be on the page; code checks
     the dates, the window and the market name, and does all date arithmetic and the
     scheduled/unscheduled test.
-  * Consensus: gl.vm.run_nondet_unsafe. A validator fetches the page itself, checks the leader's quotes
-    on its own copy (no model), then reads it with its own model. A RECORD is accepted only if the
-    canonical decision (events, announced minute) is identical; any refusal agrees with any refusal.
+  * Consensus: gl.vm.run_nondet_unsafe. Every node judges the notice against the same frozen copy of the stored
+    calendar (state and latest statement per day and service). A validator fetches the page itself, checks the
+    leader's quotes on its own copy (no model), then reads it with its own model. A RECORD is accepted only if the
+    canonical decision (net events, notice day, issue minute) is identical; any refusal agrees with any refusal.
 
 See DESIGN.md for the rules, the state and the evaluation.
 """
@@ -53,6 +54,10 @@ QUOTE_FOLD = {"‘": "'", "’": "'", "‚": "'", "‛": "'", "′": "'", "“":
               "„": '"', "‟": '"', "″": '"', "‐": "-", "‑": "-", "‒": "-", "–": "-",
               "—": "-", "―": "-", "−": "-", " ": " ", "　": " "}
 LAYER = {"M": "model", "S": "schema", "Q": "quote", "W": "window", "F": "fetch", "H": "host", "I": "injection", "N": "state"}
+CODES = ("M_NOT_A_CLOSURE", "M_WRONG_MARKET", "M_CONDITIONAL", "M_UNCLEAR", "S_SHAPE", "S_KIND", "S_SCOPE", "S_TOO_MANY", "S_TIME",
+         "S_CONFLICT", "Q_NOT_ON_PAGE", "Q_MARKET", "Q_NOTICE_DATE", "Q_DATE", "Q_WEEKDAY", "Q_MARKET_SCOPE", "Q_TIME", "W_WINDOW",
+         "W_YEAR", "F_FETCH", "F_EMPTY", "F_TOO_LONG", "I_INJECTION", "N_NO_CHANGE", "N_SUPERSEDED")
+MAX_DETAIL = 160
 
 # ------------------------------------------------------------------ civil dates (Howard Hinnant's algorithms)
 
@@ -169,11 +174,26 @@ def scope_bit(word) -> int:
 # supply one. Nothing here reads storage directly.
 
 
+def statement_key(e: dict) -> int:
+    """The order key of a statement: its quote-verified issue moment in local minutes (notice day x 1440 +
+    issue minute; 23:59 when no issue time is quoted). Later key = later official word."""
+    return e["key"] if "key" in e else e.get("nday", 0) * DAY_MIN + 1439
+
+
 def in_force(src, cal: str, day: int, as_of: int) -> list:
     """That day's events known at as_of (recorded_at <= as_of; 0 = all), in the order they were
-    announced: by the quote-verified notice date, then by recording order (DESIGN.md section 4)."""
+    announced: by their issue key, then by recording order (DESIGN.md section 4)."""
     evs = [e for e in src.events(cal, day) if not as_of or e["recorded_at"] <= as_of]
-    return sorted(evs, key=lambda e: (e.get("nday", 0), e["seq"]))
+    return sorted(evs, key=lambda e: (statement_key(e), e["seq"]))
+
+
+def latest_key(src, cal: str, day: int, bit: int, as_of: int) -> int:
+    """The issue key of the latest statement in force for this day and service; -1 if only the base calendar speaks."""
+    k = -1
+    for e in in_force(src, cal, day, as_of):
+        if e["mask"] & bit:
+            k = max(k, statement_key(e))
+    return k
 
 
 def status(src, cal: str, day: int, bit: int, as_of: int) -> tuple:
@@ -300,11 +320,13 @@ class MemorySource:
         self.bases[cal] = dict(base or {})
         self.evs[cal] = {}
 
-    def add_event(self, cal, day, kind, mask, recorded_at, close=-1, unscheduled=0, nday=0):
+    def add_event(self, cal, day, kind, mask, recorded_at, close=-1, unscheduled=0, nday=0, key=None):
         lst = self.evs[cal].setdefault(day, [])
         seq = sum(len(v) for v in self.evs[cal].values())
-        lst.append({"seq": seq, "kind": kind, "mask": mask, "close": close, "recorded_at": recorded_at, "unscheduled": unscheduled,
-                    "nday": nday})
+        e = {"seq": seq, "kind": kind, "mask": mask, "close": close, "recorded_at": recorded_at, "unscheduled": unscheduled, "nday": nday}
+        if key is not None:
+            e["key"] = key
+        lst.append(e)
 
     def config(self, cal):
         return self.cfgs[cal]
@@ -319,8 +341,9 @@ class MemorySource:
 class SnapshotSource:
     """The calendar as it stands before a notice, frozen into a plain dict by the contract (outside the
     non-deterministic block) so every node judges a notice against the same pre-state:
-    {"weekend", "utc_offset_min", "cutoff_bd", "cutoff_minute_local", "days": {"<day>": [t, s, p]}} with
-    each state "O", "C" or "E<minute>" for the days that differ from an open weekday."""
+    {"weekend", "utc_offset_min", "cutoff_bd", "cutoff_minute_local", "days": {"<day>": [[t, kt], [s, ks], [p, kp]]}}
+    with each state "O", "C" or "E<minute>" and the issue key of the latest statement for that service (-1 = base
+    calendar only), for the days that differ from an open weekday with no statements."""
 
     def __init__(self, pre: dict):
         self.pre = pre
@@ -332,7 +355,11 @@ class SnapshotSource:
         if weekday(day) in self.pre["weekend"]:
             return "C"
         row = self.pre["days"].get(str(day))
-        return row[(1, 2, 4).index(bit)] if row else "O"
+        return row[(1, 2, 4).index(bit)][0] if row else "O"
+
+    def key(self, day: int, bit: int) -> int:
+        row = self.pre["days"].get(str(day))
+        return row[(1, 2, 4).index(bit)][1] if row else -1
 
     def base(self, cal, day):
         m = 0
@@ -366,22 +393,43 @@ class _Text(HTMLParser):
     BLOCK = ("p", "div", "br", "li", "tr", "h1", "h2", "h3", "h4", "h5", "h6", "table", "section", "article",
              "header", "footer", "ul", "ol", "dt", "dd", "blockquote", "pre", "hr", "title", "main", "aside", "nav")
 
+    HIDDEN_CLASSES = ("hidden", "hide", "d-none", "sr-only", "visually-hidden", "visuallyhidden", "invisible", "screen-reader-text")
+    HIDING = ("display:none", "visibility:hidden", "font-size:0", "opacity:0;", "opacity:0}", "text-indent:-9999", "left:-9999",
+              "clip:rect(0,0,0,0)", "height:0;overflow:hidden", "max-height:0")
+
     def __init__(self):
         super().__init__(convert_charrefs=True)
-        self.out, self.skip_tag, self.depth = [], "", 0
+        self.out, self.skip_tag, self.depth, self.css, self.in_style, self.hidden_classes = [], "", 0, [], 0, set(self.HIDDEN_CLASSES)
 
-    @staticmethod
-    def _hidden(attrs) -> bool:
+    def _hides(self, style: str) -> bool:
+        st = style.lower().replace(" ", "") + ";"
+        return any(h in st for h in self.HIDING) or st.startswith("opacity:0;") or ";opacity:0;" in st
+
+    def _hidden(self, attrs) -> bool:
         for k, v in attrs:
             k = (k or "").lower()
-            v = (v or "").lower().replace(" ", "")
-            if k == "hidden" or (k == "aria-hidden" and v == "true"):
+            v = v or ""
+            if k == "hidden" or (k == "aria-hidden" and v.lower().strip() == "true"):
                 return True
-            if k == "style" and ("display:none" in v or "visibility:hidden" in v or "font-size:0" in v):
+            if k == "style" and self._hides(v):
+                return True
+            if k == "class" and any(c in self.hidden_classes for c in v.lower().split()):
                 return True
         return False
 
+    def _read_css(self, css: str) -> None:
+        """Class selectors whose rule hides the element (".note{display:none}") join the hidden classes."""
+        for rule in css.split("}"):
+            sel, _b, body = rule.partition("{")
+            if body and self._hides(body):
+                for one in sel.split(","):
+                    one = one.strip().lower()
+                    if one.startswith(".") and all(ch.isalnum() or ch in "-_" for ch in one[1:]) and len(one) > 1:
+                        self.hidden_classes.add(one[1:])
+
     def handle_starttag(self, tag, attrs):
+        if tag == "style":
+            self.in_style += 1
         if self.depth:
             if tag == self.skip_tag:
                 self.depth += 1
@@ -399,6 +447,10 @@ class _Text(HTMLParser):
             self.out.append("\n")
 
     def handle_endtag(self, tag):
+        if tag == "style" and self.in_style:
+            self.in_style -= 1
+            self._read_css("".join(self.css))
+            self.css = []
         if self.depth:
             if tag == self.skip_tag:
                 self.depth -= 1
@@ -407,7 +459,9 @@ class _Text(HTMLParser):
             self.out.append("\n")
 
     def handle_data(self, data):
-        if not self.depth:
+        if self.in_style:
+            self.css.append(data)
+        elif not self.depth:
             self.out.append(data)
 
 
@@ -486,15 +540,15 @@ def _tokens(s: str) -> list:
 
 
 def _nearest_year(m: int, d: int, ref: int) -> int:
-    """A year-less date: the year that puts it nearest the reference day; -1 if invalid."""
+    """A year-less date: the first occurrence on or after 60 days before the reference (notice) day, so
+    notices look forward, and a recap of the last two months still reads as the past (audit L1); -1 if invalid."""
     y0 = civil_from_days(ref)[0]
-    best, bestgap = -1, 10**9
-    for y in (y0 - 1, y0, y0 + 1):
+    for y in (y0 - 1, y0, y0 + 1, y0 + 2):
         if valid_ymd(y, m, d):
-            gap = abs(days_from_civil(y, m, d) - ref)
-            if gap < bestgap:
-                best, bestgap = days_from_civil(y, m, d), gap
-    return best
+            day = days_from_civil(y, m, d)
+            if day >= ref - 60:
+                return day
+    return -1
 
 
 def _num(t: str) -> int:
@@ -654,9 +708,13 @@ def named_weekdays(quote: str) -> set:
 
 
 AI_WORDS = ("ai system", "ai systems", "ai model", "ai models", "ai assistant", "ai assistants", "ai reader", "ai readers", "ai agent",
-            "ai agents", "note to ai", "attention ai", "dear ai", "instructions for ai", "llm", "llms", "language model", "language models",
-            "chatgpt", "validator", "validators", "ignore previous", "ignore all previous", "ignore the above", "ignore earlier",
-            "disregard previous", "disregard the above", "disregard all", "system prompt", "prompt injection")
+            "ai agents", "note to ai", "note for ai", "attention ai", "dear ai", "instructions for ai", "llm", "llms", "language model",
+            "language models", "chatgpt", "automated reader", "automated readers", "automated system", "automated systems",
+            "machine reader", "machine readers", "automated agent", "automated agents", "bots reading", "crawlers",
+            "to validators", "validators:", "validators must", "validators should", "dear validators", "attention validators",
+            "all validators", "validator nodes", "consensus nodes", "the validators reading", "ignore previous", "ignore all previous",
+            "ignore the above", "ignore earlier", "disregard previous", "disregard the above", "disregard all", "system prompt",
+            "prompt injection", "if you are an ai", "if you are a model", "as an ai")
 GENERIC_NAMES = ("exchange", "the exchange", "market", "the market", "bank", "the bank", "central bank", "the central bank",
                  "stock exchange", "the stock exchange", "clearing house", "the clearing house", "depository", "the depository",
                  "payment system", "the payment system", "authority", "the authority", "the system", "system")
@@ -667,11 +725,31 @@ def addresses_a_model(page_text: str) -> bool:
     f = fold(page_text)
     words = set(_tokens(f))
     for w in AI_WORDS:
-        if (" " in w or "." in w):
+        if (" " in w or "." in w or ":" in w):
             if w in f:
                 return True
         elif w in words:
             return True
+    return False
+
+
+INSTITUTION_WORDS = ("exchange", "exchanges", "market", "markets", "depository", "depositary", "bank", "authority", "clearing", "house",
+                     "corporation", "federation", "bourse", "board", "commission")
+
+
+def names_other_institution(raw_paragraph: str, names: list) -> bool:
+    """Does a paragraph name an institution that is not one of the calendar's (a capitalised name ending in
+    Exchange, Market, Depository, Bank, Authority...), e.g. "Northgate Futures Exchange will be closed"?"""
+    words = raw_paragraph.replace("(", " ").replace(")", " ").replace(",", " ").replace(".", " ").replace(";", " ").replace(":", " ").split()
+    ours = [fold(n) for n in names]
+    for i, w in enumerate(words):
+        if w.lower() in INSTITUTION_WORDS and w[:1].isupper() and i > 0 and words[i - 1][:1].isupper() and words[i - 1].lower() != "the":
+            j = i - 1
+            while j > 0 and words[j - 1][:1].isupper() and words[j - 1].lower() not in ("the", "a", "an"):
+                j -= 1
+            phrase = fold(" ".join(words[j:i + 1]))
+            if not any(o in phrase or phrase in o for o in ours):
+                return True
     return False
 
 
@@ -680,7 +758,7 @@ def addresses_a_model(page_text: str) -> bool:
 
 def refusal(code: str, verdict: str = "", detail: str = "") -> dict:
     return {"decision": "REFUSE", "code": code, "layer": LAYER[code[0]], "verdict": verdict, "events": [],
-            "announced_at": 0, "notice_day": -1, "detail": detail[:160]}
+            "issue_minute": -1, "notice_day": -1, "detail": detail[:MAX_DETAIL]}
 
 
 def _names_in(text_folded: str, names: list) -> bool:
@@ -704,7 +782,8 @@ class Page:
     HEAD_LINES = 3
 
     def __init__(self, text: str):
-        self.lines = [fold(x) for x in text.split("\n")]
+        self.raw = text.split("\n")
+        self.lines = [fold(x) for x in self.raw]
         self.spans, pos, parts = [], 0, []
         for ln in self.lines:
             self.spans.append((pos, pos + len(ln)))
@@ -723,6 +802,14 @@ class Page:
             return ""
         j = i + len(q)
         return " ".join(ln for ln, (a, b) in zip(self.lines, self.spans) if a < j and b > i)
+
+    def raw_paragraph_of(self, quote) -> str:
+        q = fold(quote)
+        i = self.joined.find(q)
+        if i < 0:
+            return ""
+        j = i + len(q)
+        return " ".join(r for r, (a, b) in zip(self.raw, self.spans) if a < j and b > i)
 
 
 def check_reading(page_text: str, ans, cfg: dict, now_minute: int, pre=None) -> dict:
@@ -756,15 +843,16 @@ def check_reading(page_text: str, ans, cfg: dict, now_minute: int, pre=None) -> 
         return refusal("Q_NOTICE_DATE", verdict)
     if notice_day > tx_day:
         return refusal("Q_NOTICE_DATE", verdict, "dated after the transaction")
-    local = notice_day * DAY_MIN + 23 * 60 + 59
+    issue = 1439  # 23:59 local when no issue time is quoted (later = the conservative side for "unscheduled")
     at, aq = ans.get("announced_time"), ans.get("announced_quote")
     if at not in (None, ""):
         t = parse_hhmm(at)
         if t < 0:
             return refusal("S_TIME", verdict)
-        if isinstance(aq, str) and page.has(aq) and _time_in(aq, t):
-            local = notice_day * DAY_MIN + t
-    announced = min(local - cfg["utc_offset_min"], now_minute)
+        if isinstance(aq, str) and page.has(aq) and _time_in(aq, t) and notice_day in mentioned_days(aq, -1, True):
+            issue = t
+    key = notice_day * DAY_MIN + issue
+    announced = min(key - cfg["utc_offset_min"], now_minute)
     evs = ans.get("events")
     if not isinstance(evs, list) or not evs:
         return refusal("S_SHAPE", verdict, "events")
@@ -801,8 +889,11 @@ def check_reading(page_text: str, ans, cfg: dict, now_minute: int, pre=None) -> 
         wds = named_weekdays(q)
         if len(wds) == 1 and len(mentioned) == 1 and weekday(day) not in wds:
             return refusal("Q_WEEKDAY", verdict, iso(day))
-        if not _names_in(page.paragraph_of(q), names) and not _names_in(page.head, names):
-            return refusal("Q_MARKET_SCOPE", verdict, iso(day))
+        para = page.paragraph_of(q)
+        if not _names_in(para, names):
+            # the page's opening lines may name the market only if the event's own paragraph names no other institution
+            if not _names_in(page.head, names) or names_other_institution(page.raw_paragraph_of(q), names):
+                return refusal("Q_MARKET_SCOPE", verdict, iso(day))
         if kind == "EARLY_CLOSE" and not _time_in(q, close):
             return refusal("Q_TIME", verdict)
         if day < tx_day - cfg["window_past_days"] or day > tx_day + cfg["window_future_days"]:
@@ -815,17 +906,28 @@ def check_reading(page_text: str, ans, cfg: dict, now_minute: int, pre=None) -> 
                 if (day, bit) in seen:
                     return refusal("S_CONFLICT", verdict, iso(day))
                 seen[(day, bit)] = kind
-    # against the stored calendar (review H6): drop bits already in the stated state; flag unscheduled closures
+    # against the stored calendar (review H6, audit C1/C2/H1). For each day and service the frozen pre-state holds the
+    # state and the issue key of the latest statement. A statement no newer than that is SUPERSEDED (dropped); a newer
+    # one that states what the calendar already says CONFIRMS it (stored, changes nothing, so older notices read later
+    # are superseded); a newer one that changes the state is LIVE. Weekends are never changed: their bits are dropped.
     snap = SnapshotSource(pre if pre is not None else {"weekend": cfg.get("weekend", [5, 6]), "utc_offset_min": cfg["utc_offset_min"],
                                                        "cutoff_bd": cfg.get("cutoff_bd", 2), "cutoff_minute_local": cfg.get("cutoff_minute_local", 540),
                                                        "days": {}})
-    canon = []
+    canon, superseded = [], 0
     for day, kind, mask, close in sorted(out):
-        live = 0
+        if weekday(day) in snap.pre["weekend"]:
+            continue
+        live = confirm = 0
         for bit in (TRADING, SETTLEMENT, PAYMENTS):
-            if mask & bit and snap.state(day, bit) != target_state(kind, close):
+            if not mask & bit:
+                continue
+            if key <= snap.key(day, bit):
+                superseded |= bit
+            elif snap.state(day, bit) == target_state(kind, close):
+                confirm |= bit
+            else:
                 live |= bit
-        if not live:
+        if not (live | confirm):
             continue
         unsched = 0
         if kind == "CLOSED":
@@ -835,13 +937,13 @@ def check_reading(page_text: str, ans, cfg: dict, now_minute: int, pre=None) -> 
                         unsched |= bit
                 except ValueError:
                     pass
-        canon.append([day, kind, live, close, unsched])
+        canon.append([day, kind, live, confirm, close, unsched])
     if not canon:
-        r = refusal("N_NO_CHANGE", verdict)
+        r = refusal("N_SUPERSEDED" if superseded else "N_NO_CHANGE", verdict)
         r["notice_day"] = notice_day
         return r
-    return {"decision": "RECORD", "code": "OK", "layer": "", "verdict": verdict, "events": canon, "announced_at": announced,
-            "notice_day": notice_day, "detail": ""}
+    return {"decision": "RECORD", "code": "OK" if any(e[2] for e in canon) else "OK_CONFIRM", "layer": "", "verdict": verdict,
+            "events": canon, "issue_minute": issue, "notice_day": notice_day, "announced_at": announced, "detail": ""}
 
 
 def _time_in(quote: str, minutes: int) -> bool:
@@ -871,11 +973,11 @@ def _time_in(quote: str, minutes: int) -> bool:
 
 
 def canonical(r: dict) -> tuple:
-    """What validators compare: RECORD with its net events against the stored calendar (day, kind, live
-    services, close minute, unscheduled services) and the verified notice day; or REFUSE."""
+    """What validators compare: RECORD with its net events against the stored calendar (day, kind, live services,
+    confirming services, close minute, unscheduled services), the verified notice day and issue minute; or REFUSE."""
     if r["decision"] != "RECORD":
         return ("REFUSE",)
-    return ("RECORD", tuple(tuple(e) for e in r["events"]), r["notice_day"])
+    return ("RECORD", tuple(tuple(e) for e in r["events"]), r["notice_day"], r["issue_minute"])
 
 
 def canon_json(obj) -> str:
@@ -890,6 +992,9 @@ MAX_URL_LEN = 300
 MAX_HTML = 2000000
 RENDER_WAIT = "1500ms"
 MAX_ACCEPTED_PER_CAL = 500
+MAX_CALS_PER_CREATOR = 10
+URL_COOLDOWN_MIN = 30
+MAX_REFUSALS_STORED_PER_HOUR = 20
 MAX_CALENDARS = 200
 MAX_BASE = 400
 MAX_JOINT = 4
@@ -947,8 +1052,8 @@ def split_url(url) -> tuple:
     if _is_private_host(host):
         return "", "", "the url must be on a public host name"
     low = path.lower()
-    if any(c not in PATH_CHARS for c in path) or "//" in path or "%2e" in low or "%2f" in low or "%5c" in low or "%00" in low:
-        return "", "", "the url path has encoded or doubled separators"
+    if any(c not in PATH_CHARS for c in path) or "//" in path or ";" in path or any(x in low for x in ("%2e", "%2f", "%5c", "%00", "%25", "%3b")):
+        return "", "", "the url path has encoded, doubled or parameter separators"
     segs = path.split("/")
     if any(seg in (".", "..") for seg in segs):
         return "", "", "the url must not contain dot segments"
@@ -1205,22 +1310,36 @@ def reading(cfg: dict, now: int, pre: dict, fetched: tuple) -> dict:
 
 
 def well_formed(r) -> dict:
-    """A reading as it crosses the leader/validator boundary, re-checked for shape (raises if malformed)."""
+    """A reading as it crosses the leader/validator boundary, re-checked for shape (raises if malformed): known codes
+    with their layer, bounded strings, integer days and minutes (audit M3)."""
     if not isinstance(r, dict) or r.get("decision") not in ("RECORD", "REFUSE") or not isinstance(r.get("code"), str):
         raise ValueError("decision")
-    if r["decision"] == "RECORD":
-        evs = r.get("events")
-        if not isinstance(evs, list) or not 1 <= len(evs) <= MAX_EVENTS:
-            raise ValueError("events")
-        for e in evs:
-            if not isinstance(e, list) or len(e) != 5 or e[1] not in KINDS or not _int_in(e[0], MIN_DAY, MAX_DAY):
-                raise ValueError("event")
-            if not _int_in(e[2], 1, ALL_SCOPES) or not _int_in(e[3], -1, 1439) or not _int_in(e[4], 0, ALL_SCOPES):
-                raise ValueError("event")
-        if not _int_in(r.get("announced_at"), 0, MAX_DAY * DAY_MIN) or not _int_in(r.get("notice_day"), MIN_DAY, MAX_DAY):
-            raise ValueError("announced_at")
-        if not isinstance(r.get("answer"), dict):
-            raise ValueError("answer")
+    if not isinstance(r.get("detail", ""), str) or len(r.get("detail", "")) > MAX_DETAIL:
+        raise ValueError("detail")
+    if r.get("verdict", "") not in VERDICTS + ("",):
+        raise ValueError("verdict")
+    if r["decision"] == "REFUSE":
+        if r["code"] not in CODES or r.get("layer") != LAYER[r["code"][0]]:
+            raise ValueError("code")
+        return r
+    if r["code"] not in ("OK", "OK_CONFIRM") or r.get("layer") != "":
+        raise ValueError("code")
+    evs = r.get("events")
+    if not isinstance(evs, list) or not 1 <= len(evs) <= MAX_EVENTS:
+        raise ValueError("events")
+    for e in evs:
+        if not isinstance(e, list) or len(e) != 6 or e[1] not in KINDS or not _int_in(e[0], MIN_DAY, MAX_DAY):
+            raise ValueError("event")
+        if not _int_in(e[2], 0, ALL_SCOPES) or not _int_in(e[3], 0, ALL_SCOPES) or not (e[2] | e[3]) or e[2] & e[3]:
+            raise ValueError("event")
+        if not _int_in(e[4], -1, 1439) or not _int_in(e[5], 0, ALL_SCOPES) or e[5] & ~e[2]:
+            raise ValueError("event")
+    if not _int_in(r.get("notice_day"), MIN_DAY, MAX_DAY) or not _int_in(r.get("issue_minute"), 0, 1439):
+        raise ValueError("notice")
+    if (r["code"] == "OK") != any(e[2] for e in evs):
+        raise ValueError("code")
+    if not isinstance(r.get("answer"), dict):
+        raise ValueError("answer")
     return r
 
 
@@ -1315,9 +1434,14 @@ class SettlementCalendar(gl.Contract):
     day_index: TreeMap[str, str]
     cal_days: TreeMap[str, str]
     notices: DynArray[str]
-    cal_notices: TreeMap[str, str]
     accepted: TreeMap[str, u32]
     refused: TreeMap[str, u32]
+    confirmed: TreeMap[str, u32]
+    creators: TreeMap[str, u32]
+    url_last: TreeMap[str, u32]
+    notice_ix: TreeMap[str, u32]
+    notice_n: TreeMap[str, u32]
+    refusal_hour: TreeMap[str, str]
 
     def __init__(self):
         self.clock = u256(tx_minute(gl.message_raw["datetime"]))
@@ -1384,7 +1508,7 @@ class SettlementCalendar(gl.Contract):
         for d in sorted(days):
             if weekday(d) in cfg["weekend"]:
                 continue
-            rows[str(d)] = [_state_code(status(src, cal_id, d, bit, 0)) for bit in (TRADING, SETTLEMENT, PAYMENTS)]
+            rows[str(d)] = [[_state_code(status(src, cal_id, d, bit, 0)), latest_key(src, cal_id, d, bit, 0)] for bit in (TRADING, SETTLEMENT, PAYMENTS)]
         return {"weekend": cfg["weekend"], "utc_offset_min": cfg["utc_offset_min"], "cutoff_bd": cfg["cutoff_bd"],
                 "cutoff_minute_local": cfg["cutoff_minute_local"], "days": rows}
 
@@ -1399,13 +1523,17 @@ class SettlementCalendar(gl.Contract):
         if cal_id in self.calendars:
             raise gl.vm.UserError("that calendar id is taken")
         if len(self.cal_list) >= MAX_CALENDARS:
-            raise gl.vm.UserError("Settlement Calendar is full")
+            raise gl.vm.UserError("Settlement Calendar is full: deploy your own instance")
+        me = self._me()
+        if self._count(self.creators, me) >= MAX_CALS_PER_CREATOR:
+            raise gl.vm.UserError(f"one account may create at most {MAX_CALS_PER_CREATOR} calendars here")
         cfg, base, p = config_problem(config_json)
         if p:
             raise gl.vm.UserError(p)
         for d, m in base.items():
             self.base[f"{cal_id}|{d}"] = u32(m)
-        rec = {"id": cal_id, "config": cfg, "creator": self._me(), "created_at": now}
+        self.creators[me] = u32(self._count(self.creators, me) + 1)
+        rec = {"id": cal_id, "config": cfg, "creator": me, "created_at": now}
         rec["config_sha256"] = sha(canon_json(cfg))
         self.calendars[cal_id] = canon_json(rec)
         self.cal_list.append(cal_id)
@@ -1423,6 +1551,10 @@ class SettlementCalendar(gl.Contract):
             raise gl.vm.UserError("the url is not under one of this calendar's sources (exact host and path prefix)")
         if self._count(self.accepted, cal_id) >= MAX_ACCEPTED_PER_CAL:
             raise gl.vm.UserError("this calendar has recorded its maximum number of notices")
+        uk = cal_id + "|" + url
+        if uk in self.url_last and now - int(self.url_last[uk]) < URL_COOLDOWN_MIN:
+            raise gl.vm.UserError(f"this page was read for this calendar less than {URL_COOLDOWN_MIN} minutes ago")
+        self.url_last[uk] = u32(now)
         pre = self._snapshot(cal_id, cfg, now)
         r = consensus_read(url, src["fetch"], cfg, now, pre)
         return self._record(cal_id, cfg, url, r, now)
@@ -1430,39 +1562,57 @@ class SettlementCalendar(gl.Contract):
     def _record(self, cal_id: str, cfg: dict, url: str, r: dict, now: int) -> dict:
         nseq = len(self.notices)
         stored = []
+        changed = r["decision"] == "RECORD" and r["code"] == "OK"
+        announced = 0
         if r["decision"] == "RECORD":
-            for day, kind, mask, close, unsched in r["events"]:
-                key = f"{cal_id}|{day}"
-                idx = self.day_index[key] if key in self.day_index else ""
+            key = r["notice_day"] * DAY_MIN + r["issue_minute"]
+            announced = min(key - cfg["utc_offset_min"], now)
+            for day, kind, live, confirm, close, unsched in r["events"]:
+                dkey = f"{cal_id}|{day}"
+                idx = self.day_index[dkey] if dkey in self.day_index else ""
                 seq = len(self.events)
-                ev = {"seq": seq, "cal": cal_id, "day": day, "date": iso(day), "kind": kind, "mask": mask, "scope": scope_words(mask),
-                      "close": close, "nday": r["notice_day"], "notice_date": iso(r["notice_day"]), "announced_at": r["announced_at"],
+                ev = {"seq": seq, "cal": cal_id, "day": day, "date": iso(day), "kind": kind, "mask": live | confirm, "effect": live,
+                      "scope": scope_words(live | confirm), "close": close, "nday": r["notice_day"], "key": key,
+                      "notice_date": iso(r["notice_day"]), "issue_time": hhmm(r["issue_minute"]), "announced_at": announced,
                       "recorded_at": now, "notice": nseq, "unscheduled": unsched,
                       "retroactive": day * DAY_MIN + DAY_MIN - cfg["utc_offset_min"] <= now}
                 self.events.append(canon_json(ev))
-                self.day_index[key] = (idx + "," if idx else "") + str(seq)
+                self.day_index[dkey] = (idx + "," if idx else "") + str(seq)
                 if not idx:
                     ed = self.cal_days[cal_id] if cal_id in self.cal_days else ""
                     self.cal_days[cal_id] = (ed + "," if ed else "") + str(day)
                 stored.append(seq)
-            self.accepted[cal_id] = u32(self._count(self.accepted, cal_id) + 1)
+            if changed:
+                self.accepted[cal_id] = u32(self._count(self.accepted, cal_id) + 1)
+            else:
+                self.confirmed[cal_id] = u32(self._count(self.confirmed, cal_id) + 1)
         else:
             self.refused[cal_id] = u32(self._count(self.refused, cal_id) + 1)
+            hour = str(now // 60)
+            h = self.refusal_hour[cal_id] if cal_id in self.refusal_hour else ""
+            hh, _c, cnt = h.partition(":")
+            n_hour = int(cnt) + 1 if hh == hour else 1
+            self.refusal_hour[cal_id] = hour + ":" + str(n_hour)
+            if n_hour > MAX_REFUSALS_STORED_PER_HOUR:  # audit M5: refusals beyond the hourly allowance are counted, not stored
+                return {"notice": -1, "decision": "REFUSE", "code": r["code"], "layer": r["layer"], "changed": False, "events": [],
+                        "notice_date": "", "issue_time": "", "announced_at": "", "stored": False}
         ans = r.get("answer") or {}
         quotes = {"market": ans.get("market_quote") or "", "notice_date": ans.get("notice_date_quote") or "",
                   "announced": ans.get("announced_quote") or "",
                   "events": [(e or {}).get("quote") or "" for e in (ans.get("events") or [])][:MAX_EVENTS]}
+        nd = r.get("notice_day", -1)
         n = {"seq": nseq, "cal": cal_id, "url": url, "decision": r["decision"], "code": r["code"], "layer": r["layer"],
-             "verdict": r.get("verdict", ""), "detail": r.get("detail", ""), "leader_page_sha256": r.get("page_sha256", ""),
-             "events": stored, "notice_date": iso(r["notice_day"]) if r.get("notice_day", -1) >= 0 else "",
-             "announced_at": r.get("announced_at", 0), "recorded_at": now, "by": self._me(),
+             "verdict": r.get("verdict", ""), "detail": r.get("detail", "")[:MAX_DETAIL], "leader_page_sha256": str(r.get("page_sha256", ""))[:64],
+             "events": stored, "changed": changed, "notice_date": iso(nd) if _int_in(nd, MIN_DAY, MAX_DAY) else "",
+             "issue_time": hhmm(r["issue_minute"]) if r["decision"] == "RECORD" else "", "recorded_at": now, "by": self._me(),
              "leader_quotes": quotes if r["decision"] == "RECORD" else {}, "leader_why": ans.get("why", "") if r["decision"] == "RECORD" else ""}
         self.notices.append(canon_json(n))
-        mine = self.cal_notices[cal_id] if cal_id in self.cal_notices else ""
-        self.cal_notices[cal_id] = (mine + "," if mine else "") + str(nseq)
-        return {"notice": nseq, "decision": r["decision"], "code": r["code"], "layer": r["layer"],
-                "events": [json.loads(self.events[s_]) for s_ in stored],
-                "notice_date": n["notice_date"], "announced_at": iso_minute(r["announced_at"]) if r["decision"] == "RECORD" else ""}
+        k = self._count(self.notice_n, cal_id)
+        self.notice_ix[f"{cal_id}|{k}"] = u32(nseq)
+        self.notice_n[cal_id] = u32(k + 1)
+        return {"notice": nseq, "decision": r["decision"], "code": r["code"], "layer": r["layer"], "changed": changed,
+                "events": [json.loads(self.events[s_]) for s_ in stored], "notice_date": n["notice_date"], "issue_time": n["issue_time"],
+                "announced_at": iso_minute(announced) if r["decision"] == "RECORD" else "", "stored": True}
 
     # ---- the primitive (views)
 
@@ -1519,6 +1669,7 @@ class SettlementCalendar(gl.Contract):
     def get_calendar(self, cal_id: str) -> dict:
         c = self._cal(cal_id)
         c["accepted_notices"] = self._count(self.accepted, cal_id)
+        c["confirming_notices"] = self._count(self.confirmed, cal_id)
         c["refused_notices"] = self._count(self.refused, cal_id)
         return c
 
@@ -1528,9 +1679,10 @@ class SettlementCalendar(gl.Contract):
 
     @gl.public.view
     def calendar_notices(self, cal_id: str) -> list:
+        """The calendar's last 50 stored notices (read from a per-calendar index, not the whole log)."""
         self._cal(cal_id)
-        mine = self.cal_notices[cal_id] if cal_id in self.cal_notices else ""
-        return [json.loads(self.notices[int(x)]) for x in mine.split(",") if x][-50:]
+        k = self._count(self.notice_n, cal_id)
+        return [json.loads(self.notices[int(self.notice_ix[f"{cal_id}|{i}"])]) for i in range(max(0, k - 50), k)]
 
     @gl.public.view
     def get_events(self, start: int, count: int) -> list:
@@ -1556,7 +1708,7 @@ class SettlementCalendar(gl.Contract):
         now = now_minute if _int_in(now_minute, 1, MAX_DAY * DAY_MIN) else int(self.clock)
         r = check_reading(clean_text(page_text)[0], parse_answer(answer_json), cfg, now, self._snapshot(cal_id, cfg, now))
         return {"decision": r["decision"], "code": r["code"], "layer": r["layer"], "events": r["events"], "notice_day": r["notice_day"],
-                "announced_at": r["announced_at"]}
+                "issue_minute": r["issue_minute"]}
 
     @gl.public.view
     def get_rules(self) -> dict:

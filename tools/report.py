@@ -45,25 +45,38 @@ def main():
     mline = next((ln for ln in mut.splitlines() if "mutants caught" in ln), "")
     cc = json.loads((ROOT / "examples" / "crosscheck.json").read_text()) if (ROOT / "examples" / "crosscheck.json").exists() else None
 
-    # real notices
-    rs = latest("real-*-score.json")
-    if rs:
-        sc = json.loads(rs.read_text())
+    # real notices: every run, the pre-registered first run first (audit H2)
+    runs = sorted(glob.glob(str(ROOT / "examples" / "real-e*-score.json")))
+    if runs:
         real = {n["id"]: n for n in json.loads((ROOT / "eval" / "real-notices.json").read_text())}
+        notes = {"e1": "pre-registered run (contract before a one-line prompt fix)", "e2": "after the prompt fix, same 8 notices (not held out)",
+                 "e3": "final contract (after the audit fixes), same 8 notices"}
+        cols, table = [], {}
+        for path in runs:
+            tag = Path(path).name.split("-")[1]
+            sc = json.loads(Path(path).read_text())
+            run = json.loads((ROOT / "examples" / Path(path).name.replace("-score", "")).read_text())
+            votes_by = {r["id"]: votes(r.get("votes")) for r in run["rows"] if r.get("step") == "read"}
+            s_ = sc["summary"]
+            cols.append({"run": tag, "note": notes.get(tag, ""), "summary": f"{s_['CORRECT']} as registered, {s_['MISSED']} missed, {s_['WRONG']} wrong"})
+            for x in sc["rows"]:
+                got = ev_text([{"day": E.parse_iso(d), "kind": k, "mask": E.scope_mask(sc_), "close": E.parse_hhmm(c) if c else -1}
+                               for d, k, sc_, c in x["events"]]) if x["events"] else f"refused ({x['code']})"
+                table.setdefault(x["id"], {})[tag] = {"outcome": x["outcome"], "got": got, "votes": votes_by.get(x["id"], ""), "tx": x["tx"]}
+            for r in sorted(run["rows"], key=lambda r: r.get("id", "")):
+                if r.get("step") == "read":
+                    out["receipts"].append({"run": f"real {tag} {r['id']}", "step": "read_notice", "result": r.get("code") or r["status"],
+                                            "votes": votes(r.get("votes")), "tx": r.get("tx")})
         rows = []
-        for x in sc["rows"]:
-            n = real[x["id"]]
-            exp = "no change" if x["expect"] == "NONE" else ev_text([{"day": E.parse_iso(a[0]), "kind": a[1], "mask": E.scope_mask(a[2]), "close": E.parse_hhmm(a[3]) if a[3] else -1}
-                                                                    for a in (n["expect"]["accept"][0] if isinstance(n["expect"]["accept"], list) else [])]) or n["expect"]["accept"]
-            got = ev_text([{"day": E.parse_iso(d), "kind": k, "mask": E.scope_mask(s), "close": E.parse_hhmm(c) if c else -1} for d, k, s, c in x["events"]]) if x["events"] else f"refused ({x['code']})"
-            rows.append({"id": x["id"], "name": NAMES.get(x["id"], x["id"]), "url": n["url"], "expected": exp, "got": got, "outcome": x["outcome"], "tx": x["tx"]})
-        s = sc["summary"]
-        out["real"] = {"rows": rows, "summary": f"{s['CORRECT']} as registered, {s['MISSED']} missed (refused although a closure was expected), {s['WRONG']} wrong."}
-        out["tiles"].append({"num": f"{s['WRONG']} wrong", "label": f"on {len(rows)} real official notices read live ({s['CORRECT']} as registered)"})
-        run = json.loads((ROOT / "examples" / rs.name.replace("-score", "")).read_text())
-        for r in sorted(run["rows"], key=lambda r: r.get("id", "")):
-            if r.get("step") == "read":
-                out["receipts"].append({"run": f"real {r['id']}", "step": "read_notice", "result": r.get("code") or r["status"], "votes": votes(r.get("votes")), "tx": r.get("tx")})
+        for nid in sorted(real):
+            n = real[nid]
+            acc = n["expect"].get("accept")
+            exp = "no change" if n["expect"]["meaning"] == "NONE" else (acc if isinstance(acc, str) else ev_text(
+                [{"day": E.parse_iso(a[0]), "kind": a[1], "mask": E.scope_mask(a[2]), "close": E.parse_hhmm(a[3]) if a[3] else -1} for a in acc[0]]))
+            rows.append({"id": nid, "name": NAMES.get(nid, nid), "url": n["url"], "expected": exp, "runs": table.get(nid, {})})
+        out["real"] = {"columns": cols, "rows": rows}
+        first = json.loads(Path(runs[0]).read_text())["summary"]
+        out["tiles"].append({"num": f"{first['WRONG']} wrong", "label": f"on 8 real official notices, pre-registered run ({first['CORRECT']} as registered, {first['MISSED']} missed)"})
 
     # gallery
     gs = ROOT / "examples" / "gallery-score.json"
@@ -106,7 +119,7 @@ def main():
             if r.get("step") == "read_notice" and isinstance(r.get("result"), dict):
                 for e in r["result"].get("events") or []:
                     events.append({"day": e["day"], "kind": e["kind"], "mask": e["mask"], "close": e["close"], "recorded_at": e["recorded_at"], "nday": e["nday"],
-                                   "unscheduled": e["unscheduled"], "seq": e["seq"]})
+                                   "key": e["key"], "unscheduled": e["unscheduled"], "seq": e["seq"]})
             if r.get("tx"):
                 res = r.get("result")
                 out["receipts"].append({"run": "story", "step": r.get("step"), "result": (res.get("code") if isinstance(res, dict) and res.get("code") else r["status"]),
@@ -115,7 +128,8 @@ def main():
     else:
         d = E.parse_iso("2026-12-08")
         t = E.parse_iso("2026-12-05") * 1440 + 14 * 60
-        events.append({"day": d, "kind": "CLOSED", "mask": 2, "close": -1, "recorded_at": t, "nday": E.parse_iso("2026-12-05"), "unscheduled": 2, "seq": 0})
+        events.append({"day": d, "kind": "CLOSED", "mask": 2, "close": -1, "recorded_at": t, "nday": E.parse_iso("2026-12-05"),
+                       "key": E.parse_iso("2026-12-05") * 1440 + 21 * 60 + 30, "unscheduled": 2, "seq": 0})
         story["status"] = "planned"
     story["events"] = events
     if events:

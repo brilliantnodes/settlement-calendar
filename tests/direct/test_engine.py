@@ -98,11 +98,11 @@ def test_weekday_numbering_monday_zero(E):
 
 def test_snapshot_source_states(E):
     pre = {"weekend": [5, 6], "utc_offset_min": 0, "cutoff_bd": 2, "cutoff_minute_local": 540,
-           "days": {str(dn("2026-12-04")): ["C", "O", "E720"]}}
+           "days": {str(dn("2026-12-04")): [["C", 5], ["O", -1], ["E720", 9]]}}
     s = E.SnapshotSource(pre)
     d = dn("2026-12-04")
     assert (s.state(d, 1), s.state(d, 2), s.state(d, 4)) == ("C", "O", "E720")
-    assert s.base("x", d) == 1 and s.events("x", d) == []
+    assert s.base("x", d) == 1 and s.events("x", d) == [] and (s.key(d, 1), s.key(d, 2), s.key(dn("2026-12-07"), 1)) == (5, -1, -1)
     assert s.state(dn("2026-12-05"), 2) == "C" and s.state(dn("2026-12-07"), 2) == "O"
     assert E.target_state("CLOSED", -1) == "C" and E.target_state("EARLY_CLOSE", 720) == "E720" and E.target_state("CANCEL_CLOSURE", -1) == "O"
 

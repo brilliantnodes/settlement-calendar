@@ -35,7 +35,7 @@ def days(E, q, nd=ND, need_year=False):
     ("4 December and 7 December 2026", ["2026-12-04", "2026-12-07"]),
     ("from 24 December to 28 December", ["2026-12-24", "2026-12-28"]),
     ("room 12 on 4 December", ["2026-12-04"]),
-    ("Sept 30", ["2027-09-30"] if False else ["2026-09-30"]),
+    ("Sept 30", ["2027-09-30"]),  # forward: more than 60 days before the notice means next year (audit L1)
     ("January 4, 2027", ["2027-01-04"]),
     ("4 January", ["2027-01-04"]),
     ("31 December", ["2026-12-31"]),
@@ -97,7 +97,9 @@ def test_impossible_dates_ignored(E, q):
 def test_year_less_date_nearest_to_notice(E):
     assert days(E, "5 January", nd="2026-12-20") == ["2027-01-05"]
     assert days(E, "20 December", nd="2027-01-03") == ["2026-12-20"]
-    assert days(E, "5 June", nd="2026-12-03") == ["2026-06-05"]
+    assert days(E, "5 June", nd="2026-12-03") == ["2027-06-05"]
+    assert days(E, "24 December", nd="2026-06-20") == ["2026-12-24"]  # audit L1
+    assert days(E, "15 October", nd="2026-12-03") == ["2026-10-15"]  # a recap inside 60 days stays in the past
 
 
 def test_digit_boundaries(E):

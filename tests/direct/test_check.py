@@ -22,7 +22,7 @@ def test_honest_answer_records(E):
     r = chk(E, ans())
     assert r["decision"] == "RECORD" and r["code"] == "OK"
     # announced 18:40 local on 3 Dec, after the cutoff (2 Dec 09:00 local): an unscheduled closure of trading
-    assert r["events"] == [[E.parse_iso("2026-12-04"), "CLOSED", 1, -1, 1]]
+    assert r["events"] == [[E.parse_iso("2026-12-04"), "CLOSED", 1, 0, -1, 1]] and r["issue_minute"] == 18 * 60 + 40
     # 18:40 on 3 Dec in UTC+08:00 = 10:40 UTC, before the 12:00 transaction
     assert r["announced_at"] == 20790 * 1440 + 10 * 60 + 40
     assert r["notice_day"] == 20790
@@ -287,29 +287,49 @@ def test_weekday_must_agree_with_the_date(E):
     assert chk(E, a, html)["code"] == "Q_WEEKDAY"
 
 
-def pre_with(E, rows):
+def pre_with(E, rows, key=-1):
+    """rows: {date: [t, s, p]} states; every service gets the same latest-statement key (-1 = base calendar only)."""
     return {"weekend": [5, 6], "utc_offset_min": 480, "cutoff_bd": 2, "cutoff_minute_local": 540,
-            "days": {str(E.parse_iso(k)): v for k, v in rows.items()}}
+            "days": {str(E.parse_iso(k)): [[x, key] for x in v] for k, v in rows.items()}}
 
 
-def test_no_op_against_the_stored_calendar_is_no_change(E):
-    """Review H6: a closure the calendar already holds changes nothing: refused N_NO_CHANGE."""
-    r = chk(E, ans(), pre=pre_with(E, {"2026-12-04": ["C", "O", "O"]}))
-    assert r["code"] == "N_NO_CHANGE" and r["layer"] == "state"
+KEY_3DEC_1840 = 20790 * 1440 + 18 * 60 + 40
+
+
+def test_statement_no_newer_than_the_stored_one_is_superseded(E):
+    """Audit C1/C2: a statement whose issue key is not newer than the latest stored one for that day and service is
+    superseded: refused N_SUPERSEDED, nothing stored, nothing counted."""
+    for key in (KEY_3DEC_1840, KEY_3DEC_1840 + 1):
+        r = chk(E, ans(), pre=pre_with(E, {"2026-12-04": ["C", "O", "O"]}, key))
+        assert r["code"] == "N_SUPERSEDED" and r["layer"] == "state"
+    r = chk(E, ans(), pre=pre_with(E, {"2026-12-04": ["O", "O", "O"]}, KEY_3DEC_1840 + 1))
+    assert r["code"] == "N_SUPERSEDED"  # even when it would change the state: a newer word is in force
+
+
+def test_newer_statement_of_the_same_state_confirms(E):
+    """A newer notice that says what the calendar already says is recorded as confirming (no change, not counted)."""
+    r = chk(E, ans(), pre=pre_with(E, {"2026-12-04": ["C", "O", "O"]}, KEY_3DEC_1840 - 1))
+    assert r["decision"] == "RECORD" and r["code"] == "OK_CONFIRM" and r["events"][0][2:4] == [0, 1]
+
+
+def test_weekend_bits_dropped(E):
+    html = TYPHOON.replace("Friday, 4 December 2026", "Saturday, 5 December 2026")
+    a = ans(events=[event(date="2026-12-05", quote="the Port Meridian Exchange will be closed on Saturday, 5 December 2026")])
+    assert chk(E, a, html)["code"] == "N_NO_CHANGE"
 
 
 def test_partly_new_bits_kept(E):
     a = ans(events=[event(scope=["TRADING", "SETTLEMENT"])])
     r = chk(E, a, pre=pre_with(E, {"2026-12-04": ["C", "O", "O"]}))
-    assert r["decision"] == "RECORD" and r["events"][0][2] == 2
+    assert r["decision"] == "RECORD" and r["events"][0][2] == 2 and r["events"][0][3] == 1  # trading confirms, settlement is live
 
 
-def test_cancel_on_an_open_day_is_no_change(E):
+def test_cancel_on_an_open_day_confirms(E):
     html = TYPHOON.replace("will be closed on Friday, 4 December 2026", "will open as normal on Friday, 4 December 2026")
     a = ans(market_quote="the Port Meridian Exchange will open as normal",
             events=[event(kind="CANCEL_CLOSURE", quote="the Port Meridian Exchange will open as normal on Friday, 4 December 2026")])
-    assert chk(E, a, html)["code"] == "N_NO_CHANGE"
-    assert chk(E, a, html, pre=pre_with(E, {"2026-12-04": ["C", "C", "C"]}))["events"][0][1:3] == ["CANCEL_CLOSURE", 1]
+    assert chk(E, a, html)["code"] == "OK_CONFIRM"  # newer word, same state (open): kept so older closures are superseded
+    assert chk(E, a, html, pre=pre_with(E, {"2026-12-04": ["C", "C", "C"]}))["events"][0][1:4] == ["CANCEL_CLOSURE", 1, 0]
 
 
 def test_unscheduled_flag_uses_the_stored_calendar(E):
@@ -317,14 +337,14 @@ def test_unscheduled_flag_uses_the_stored_calendar(E):
     a = ans(notice_date_quote="Issued 3 December 2026, 18:40", announced_time="08:00", announced_quote="Issued 3 December 2026, 18:40")
     html = TYPHOON
     r1 = chk(E, a, html)
-    assert r1["events"][0][4] == 1
+    assert r1["events"][0][5] == 1
     # announced 1 Dec 10:00 local: before the 2 Dec 09:00 cutoff, so scheduled; with 2 Dec already closed the cutoff
     # moves to 1 Dec 09:00 and the same announcement is unscheduled
     html2 = TYPHOON.replace("Issued 3 December 2026, 18:40", "Issued 1 December 2026, 10:00")
     a2 = ans(notice_date="2026-12-01", notice_date_quote="Issued 1 December 2026, 10:00", announced_time="10:00",
              announced_quote="Issued 1 December 2026, 10:00")
-    assert chk(E, a2, html2)["events"][0][4] == 0
-    assert chk(E, a2, html2, pre=pre_with(E, {"2026-12-02": ["C", "C", "C"]}))["events"][0][4] == 1
+    assert chk(E, a2, html2)["events"][0][5] == 0
+    assert chk(E, a2, html2, pre=pre_with(E, {"2026-12-02": ["C", "C", "C"]}))["events"][0][5] == 1
 
 
 # ---------------------------------------------------------------- page text

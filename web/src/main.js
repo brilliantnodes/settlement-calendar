@@ -30,7 +30,8 @@ const minuteLabel = (m) => new Date(m * 60000).toISOString().replace("T", " ").s
 function status(cal, day, bit, asOf) {
   if (cal.weekend.includes(weekday(day))) return ["CLOSED", -1, "weekend"];
   let st = (cal.base[day] || 0) & bit ? ["CLOSED", -1, "base"] : ["OPEN", -1, ""];
-  const evs = cal.events.filter((e) => e.day === day && (!asOf || e.recorded_at <= asOf)).sort((a, b) => (a.nday - b.nday) || (a.seq - b.seq));
+  const key = (e) => (e.key !== undefined ? e.key : e.nday * 1440 + 1439);
+  const evs = cal.events.filter((e) => e.day === day && (!asOf || e.recorded_at <= asOf)).sort((a, b) => (key(a) - key(b)) || (a.seq - b.seq));
   for (const e of evs) {
     if (!(e.mask & bit)) continue;
     if (e.kind === "CLOSED") st = ["CLOSED", -1, "event", e];
@@ -140,14 +141,24 @@ function evidence() {
   }
   const r = $("real"); r.replaceChildren();
   if (R && R.real) {
-    const t = el("table", "mini"); t.innerHTML = "<thead><tr><th>Notice</th><th>Expected</th><th>On Studio</th></tr></thead>";
+    const cols = R.real.columns;
+    const t = el("table", "mini");
+    const head = el("tr"); head.append(el("th", null, "Notice"), el("th", null, "Expected"));
+    for (const c of cols) head.append(el("th", null, c.run));
+    const th = el("thead"); th.append(head); t.append(th);
     const tb = el("tbody");
     for (const x of R.real.rows) {
       const tr = el("tr"); const a = el("td"); a.append(link(x.url, x.name)); tr.append(a, el("td", null, x.expected));
-      const res = el("td", x.outcome === "CORRECT" ? "ok" : x.outcome === "MISSED" ? "miss" : "bad"); res.append(document.createTextNode(x.got + " "));
-      if (x.tx) res.append(link(`${EXPLORER}/tx/${x.tx}`, "tx")); tr.append(res); tb.append(tr);
+      for (const c of cols) {
+        const v = x.runs[c.run]; const td = el("td", v ? (v.outcome === "CORRECT" ? "ok" : v.outcome === "MISSED" ? "miss" : "bad") : "");
+        if (v) { td.append(document.createTextNode(`${v.got} · votes ${v.votes} `)); if (v.tx) td.append(link(`${EXPLORER}/tx/${v.tx}`, "tx")); }
+        tr.append(td);
+      }
+      tb.append(tr);
     }
-    t.append(tb); r.append(t); r.append(el("p", "dim", R.real.summary));
+    t.append(tb); const w = el("div", "scroll"); w.append(t); r.append(w);
+    for (const c of cols) r.append(el("p", "dim", `Run ${c.run}, ${c.note}: ${c.summary}.`));
+    r.append(el("p", "dim", "Votes are agree/voted. A refusal by the leader is accepted when a majority would not record anything either; a 3-2 vote means two validators read the notice differently."));
   }
   const e = $("engine"); e.replaceChildren();
   if (R && R.engine) for (const line of R.engine) e.append(el("p", null, line));
