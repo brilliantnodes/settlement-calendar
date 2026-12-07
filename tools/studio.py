@@ -2,7 +2,7 @@
 itself from NAV Desk, DividendDeclared and CouponCover; genlayer-py 0.19).
 
 Throwaway Studio accounts are funded from Studio's faucet; their keys are kept
-in LIVE_KEY_DIR (default /home/claude/ic-keys-macdesk), never printed, never
+in LIVE_KEY_DIR (default ./keys), never printed, never
 committed. Only test GEN moves.
 
 Since late November 2026 Studio's consensus contract refuses a transaction
@@ -25,7 +25,7 @@ from genlayer_py.chains import studionet
 from genlayer_py.transactions.fees import MessageType, encode_external_message_fee_params
 
 G = 10**18
-KEY_DIR = Path(os.environ.get("LIVE_KEY_DIR", "/home/claude/ic-keys-settlement"))
+KEY_DIR = Path(os.environ.get("LIVE_KEY_DIR", "keys"))
 PAYOUT_GAS, PAYOUT_GAS_PRICE = 100000, 10**9
 DONE = ("ACCEPTED", "FINALIZED", "UNDETERMINED", "CANCELED", "LEADER_TIMEOUT", "VALIDATORS_TIMEOUT")
 POSTS_MESSAGES = ()  # FigureLock posts no messages; only CovenantGate.withdraw sends a transfer

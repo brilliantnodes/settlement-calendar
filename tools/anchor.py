@@ -2,7 +2,7 @@
 """Anchor the gallery's pre-registration on Studio before any gallery transaction: the SHA-256 of FROZEN.json,
 PREREG.md, score.py and both contract files goes into the note of a calendar created for that purpose.
 
-    LIVE_KEY_DIR=... /home/claude/live-venv/bin/python tools/anchor.py
+    LIVE_KEY_DIR=... python tools/anchor.py
 """
 import hashlib
 import json

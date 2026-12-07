@@ -3,7 +3,7 @@
 confirm that nothing was stored for that calendar. Studio later relabels such transactions FINALIZED, which
 tools/verify.py reports as a status mismatch; this file shows what they were.
 
-    /home/claude/live-venv/bin/python tools/check_undetermined.py examples/gallery-sc-g1.json
+    python tools/check_undetermined.py examples/gallery-sc-g1.json
 Writes <record>-undetermined.json.
 """
 import json

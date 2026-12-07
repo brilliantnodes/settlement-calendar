@@ -2,7 +2,7 @@
 """Settlement Calendar on GenLayer Studio (studionet): the real-notice set, the notice gallery and the
 composition story. Throwaway accounts funded from Studio's faucet; keys in LIVE_KEY_DIR, never printed.
 
-    LIVE_KEY_DIR=/home/claude/ic-keys-settlement /home/claude/live-venv/bin/python tools/live.py real  <tag>
+    LIVE_KEY_DIR=<your key folder> python tools/live.py real  <tag>
     ... tools/live.py gallery <arm: sc|b2> <tag> [--group 6] [--only n01,n02]
     ... tools/live.py story <tag>
 

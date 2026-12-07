@@ -35,7 +35,7 @@ A business day depends on a holiday calendar, and calendars change at short noti
   [Evidence](#evidence)).
 * **Days of mourning.** The NYSE closed for the Carter day of mourning on 9 January 2025, announced on 30 December 2024
   ([ICE](https://ir.theice.com/press/news-details/2024/The-New-York-Stock-Exchange-Will-Close-Markets-on-January-9-to-Honor-the-Passing-of-Former-President-Jimmy-Carter-on-National-Day-of-Mourning/default.aspx)),
-  while settlement and Fedwire stayed open and SIFMA recommended an early close for bonds
+  while settlement stayed open ([DTCC](https://www.dtcc.com/-/media/Files/pdf/2024/12/30/0275.pdf)), Fedwire stayed open and SIFMA recommended an early close for bonds
   ([SIFMA](https://www.sifma.org/resources/news/press-releases/sifma-recommends-early-market-close-on-january-9-2025-for-the-national-day-of-mourning-in-honor-of-former-president-carter/)).
   That is why the calendar keeps trading, settlement and payments apart.
 

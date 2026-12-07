@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Re-check recorded Studio runs against the chain (adapted from Brilliant Nodes' FigureLock / MAC Desk tools/verify.py).
 
-    /home/claude/live-venv/bin/python tools/verify.py examples/real-e1.json [examples/gallery-sc-g1.json ...]
+    python tools/verify.py examples/real-e1.json [examples/gallery-sc-g1.json ...]
 
 For every recorded transaction: re-read it from Studio; its status and execution result must equal the
 record and its decoded result must equal the recorded result. For every contract in the record: the

@@ -2,7 +2,7 @@
 """Can Studio's validators read real official closure notices? One probe contract per URL,
 both fetch modes (get, render). Writes examples/fetch-probe-<tag>.json.
 
-    LIVE_KEY_DIR=/home/claude/ic-keys-settlement /home/claude/live-venv/bin/python tools/probe_fetch.py <tag> <urls.txt>
+    LIVE_KEY_DIR=<your key folder> python tools/probe_fetch.py <tag> <urls.txt>
 """
 import json
 import sys
