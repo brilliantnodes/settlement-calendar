@@ -1,6 +1,6 @@
 # Settlement Calendar
 
-**A business-day calendar other contracts call. Its closures change only when GenLayer validators agree on what an
+**A business-day calendar other contracts call. Its closures change only when most GenLayer validators agree on what an
 official notice means.**
 
 ```

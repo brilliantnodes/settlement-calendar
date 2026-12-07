@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Settlement Calendar: business days that change only when validators agree on the official notice</title>
-  <meta name="description" content="A GenLayer Intelligent Contract: a business-day calendar other contracts call, with closures recorded only when validators agree on what an official notice means." />
+  <title>Settlement Calendar: business days that change only when most validators agree on the official notice</title>
+  <meta name="description" content="A GenLayer Intelligent Contract: a business-day calendar other contracts call, with closures recorded only when most validators agree on what an official notice means." />
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='3' y='5' width='26' height='24' rx='4' fill='%23257de0'/%3E%3Crect x='3' y='5' width='26' height='7' rx='3' fill='%231b64be'/%3E%3Crect x='8' y='16' width='5' height='4' rx='1' fill='%23fff'/%3E%3Crect x='19' y='16' width='5' height='4' rx='1' fill='%23fff' opacity='.5'/%3E%3Crect x='8' y='22' width='5' height='4' rx='1' fill='%23fff' opacity='.5'/%3E%3C/svg%3E" />
   <link rel="stylesheet" href="./src/style.css" />
 </head>
@@ -19,7 +19,7 @@
   <main id="top">
     <section class="hero wrap">
       <p class="kicker">GenLayer Intelligent Contract · Brilliant Nodes · test GEN only</p>
-      <h1>Business days that change only when validators agree on what the official notice says.</h1>
+      <h1>Business days that change only when most validators agree on what the official notice says.</h1>
       <p class="lede">Contracts that pay "within two business days", settle T+1 or roll a coupon date need a holiday calendar. Static calendars miss surprise closures: QuantLib 1.44 still marks Taiwan's typhoon closures of 2024 and Typhoon Champi on 23 October 2026 as business days. Settlement Calendar is a calendar other contracts call. Its closures change only when GenLayer validators read the market's own notice and agree on <b>which market</b>, <b>which services</b> (trading, settlement, payments), <b>confirmed or conditional</b>, <b>closure, early close or cancellation</b>, and <b>which day</b>. Code does every date roll.</p>
       <pre class="call"><code>settlement_date("CALDERBAY", "2026-12-07", 1, as_of)  →  "2026-12-08"  <span class="dim">before the depository's storm notice</span>
 settlement_date("CALDERBAY", "2026-12-07", 1, 0)      →  "2026-12-09"  <span class="dim">after it: validators recorded SETTLEMENT closed on 8 Dec</span>
