@@ -180,17 +180,25 @@ closure. The example consumer does all three.
   notice's local date with the transaction's UTC date (fixed, REVIEWS section 6; d1 and [its check](examples/demo-d1-check.json)
   are kept), and its declaration had wrongly expected A to be unscheduled (A came before the 9:00 cutoff two business
   days ahead, so it is scheduled).
-* **Try contract:** [0x0bD63AD5F7653a34B3e8802849f5673BF751acd0](https://explorer-studio.genlayer.com/address/0x0bD63AD5F7653a34B3e8802849f5673BF751acd0)
-  on Studio, the current contract (SHA-256 16f5caff…, [examples/try-contract.json](examples/try-contract.json)); the
-  results page creates your own copy of the story calendar on it with temporary Studio accounts. The first try contract
-  (0x0d3a81…, contract 4a5497e8, [examples/try-contract-v1.json](examples/try-contract-v1.json)) predates the fix.
+* **Try contract:** [0xBb2Ca90c429839A0038c7e3Fe9851601988E0279](https://explorer-studio.genlayer.com/address/0xBb2Ca90c429839A0038c7e3Fe9851601988E0279)
+  on Studio, the current contract (SHA-256 a3b7cb2b…, [examples/try-contract-v3.json](examples/try-contract-v3.json)),
+  deployed on 18 December after the 12-hour clock fix (REVIEWS section 7); the results page creates your own copy of
+  the story calendar on it with temporary Studio accounts. Its first run: a new calendar, the depository's storm notice
+  recorded (3 validators agreed, 2 disagreed) so that T+1 for 7 December moved from the 8th to the 9th, the calendar
+  as of the minute before the notice still said the 8th, and another market's notice refused (3 of 3)
+  ([run](examples/try-smoke-v3.json), [views](examples/try-smoke-v3-views.json); 3 of 3 transactions match the chain,
+  [check](examples/try-smoke-v3-check.json)). The earlier try contracts predate fixes: 0x0bD63AD5… (contract
+  16f5caff, [examples/try-contract.json](examples/try-contract.json), where demonstration d2 ran) and 0x0d3a81…
+  (contract 4a5497e8, [examples/try-contract-v1.json](examples/try-contract-v1.json)).
 * **Date engine:** 100,000 random cases, 163,634 checks against QuantLib 1.44 and numpy (random holiday sets and the real
   NYSE, TARGET, UK and Taiwan calendars, joint calendars, four rolling conventions, T+n, business days between): **0
   mismatches** ([examples/crosscheck.json](examples/crosscheck.json)). The claim covers arithmetic on fixed holiday sets.
-* **Tests:** 512 direct-mode tests with genlayer-test (lying leaders, invented quotes, validators that see a changed page or
-  read it differently, injected and hidden text, every refusal path, the as-of fold, the cross-contract consumer), and
-  a mutation run on the current contract (16f5caff) and consumer: 136 of 136 mutants caught
-  ([examples/mutation-result.txt](examples/mutation-result.txt)).
+* **Tests:** 566 direct-mode tests with genlayer-test (lying leaders, invented quotes, validators that see a changed page or
+  read it differently, injected and hidden text, every refusal path, the as-of fold, the cross-contract consumer, clock
+  times on a 12-hour clock) ([examples/tests-18dec.txt](examples/tests-18dec.txt)), and a mutation run on the current
+  contract (a3b7cb2b) and consumer: 146 of 146 mutants caught
+  ([examples/mutation-result-18dec.txt](examples/mutation-result-18dec.txt); the run on 16f5caff, 136 of 136, is
+  [examples/mutation-result.txt](examples/mutation-result.txt)).
 <!-- RESULTS:END -->
 
 ## Run it

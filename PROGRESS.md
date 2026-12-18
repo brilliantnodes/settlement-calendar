@@ -8,3 +8,6 @@
 - After the final audit: issue-key ordering and the other fixes (REVIEWS.md section 4); E3 run e3 on the final contract; mutation re-run.
 - 21:16 UTC first push to GitHub; Pages enabled. 21:21-21:48 gallery (both arms); 21:52 story s2; 21:55 try contract v1.
 - 22:43 demonstration d1 found the local-day bug (REVIEWS section 6); fixed, try contract v2, demonstration d2.
+- 18 Dec 2026: strict review of the code checks found that a time on a 12-hour clock ("1:00 p.m.") confirmed the other half of
+  the day; fixed (contract a3b7cb2b), 54 new tests (566), mutation 146/146, try contract v3 (13:11) with its run and check,
+  results page rebuilt and run in a browser on it (REVIEWS section 7).

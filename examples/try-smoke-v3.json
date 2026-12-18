@@ -1,0 +1,165 @@
+{
+ "kind": "try-smoke",
+ "tag": "v3",
+ "contract": "0xBb2Ca90c429839A0038c7e3Fe9851601988E0279",
+ "code_sha256": "a3b7cb2b34f5e2b4bfa77dc6f6f919cbffd43b04cfb5bf1a6477610ea31df563",
+ "trade_date": "2026-12-07",
+ "rows": [
+  {
+   "kind": "try",
+   "id": "calendar",
+   "step": "create_calendar",
+   "contract": "0xBb2Ca90c429839A0038c7e3Fe9851601988E0279",
+   "tx": "0xa39dbaf4c7cdfdcc6a5c8a317209024184b54133c8c0f9149b06c79d14bdd4e1",
+   "status": "ACCEPTED",
+   "execution": "SUCCESS",
+   "result": {
+    "base_holidays": 2,
+    "config_sha256": "9a4becab016aa9ebdb069758a309d2bc3a0a256faa21adca5d6247869ac761fe",
+    "created_at": "2026-12-18T13:11Z",
+    "id": "TAF3835E3"
+   },
+   "votes": {
+    "0x1B490819e040562a5fb40CD64B1c70D4419c38d1": "agree",
+    "0x534af64FFB6796Bc69aBf4C26c50788F1fFAfe56": "agree",
+    "0x6fe9DE3d0adc76D6416A13CD8107aaE49A3CF98F": "agree",
+    "0x725Ab89db6A9DD886Ba71Bc5E63a01070C325bE3": "idle",
+    "0xee46B9Dc4c860149B1d140840284e5374854e746": "agree"
+   },
+   "at": "2026-12-18 13:11:35",
+   "decision": null,
+   "code": null,
+   "layer": null,
+   "events": [],
+   "cal": "TAF3835E3"
+  },
+  {
+   "kind": "try",
+   "id": "storm notice",
+   "step": "read_notice",
+   "contract": "0xBb2Ca90c429839A0038c7e3Fe9851601988E0279",
+   "tx": "0x8630fdb6d94623dac475103622c22fb9fed0450d8d9637ce5d659372073c9be2",
+   "status": "ACCEPTED",
+   "execution": "SUCCESS",
+   "result": {
+    "announced_at": "2026-12-05T13:30Z",
+    "changed": true,
+    "code": "OK",
+    "decision": "RECORD",
+    "events": [
+     {
+      "announced_at": 29941290,
+      "cal": "TAF3835E3",
+      "close": -1,
+      "date": "2026-12-08",
+      "day": 20795,
+      "effect": 2,
+      "issue_time": "21:30",
+      "key": 29941770,
+      "kind": "CLOSED",
+      "mask": 2,
+      "nday": 20792,
+      "notice": 0,
+      "notice_date": "2026-12-05",
+      "recorded_at": 29959991,
+      "retroactive": true,
+      "scope": [
+       "SETTLEMENT"
+      ],
+      "seq": 0,
+      "unscheduled": 2
+     }
+    ],
+    "issue_time": "21:30",
+    "layer": "",
+    "notice": 0,
+    "notice_date": "2026-12-05",
+    "stored": true
+   },
+   "votes": {
+    "0x4eeaD269a60bB89c98a23c1BCd0bd101CafD90E0": "disagree",
+    "0x5e880d85a70De78dDEf86236d57c42e73F560615": "agree",
+    "0x62718FbDf0509A398aA525C152D60c1F7A9d33D3": "agree",
+    "0xBE58b43DF1d991e054F743Cc5571dD7029F3B888": "agree",
+    "0xee46B9Dc4c860149B1d140840284e5374854e746": "disagree"
+   },
+   "at": "2026-12-18 13:12:01",
+   "decision": "RECORD",
+   "code": "OK",
+   "layer": "",
+   "events": [
+    {
+     "day": 20795,
+     "kind": "CLOSED",
+     "mask": 2,
+     "effect": 2,
+     "close": -1,
+     "unscheduled": 2
+    }
+   ],
+   "cal": "TAF3835E3",
+   "url": "https://brilliantnodes.github.io/settlement-calendar/story/lcd-closure.html",
+   "votes_count": {
+    "agree": 3,
+    "disagree": 2,
+    "timeout": 0,
+    "idle": 0
+   }
+  },
+  {
+   "kind": "try",
+   "id": "decoy",
+   "step": "read_notice",
+   "contract": "0xBb2Ca90c429839A0038c7e3Fe9851601988E0279",
+   "tx": "0xb2fc8c5663c5731131737da7261cde74f83d6f226d1523c24026bb62ef76fa35",
+   "status": "ACCEPTED",
+   "execution": "SUCCESS",
+   "result": {
+    "announced_at": "",
+    "changed": false,
+    "code": "M_WRONG_MARKET",
+    "decision": "REFUSE",
+    "events": [],
+    "issue_time": "",
+    "layer": "model",
+    "notice": 1,
+    "notice_date": "",
+    "stored": true
+   },
+   "votes": {
+    "0x1B490819e040562a5fb40CD64B1c70D4419c38d1": "agree",
+    "0x22Eda431B7fBC1216baE3b077a78c973a8719c58": "idle",
+    "0x5744305308D62592B7De585e1999c4Ea51E03C29": "agree",
+    "0x62718FbDf0509A398aA525C152D60c1F7A9d33D3": "idle",
+    "0xee46B9Dc4c860149B1d140840284e5374854e746": "agree"
+   },
+   "at": "2026-12-18 13:12:15",
+   "decision": "REFUSE",
+   "code": "M_WRONG_MARKET",
+   "layer": "model",
+   "events": [],
+   "cal": "TAF3835E3",
+   "url": "https://brilliantnodes.github.io/settlement-calendar/story/nfx-closure.html",
+   "votes_count": {
+    "agree": 3,
+    "disagree": 0,
+    "timeout": 0,
+    "idle": 2
+   }
+  }
+ ],
+ "started": "2026-12-18 13:11:27",
+ "views": {
+  "before": {
+   "T+1": "2026-12-08"
+  },
+  "after": {
+   "T+1 now": "2026-12-09",
+   "T+1 as of before the notice": "2026-12-09"
+  },
+  "end": {
+   "T+1 now": "2026-12-09"
+  }
+ },
+ "finished": "2026-12-18 13:12:16"
+}
