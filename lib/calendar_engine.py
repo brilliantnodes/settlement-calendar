@@ -922,19 +922,46 @@ def check_reading(page_text: str, ans, cfg: dict, now_minute: int, pre=None) -> 
             "events": canon, "issue_minute": issue, "notice_day": notice_day, "announced_at": announced, "detail": ""}
 
 
+HALF_DAY_LATIN = ("a.m", "p.m", "a. m", "p. m", "am", "pm")
+HALF_DAY_CJK_AM = ("上午", "午前", "早上")
+HALF_DAY_CJK_PM = ("下午", "午後")
+HALF_DAY_CJK = HALF_DAY_CJK_AM + HALF_DAY_CJK_PM + ("晚上", "凌晨", "中午", "傍晚", "夜間", "夜间", "早晨")
+
+
+def _writes_half_day(low: str) -> bool:
+    """Does the quote write clock times on a 12-hour clock (a.m./p.m., or a CJK half-day word such as 上午 or 下午)?
+    Then a bare time with an hour from 1 to 12 ("1:00", "1時") could be either half of the day (steward-standard
+    review, 18 Dec: "close early at 1:00 p.m." must not confirm a reading of 01:00)."""
+    for w in HALF_DAY_LATIN:
+        i = low.find(w)
+        while i >= 0:
+            before = low[i - 1] if i > 0 else " "
+            after = low[i + len(w)] if i + len(w) < len(low) else " "
+            if (before.isdigit() or before == " ") and not after.isalpha():
+                return True
+            i = low.find(w, i + 1)
+    return any(w in low for w in HALF_DAY_CJK)
+
+
 def _time_in(quote: str, minutes: int) -> bool:
-    """Does the quote state this clock time (14:00, 2:00 pm, 2 p.m., 2pm, 14.00, 14時)?"""
+    """Does the quote state this clock time (14:00, 2:00 pm, 2 p.m., 2pm, 14.00, 14時, 下午2時)? On a quote that uses
+    a 12-hour clock, an hour from 1 to 12 counts only in its 12-hour form, in the right half of the day."""
     low = unicodedata.normalize("NFKC", quote).lower().replace(" ", " ")
     h, m = divmod(minutes, 60)
-    forms = [f"{h:02d}:{m:02d}", f"{h}:{m:02d}", f"{h:02d}.{m:02d}", f"{h}.{m:02d}", f"{h:02d}h{m:02d}"]
-    if m == 0:
-        forms += [f"{h}時", f"{h}点", f"{h}點"]
     h12 = h % 12 or 12
+    forms = []
+    if h == 0 or h > 12 or not _writes_half_day(low):
+        forms += [f"{h:02d}:{m:02d}", f"{h}:{m:02d}", f"{h:02d}.{m:02d}", f"{h}.{m:02d}", f"{h:02d}h{m:02d}"]
+        if m == 0:
+            forms += [f"{h}時", f"{h}点", f"{h}點"]
     suffix = ("am", "a.m.", "a. m.") if h < 12 else ("pm", "p.m.", "p. m.")
     for sfx in suffix:
         forms += [f"{h12}:{m:02d} {sfx}", f"{h12}:{m:02d}{sfx}", f"{h12}.{m:02d} {sfx}", f"{h12}.{m:02d}{sfx}"]
         if m == 0:
             forms += [f"{h12} {sfx}", f"{h12}{sfx}"]
+    if m == 0 and h not in (0, 12):
+        for w in (HALF_DAY_CJK_AM if h < 12 else HALF_DAY_CJK_PM):
+            forms += [f"{w}{h12}時", f"{w}{h12}点", f"{w}{h12}點"]
     if h == 12 and m == 0:
         forms += ["noon", "midday"]
     for f in forms:

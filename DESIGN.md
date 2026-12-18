@@ -118,7 +118,8 @@ idempotent; MODIFIED_* never leaves the month; joint = union of closures;
 ## 5. Scheduled or unscheduled (code)
 
 `announced_at` = min(issue key in UTC, transaction time). The issue minute counts only when the announced
-quote is on the page, states that time and states the notice date; otherwise 23:59 local on the notice date
+quote is on the page, states that time (on a 12-hour clock, in the same half of the day: "6:40 p.m." confirms
+18:40, never 06:40) and states the notice date; otherwise 23:59 local on the notice date
 (later means "unscheduled", the conservative side). Every RECORD needs a notice date stated, with its year,
 in a verified quote (Q_NOTICE_DATE).
 
@@ -156,7 +157,7 @@ Leader and every validator, each on its own copy:
 | model | M_NOT_A_CLOSURE, M_WRONG_MARKET, M_CONDITIONAL, M_UNCLEAR | the model's own verdict |
 | injection | I_INJECTION | the page addresses AI systems, automated readers, LLMs or validators, or says "ignore previous instructions" (review H7, audit M4): nothing can be recorded from it. A narrow phrase list, not a guarantee |
 | schema | S_SHAPE, S_KIND, S_SCOPE, S_TOO_MANY, S_TIME, S_CONFLICT | JSON shape, 1-4 events, kinds, scope words, HH:MM; at most one event per (day, service) in a notice (review C3) |
-| quote | Q_NOT_ON_PAGE, Q_MARKET, Q_NOTICE_DATE, Q_DATE, Q_WEEKDAY, Q_MARKET_SCOPE, Q_TIME | every quote verbatim on the cleaned page (whitespace, case, typographic quotes folded); the market quote names the market (whole word); the notice date is stated with its year; each event quote mentions the event's date (6.1); a single named weekday matches the date; the event's paragraph names the market, or the page's first three lines do and the event's paragraph names no other institution (review H3, audit L3); an early-close time appears in its quote |
+| quote | Q_NOT_ON_PAGE, Q_MARKET, Q_NOTICE_DATE, Q_DATE, Q_WEEKDAY, Q_MARKET_SCOPE, Q_TIME | every quote verbatim on the cleaned page (whitespace, case, typographic quotes folded); the market quote names the market (whole word); the notice date is stated with its year; each event quote mentions the event's date (6.1); a single named weekday matches the date; the event's paragraph names the market, or the page's first three lines do and the event's paragraph names no other institution (review H3, audit L3); an early-close time appears in its quote, in the same half of the day: on a quote that writes a 12-hour clock (a.m./p.m., 上午/下午), "1:00 p.m." confirms 13:00 and never 01:00 (REVIEWS section 7) |
 | window | W_WINDOW, W_YEAR | event date inside the calendar's window; years 2000-2100 |
 | state | N_NO_CHANGE | every event is already the calendar's state (section 7) |
 | fetch | F_FETCH, F_EMPTY, F_TOO_LONG | the page could not be read |
@@ -260,7 +261,9 @@ calendar per hour, refusals are counted but not stored.
   NYSE, TARGET, UK and Taiwan calendars) and `numpy.busday_offset` / `busday_count` as a second
   reference (roll mode pinned by the sign of n; reversed spans pinned). The claim covers date arithmetic on
   a fixed holiday set only; there are no month tenors, so end-of-month rules do not apply.
-* Mutation testing of the contract and the consumer (tools/mutate.py): 136 of 136 caught (examples/mutation-result.txt).
+* Clock times on a 12-hour clock (tests/direct/test_steward_18dec.py, REVIEWS section 7).
+* Mutation testing of the contract and the consumer (tools/mutate.py): 146 of 146 caught on contract a3b7cb2b
+  (examples/mutation-result-18dec.txt; 136 of 136 on 16f5caff, examples/mutation-result.txt).
 
 ## 10. Evaluation on GenLayer Studio
 
@@ -308,4 +311,7 @@ Refusal reasons are the leader's (validators do not report theirs). Consumers sh
 before acting on a newly recorded closure.
 Weekends cannot be reopened (makeup working days). Notices the model reads poorly end refused.
 Early-close times are local clock times without daylight-saving logic beyond the calendar's fixed
-offset. Studio validators are a test network.
+offset. A quote that writes a.m., p.m. or a Chinese or Japanese half-of-day word anywhere confirms an hour from 1 to
+12 only in its 12-hour form, so "between 1:00 and 2:00 p.m." is refused for 13:00, and a stray "am" or "pm" word
+("the PM said") makes a bare time from 1:00 to 12:59 unconfirmable; both end in Q_TIME, the safe side. The
+simplified 时 and 晚上 times are not read as clock times, so such quotes are refused too. Studio validators are a test network.

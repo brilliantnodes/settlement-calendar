@@ -1,0 +1,10 @@
+{
+ "kind": "try",
+ "contract": "0xBb2Ca90c429839A0038c7e3Fe9851601988E0279",
+ "deploy_tx": "0xfd8954df8a8bdd877023fe926de2a23f921090691107ce17f31296ab837de579",
+ "status": "ACCEPTED",
+ "execution": "SUCCESS",
+ "code_sha256": "a3b7cb2b34f5e2b4bfa77dc6f6f919cbffd43b04cfb5bf1a6477610ea31df563",
+ "at": "2026-12-18 13:11:27",
+ "replaces": "examples/try-contract.json (0x0bD63AD5..., contract 16f5caff, before the 12-hour clock fix of REVIEWS section 7)"
+}

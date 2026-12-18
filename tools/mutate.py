@@ -3,7 +3,7 @@
 contracts/settlement_calendar.py (and contracts/examples/settlement_deadline.py) on purpose, one change at a
 time, and confirm the direct tests catch every break.
 
-    .venv/bin/python tools/mutate.py [numbers ...] [--jobs 6]
+    .venv/bin/python tools/mutate.py [numbers ...] [--jobs 6] [--out examples/mutation-result-18dec.txt]
 
 Each mutant is written to a temporary file and the tests are pointed at it with SC_CONTRACT / SC_CONSUMER
 (the engine tests execute the mutant's own engine block); the contract itself is never modified. The result
@@ -22,7 +22,7 @@ SRC = "contracts/settlement_calendar.py"
 CONSUMER = "contracts/examples/settlement_deadline.py"
 TESTS = ["tests/direct/test_engine.py", "tests/direct/test_mentions.py", "tests/direct/test_check.py", "tests/direct/test_consensus.py",
          "tests/direct/test_contract.py", "tests/direct/test_consumer.py", "tests/direct/test_smoke.py",
-         "tests/direct/test_audit_regressions.py"]
+         "tests/direct/test_audit_regressions.py", "tests/direct/test_steward_18dec.py"]
 
 MUTANTS = [
     # civil dates
@@ -95,6 +95,17 @@ MUTANTS = [
     ("year-less date: looks back a year (audit L1)", '            if day >= ref - 60:', '            if day >= ref - 400:'),
     ("time check: am/pm ignored", '    suffix = ("am", "a.m.", "a. m.") if h < 12 else ("pm", "p.m.", "p. m.")', '    suffix = ("am", "a.m.", "a. m.", "pm", "p.m.", "p. m.")'),
     ("time check: digits glued on", '            if not before.isdigit() and not (f[-1].isdigit() and after.isdigit()):\n                return True', '            if True:\n                return True'),
+    # steward-standard review, 18 Dec (REVIEWS.md section 7): a 12-hour clock confirms only its own half of the day
+    ("12-hour quote: bare 1-12 o'clock still counts", '    if h == 0 or h > 12 or not _writes_half_day(low):', '    if True:'),
+    ("12-hour quote: hours above 12 also blocked", '    if h == 0 or h > 12 or not _writes_half_day(low):', '    if h == 0 or not _writes_half_day(low):'),
+    ("12-hour quote: midnight 00:xx also blocked", '    if h == 0 or h > 12 or not _writes_half_day(low):', '    if h > 12 or not _writes_half_day(low):'),
+    ("a.m./p.m. never detected", '            if (before.isdigit() or before == " ") and not after.isalpha():\n                return True', '            if False:\n                return True'),
+    ("'am' inside a word read as a.m.", '            if (before.isdigit() or before == " ") and not after.isalpha():\n                return True', '            if before.isdigit() or before == " ":\n                return True'),
+    ("'am' after any letter read as a.m.", '            if (before.isdigit() or before == " ") and not after.isalpha():\n                return True', '            if not after.isalpha():\n                return True'),
+    ("CJK half-day words never detected", '    return any(w in low for w in HALF_DAY_CJK)', '    return False'),
+    ("CJK 12-hour forms ignore the half of the day", '        for w in (HALF_DAY_CJK_AM if h < 12 else HALF_DAY_CJK_PM):', '        for w in HALF_DAY_CJK_AM + HALF_DAY_CJK_PM:'),
+    ("CJK 12-hour forms not read", '            forms += [f"{w}{h12}時", f"{w}{h12}点", f"{w}{h12}點"]', '            pass'),
+    ("CJK 12-hour forms read for noon", '    if m == 0 and h not in (0, 12):', '    if m == 0 and h > 0:'),
     # check_reading
     ("model refusal recorded", '    if verdict != "RECORD":\n        return refusal("M_" + verdict, verdict)', '    if verdict not in ("RECORD", "CONDITIONAL"):\n        return refusal("M_" + verdict, verdict)'),
     ("injection tripwire off (review H7)", '    if addresses_a_model(page_text):\n        return refusal("I_INJECTION", verdict)', '    if False:\n        return refusal("I_INJECTION", verdict)'),
@@ -226,7 +237,8 @@ def main() -> int:
     if not only:
         h = hashlib.sha256((ROOT / SRC).read_bytes()).hexdigest()
         hc = hashlib.sha256((ROOT / CONSUMER).read_bytes()).hexdigest()
-        (ROOT / "examples" / "mutation-result.txt").write_text(
+        out = args[args.index("--out") + 1] if "--out" in args else "examples/mutation-result.txt"
+        (ROOT / out).write_text(
             f"Mutation run on {SRC} sha256 {h} and {CONSUMER} sha256 {hc}\n\n" + "\n".join(l for _o, l in lines) + "\n" + summary + "\n")
     return 0 if caught == len(lines) else 1
 

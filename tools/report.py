@@ -4,7 +4,8 @@
     .venv/bin/python tools/report.py
 
 Inputs (whatever exists): examples/real-*-score.json, examples/gallery-score.json, examples/story-*.json,
-examples/crosscheck.json, examples/mutation-result.txt, examples/tests.txt (pytest summary line).
+examples/crosscheck.json, examples/mutation-result-18dec.txt (else mutation-result.txt), examples/tests-18dec.txt
+(else tests.txt; pytest summary line).
 """
 import glob
 import json
@@ -47,10 +48,19 @@ def ev_text(evs):
                      + (f" {E.hhmm(e['close'])}" if e.get("close", -1) >= 0 else "") for e in evs) or "no change"
 
 
+def newest(*names) -> str:
+    """The first of these examples/ files that exists (newest record first; older records are kept, not overwritten)."""
+    for n in names:
+        p = ROOT / "examples" / n
+        if p.exists():
+            return p.read_text()
+    return ""
+
+
 def main():
     out = {"tiles": [], "engine": [], "receipts": []}
-    tests = (ROOT / "examples" / "tests.txt").read_text().strip() if (ROOT / "examples" / "tests.txt").exists() else ""
-    mut = (ROOT / "examples" / "mutation-result.txt").read_text() if (ROOT / "examples" / "mutation-result.txt").exists() else ""
+    tests = newest("tests-18dec.txt", "tests.txt").strip()
+    mut = newest("mutation-result-18dec.txt", "mutation-result.txt")
     mline = next((ln for ln in mut.splitlines() if "mutants caught" in ln), "")
     cc = json.loads((ROOT / "examples" / "crosscheck.json").read_text()) if (ROOT / "examples" / "crosscheck.json").exists() else None
 
