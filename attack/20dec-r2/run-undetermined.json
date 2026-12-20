@@ -1,0 +1,25 @@
+{
+ "record": "run.json",
+ "rows": [
+  {
+   "id": "r03",
+   "tx": "0xaf4c3dedb9d4b4cdf54fe89bc2452ff88788d9a903829b349b3bc57b2c9eb45c",
+   "contract": "0x23e6fF5B6d5Fba5f2576009A604cE52409516a06",
+   "recorded_status": "UNDETERMINED",
+   "chain_status_now": null,
+   "consensus_result": "MAJORITY_DISAGREE",
+   "votes": {
+    "0x22Eda431B7fBC1216baE3b077a78c973a8719c58": "idle",
+    "0x534af64FFB6796Bc69aBf4C26c50788F1fFAfe56": "disagree",
+    "0x6DC61b906F74F44612c5545b0b79486133B3556d": "disagree",
+    "0x6fe9DE3d0adc76D6416A13CD8107aaE49A3CF98F": "agree",
+    "0xBE58b43DF1d991e054F743Cc5571dD7029F3B888": "disagree"
+   },
+   "calendar": "ATF896D81E",
+   "stored_notices_for_calendar": 0,
+   "accepted_notices": 0,
+   "nothing_stored": true
+  }
+ ],
+ "all_nothing_stored": true
+}

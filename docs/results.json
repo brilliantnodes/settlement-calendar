@@ -17,19 +17,19 @@
    "label": "date-engine mismatches against QuantLib and numpy"
   },
   {
-   "num": "566",
+   "num": "599",
    "label": "direct-mode tests (lying leaders, injected pages, every refusal)"
   },
   {
-   "num": "146/146",
+   "num": "150/150",
    "label": "deliberate bugs caught by the tests"
   }
  ],
  "engine": [
   "100,000 random cases, 163,634 checks against QuantLib 1.44 and numpy 2.5.5: 0 mismatches.",
   "Calendars: three random holiday sets and the real NYSE, TARGET, UK and Taiwan calendars; joint calendars; all four rolling conventions, T+n and business days between. The claim covers date arithmetic on fixed holiday sets.",
-  "Direct-mode tests: 566 passed in 6.42s.",
-  "Mutation testing: 146 of 146 mutants caught."
+  "Direct-mode tests: 599 passed in 7.68s.",
+  "Mutation testing: 150 of 150 mutants caught."
  ],
  "receipts": [
   {

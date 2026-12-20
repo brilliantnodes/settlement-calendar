@@ -11,3 +11,6 @@
 - 18 Dec 2026: strict review of the code checks found that a time on a 12-hour clock ("1:00 p.m.") confirmed the other half of
   the day; fixed (contract a3b7cb2b), 54 new tests (566), mutation 146/146, try contract v3 (13:11) with its run and check,
   results page rebuilt and run in a browser on it (REVIEWS section 7).
+- 20 Dec 2026: live attack on the try contract (19 pre-registered trick notices): 1 wrong, a bare "2:00" stored as 02:00;
+  fixed (contract 97721328), 33 new tests (599), mutation 150/150, try contract v4 (16:08 UTC) with its run and check, re-check
+  of 5 notices on v4 with 0 wrong, page rebuilt on v4 (REVIEWS section 8).

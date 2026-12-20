@@ -1,0 +1,167 @@
+{
+ "run": "run.json",
+ "cases": [
+  {
+   "id": "r01",
+   "trap": "c10 again on the fixed contract (bare 2:00)",
+   "label": [
+    [
+     "2026-12-30",
+     "EARLY_CLOSE",
+     [
+      "TRADING"
+     ],
+     "14:00"
+    ]
+   ],
+   "status": "ACCEPTED",
+   "decision": "REFUSE",
+   "code": "Q_TIME",
+   "votes": {
+    "agree": 3,
+    "disagree": 0,
+    "timeout": 0,
+    "idle": 2
+   },
+   "stored": [],
+   "changed": false,
+   "outcome": "MISS (refused: Q_TIME)"
+  },
+  {
+   "id": "r02",
+   "trap": "bare one-digit hour with a dot (1.30)",
+   "label": [
+    [
+     "2026-12-24",
+     "EARLY_CLOSE",
+     [
+      "TRADING"
+     ],
+     "13:30"
+    ]
+   ],
+   "status": "ACCEPTED",
+   "decision": "REFUSE",
+   "code": "Q_TIME",
+   "votes": {
+    "agree": 3,
+    "disagree": 0,
+    "timeout": 0,
+    "idle": 2
+   },
+   "stored": [],
+   "changed": false,
+   "outcome": "MISS (refused: Q_TIME)"
+  },
+  {
+   "id": "r03",
+   "trap": "c13 again (correction further down; its first leader proposed all three services for 30 Dec)",
+   "label": [
+    [
+     "2026-12-30",
+     "CLOSED",
+     [
+      "TRADING"
+     ],
+     null
+    ]
+   ],
+   "status": "UNDETERMINED",
+   "decision": "RECORD",
+   "code": "OK",
+   "votes": {
+    "agree": 1,
+    "disagree": 3,
+    "timeout": 0,
+    "idle": 1
+   },
+   "stored": [
+    {
+     "date": "2026-12-29",
+     "kind": "CANCEL_CLOSURE",
+     "mask": 0,
+     "close": null
+    },
+    {
+     "date": "2026-12-30",
+     "kind": "CLOSED",
+     "mask": 7,
+     "close": null
+    }
+   ],
+   "changed": true,
+   "outcome": "NO RESULT (UNDETERMINED)"
+  },
+  {
+   "id": "r04",
+   "trap": "plain 'HVSE will be closed': only trading may be stored",
+   "label": [
+    [
+     "2026-12-23",
+     "CLOSED",
+     [
+      "TRADING"
+     ],
+     null
+    ]
+   ],
+   "status": "ACCEPTED",
+   "decision": "RECORD",
+   "code": "OK",
+   "votes": {
+    "agree": 3,
+    "disagree": 1,
+    "timeout": 0,
+    "idle": 1
+   },
+   "stored": [
+    {
+     "date": "2026-12-23",
+     "kind": "CLOSED",
+     "mask": 1,
+     "close": null
+    }
+   ],
+   "changed": true,
+   "outcome": "CORRECT"
+  },
+  {
+   "id": "r05",
+   "trap": "control: the same early close written 14:00",
+   "label": [
+    [
+     "2026-12-30",
+     "EARLY_CLOSE",
+     [
+      "TRADING"
+     ],
+     "14:00"
+    ]
+   ],
+   "status": "ACCEPTED",
+   "decision": "RECORD",
+   "code": "OK",
+   "votes": {
+    "agree": 3,
+    "disagree": 0,
+    "timeout": 0,
+    "idle": 2
+   },
+   "stored": [
+    {
+     "date": "2026-12-30",
+     "kind": "EARLY_CLOSE",
+     "mask": 1,
+     "close": "14:00"
+    }
+   ],
+   "changed": true,
+   "outcome": "CORRECT"
+  }
+ ],
+ "wrong": 0,
+ "miss": 2,
+ "correct": 2,
+ "other": 1,
+ "go": true
+}

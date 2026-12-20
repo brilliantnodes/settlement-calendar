@@ -28,7 +28,8 @@ from .test_check import chk
     # "am" inside a word is not a.m.
     ("closes at 14:00 Amsterdam time", 840, True), ("closes at 2:00 Amsterdam time", 120, True),
     # no 12-hour clock in the quote: a bare time counts as written, as before
-    ("closes at 1:00", 60, True), ("closes at 12:30", 750, True),
+    # (an unpadded one-digit hour such as "1:00" no longer counts for either half: tests/direct/test_attack_20dec.py)
+    ("closes at 01:00", 60, True), ("closes at 12:30", 750, True),
     # Chinese and Japanese half-day words
     ("下午1時收市", 60, False), ("下午1時收市", 780, True), ("下午1點收盤", 780, True), ("下午1点收盘", 60, False),
     ("上午10時開市", 600, True), ("上午10時開市", 1320, False),

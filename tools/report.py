@@ -4,8 +4,8 @@
     .venv/bin/python tools/report.py
 
 Inputs (whatever exists): examples/real-*-score.json, examples/gallery-score.json, examples/story-*.json,
-examples/crosscheck.json, examples/mutation-result-18dec.txt (else mutation-result.txt), examples/tests-18dec.txt
-(else tests.txt; pytest summary line).
+examples/crosscheck.json, examples/mutation-result-20dec.txt (else the 18dec file, else mutation-result.txt),
+examples/tests-20dec.txt (else the 18dec file, else tests.txt; pytest summary line).
 """
 import glob
 import json
@@ -59,8 +59,8 @@ def newest(*names) -> str:
 
 def main():
     out = {"tiles": [], "engine": [], "receipts": []}
-    tests = newest("tests-18dec.txt", "tests.txt").strip()
-    mut = newest("mutation-result-18dec.txt", "mutation-result.txt")
+    tests = newest("tests-20dec.txt", "tests-18dec.txt", "tests.txt").strip()
+    mut = newest("mutation-result-20dec.txt", "mutation-result-18dec.txt", "mutation-result.txt")
     mline = next((ln for ln in mut.splitlines() if "mutants caught" in ln), "")
     cc = json.loads((ROOT / "examples" / "crosscheck.json").read_text()) if (ROOT / "examples" / "crosscheck.json").exists() else None
 

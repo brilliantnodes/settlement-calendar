@@ -21,6 +21,10 @@ import studio as S  # noqa: E402
 from studio import log, utc  # noqa: E402
 
 ROOT = L.ROOT
+REPLACES = {
+    "v3": "examples/try-contract.json (0x0bD63AD5..., contract 16f5caff, before the 12-hour clock fix of REVIEWS section 7)",
+    "v4": "examples/try-contract-v3.json (0xBb2Ca90c..., contract a3b7cb2b, before the bare one-digit hour fix of REVIEWS section 8)",
+}
 
 
 def main():
@@ -38,7 +42,7 @@ def main():
     tx, addr = L.deploy("visitor", code, [])
     dep = {"kind": "try", "contract": addr, "deploy_tx": tx, "status": "ACCEPTED", "execution": "SUCCESS",
            "code_sha256": L.sha_file(code), "at": utc(),
-           "replaces": "examples/try-contract.json (0x0bD63AD5..., contract 16f5caff, before the 12-hour clock fix of REVIEWS section 7)"}
+           "replaces": REPLACES.get(tag, "")}
     dep_path.write_text(json.dumps(dep, indent=1) + "\n")
     log(f"[deploy] {addr} {tx}")
 
