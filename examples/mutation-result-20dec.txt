@@ -1,0 +1,153 @@
+Mutation run on contracts/settlement_calendar.py sha256 97721328625330b2b23f38b9cfb22ee3478ed15e5b18633bb4784fdbf257788b and contracts/examples/settlement_deadline.py sha256 d0da3670fa74f5a0c38fcf8e746627bf2ec295d7968778346c86ef3bf218f978
+
+caught    1 leap rule drops the 400-year exception
+caught    2 30-day months wrong
+caught    3 weekday off by one
+caught    4 years outside 2000-2100 accepted
+caught    5 civil: century rule dropped
+caught    6 HH:MM accepts 24:00
+caught    7 tx minute drops the hour
+caught    8 unknown scope word accepted
+caught    9 empty scope list accepted
+caught   10 weekends not closed
+caught   11 base holidays ignored
+caught   12 as_of ignored
+caught   13 as_of strict instead of inclusive
+caught   14 fold in recording order (review C1)
+caught   15 fold ignores the scope bit
+caught   16 early close cannot replace a closure (review C3)
+caught   17 cancellation ignored
+caught   18 an early close is not a business day
+caught   19 joint calendar: only the first member
+caught   20 modified following does not roll back
+caught   21 modified preceding does not roll forward
+caught   22 preceding walks forward
+caught   23 unadjusted adjusts
+caught   24 add 0 returns the day itself
+caught   25 add counts the start day
+caught   26 between includes the end
+caught   27 reversed span counts [end, start)
+caught   28 walk never gives up
+caught   29 cutoff ignores the time zone
+caught   30 cutoff one business day too close
+caught   31 announced at the cutoff counts as unscheduled
+caught   32 classify ignores the unscheduled flag
+caught   33 classify: early close reported as business day
+caught   34 snapshot ignores weekends
+caught   35 snapshot reads the wrong service column
+caught   36 target of an early close loses its time
+caught   37 scripts kept
+caught   38 struck-through text kept
+caught   39 hidden elements kept
+caught   40 display:none kept
+caught   41 nested skipped tags end early
+caught   42 zero-width characters kept
+caught   43 no NFKC in clean_text
+caught   44 long pages not refused
+caught   45 quotes matched case-sensitively
+caught   46 typographic quotes not folded
+caught   47 tiny quotes accepted
+caught   48 quotes need not be on the page
+caught   49 ISO dates not read
+caught   50 ISO dates inside longer numbers
+caught   51 ROC years not converted
+caught   52 an invalid written year falls back to year-less (review C4)
+caught   53 year-less dates without a notice day (review C4)
+caught   54 need_year ignored
+caught   55 ranges not expanded
+caught   56 ranges of any length expanded
+caught   57 day-before-month form not read
+caught   58 tomorrow means today
+caught   59 next weekday never skips a week
+caught   60 year-less date: looks back a year (audit L1)
+caught   61 time check: am/pm ignored
+caught   62 time check: digits glued on
+caught   63 12-hour quote: bare 1-12 o'clock still counts
+caught   64 12-hour quote: hours above 12 also blocked
+caught   65 12-hour quote: midnight 00:xx also blocked
+caught   66 a.m./p.m. never detected
+caught   67 'am' inside a word read as a.m.
+caught   68 'am' after any letter read as a.m.
+caught   69 CJK half-day words never detected
+caught   70 CJK 12-hour forms ignore the half of the day
+caught   71 CJK 12-hour forms not read
+caught   72 CJK 12-hour forms read for noon
+caught   73 bare one-digit hour counts again
+caught   74 bare 0:xx no longer counts
+caught   75 zero-padded 24-hour forms dropped
+caught   76 bare one-digit CJK hour counts again
+caught   77 model refusal recorded
+caught   78 injection tripwire off (review H7)
+caught   79 tripwire: phrases never match
+caught   80 market quote not checked on page
+caught   81 market name not required
+caught   82 market names by substring (review H3)
+caught   83 notice date not required (review C1)
+caught   84 notice dated after the transaction accepted
+caught   85 issue time taken without its quote
+caught   86 issue time quote need not carry the notice date
+caught   87 announced time ignores the time zone
+caught   88 more than four events accepted
+caught   89 unknown kind accepted
+caught   90 early close without a time
+caught   91 event quote not checked on page
+caught   92 event date need not be in its quote
+caught   93 weekday not checked
+caught   94 event paragraph need not name the market (review H3)
+caught   95 early-close time need not be in its quote
+caught   96 window not enforced
+caught   97 window: past bound ignored
+caught   98 two events for one day and service accepted (review C3)
+caught   99 superseded statements kept (audit C1)
+caught  100 unscheduled flag never set
+caught  101 confirming statements counted as live (audit C2)
+caught  102 canonical ignores the issue minute (audit C1)
+caught  103 canonical ignores the services
+caught  104 generic market names accepted
+caught  105 weekend of six days accepted
+caught  106 source prefix need not end with /
+caught  107 source host matched by suffix (review H2)
+caught  108 source path not checked
+caught  109 dot segments allowed
+caught  110 parameter segments allowed (audit L2)
+caught  111 queries allowed
+caught  112 user info allowed
+caught  113 private hosts allowed
+caught  114 get mode ignores the status
+caught  115 too-long page truncated instead of refused (review H4)
+caught  116 validator trusts the leader's shape
+caught  117 validator skips the quote check
+caught  118 validator accepts on any RECORD
+caught  119 leader check passes when the validator cannot fetch
+caught  120 well_formed accepts out-of-range masks
+caught  121 snapshot misses event days
+caught  122 confirming notices count toward the cap (audit C2)
+caught  123 events stored without the issue key
+caught  124 unscheduled flag not stored
+caught  125 day index loses earlier events
+caught  126 leader quotes stored for refusals
+caught  127 settlement date uses trading
+caught  128 joint ids may repeat
+caught  129 clock may go backwards
+caught  130 weekend statements kept (audit C2)
+caught  131 snapshot keys ignored
+caught  132 latest key ignores the service
+caught  133 no per-URL cooldown
+caught  134 no per-creator cap (audit M2)
+caught  135 refusals always stored (audit M5)
+caught  136 refusal codes not checked (audit M3)
+caught  137 refusal detail unbounded (audit M3)
+caught  138 issue minute not checked
+caught  139 hidden classes ignored (audit M4)
+caught  140 stylesheet rules ignored (audit M4)
+caught  141 institution check off (audit L3)
+caught  142 calendar notices read the wrong slice
+caught  143 SettlementDeadline: booking asks the calendar as of the year 1970
+caught  144 SettlementDeadline: recheck asks as of booking
+caught  145 SettlementDeadline: moves not logged
+caught  146 SettlementDeadline: on time uses the booking deadline
+caught  147 SettlementDeadline: cycle 6 accepted
+caught  148 SettlementDeadline: double confirm allowed
+caught  149 SettlementDeadline: anyone may confirm (audit M6)
+caught  150 SettlementDeadline: pins not checked
+150 of 150 mutants caught

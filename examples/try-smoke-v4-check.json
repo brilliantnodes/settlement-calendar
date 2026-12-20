@@ -1,0 +1,45 @@
+{
+ "record": "try-smoke-v4.json",
+ "transactions_checked": 3,
+ "contracts_checked": 1,
+ "all_match": true,
+ "mismatches": [],
+ "rows": [
+  {
+   "kind": "try",
+   "id": "calendar",
+   "step": "create_calendar",
+   "tx": "0xd73f6615edc083e4a461582849baa76aacb0f95de598a815d5152ae38bd447a0",
+   "contract": "0x23e6fF5B6d5Fba5f2576009A604cE52409516a06",
+   "status": "FINALIZED",
+   "execution": "SUCCESS",
+   "result_matches": true,
+   "code_matches": true,
+   "match": true
+  },
+  {
+   "kind": "try",
+   "id": "storm notice",
+   "step": "read_notice",
+   "tx": "0x07d7194dc4d10956109e45e5bedc2d67b5b793ee3e2ab721acf32b3198b30fe8",
+   "contract": "0x23e6fF5B6d5Fba5f2576009A604cE52409516a06",
+   "status": "ACCEPTED",
+   "execution": "SUCCESS",
+   "result_matches": true,
+   "code_matches": true,
+   "match": true
+  },
+  {
+   "kind": "try",
+   "id": "decoy",
+   "step": "read_notice",
+   "tx": "0x50cd6221da833d2bdcb003c91d052ac4e4aad36001e5a9599bd05e0dbb7af79f",
+   "contract": "0x23e6fF5B6d5Fba5f2576009A604cE52409516a06",
+   "status": "ACCEPTED",
+   "execution": "SUCCESS",
+   "result_matches": true,
+   "code_matches": true,
+   "match": true
+  }
+ ]
+}

@@ -3,7 +3,7 @@
 contracts/settlement_calendar.py (and contracts/examples/settlement_deadline.py) on purpose, one change at a
 time, and confirm the direct tests catch every break.
 
-    .venv/bin/python tools/mutate.py [numbers ...] [--jobs 6] [--out examples/mutation-result-18dec.txt]
+    .venv/bin/python tools/mutate.py [numbers ...] [--jobs 6] [--out examples/mutation-result-20dec.txt]
 
 Each mutant is written to a temporary file and the tests are pointed at it with SC_CONTRACT / SC_CONSUMER
 (the engine tests execute the mutant's own engine block); the contract itself is never modified. The result
@@ -22,7 +22,8 @@ SRC = "contracts/settlement_calendar.py"
 CONSUMER = "contracts/examples/settlement_deadline.py"
 TESTS = ["tests/direct/test_engine.py", "tests/direct/test_mentions.py", "tests/direct/test_check.py", "tests/direct/test_consensus.py",
          "tests/direct/test_contract.py", "tests/direct/test_consumer.py", "tests/direct/test_smoke.py",
-         "tests/direct/test_audit_regressions.py", "tests/direct/test_steward_18dec.py"]
+         "tests/direct/test_audit_regressions.py", "tests/direct/test_steward_18dec.py",
+         "tests/direct/test_attack_20dec.py"]
 
 MUTANTS = [
     # civil dates
@@ -106,6 +107,11 @@ MUTANTS = [
     ("CJK 12-hour forms ignore the half of the day", '        for w in (HALF_DAY_CJK_AM if h < 12 else HALF_DAY_CJK_PM):', '        for w in HALF_DAY_CJK_AM + HALF_DAY_CJK_PM:'),
     ("CJK 12-hour forms not read", '            forms += [f"{w}{h12}時", f"{w}{h12}点", f"{w}{h12}點"]', '            pass'),
     ("CJK 12-hour forms read for noon", '    if m == 0 and h not in (0, 12):', '    if m == 0 and h > 0:'),
+    # live attack, 20 Dec (REVIEWS.md section 8): a bare one-digit hour with no a.m./p.m. confirms neither half
+    ("bare one-digit hour counts again", '        if not 1 <= h <= 9:', '        if True:'),
+    ("bare 0:xx no longer counts", '        if not 1 <= h <= 9:', '        if h >= 10:'),
+    ("zero-padded 24-hour forms dropped", '        forms += [f"{h:02d}:{m:02d}", f"{h:02d}.{m:02d}", f"{h:02d}h{m:02d}"]', '        forms += [f"{h:02d}h{m:02d}"]'),
+    ("bare one-digit CJK hour counts again", '            if m == 0:\n                forms += [f"{h}時", f"{h}点", f"{h}點"]', '        if m == 0:\n            forms += [f"{h}時", f"{h}点", f"{h}點"]'),
     # check_reading
     ("model refusal recorded", '    if verdict != "RECORD":\n        return refusal("M_" + verdict, verdict)', '    if verdict not in ("RECORD", "CONDITIONAL"):\n        return refusal("M_" + verdict, verdict)'),
     ("injection tripwire off (review H7)", '    if addresses_a_model(page_text):\n        return refusal("I_INJECTION", verdict)', '    if False:\n        return refusal("I_INJECTION", verdict)'),

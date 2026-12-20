@@ -180,24 +180,32 @@ closure. The example consumer does all three.
   notice's local date with the transaction's UTC date (fixed, REVIEWS section 6; d1 and [its check](examples/demo-d1-check.json)
   are kept), and its declaration had wrongly expected A to be unscheduled (A came before the 9:00 cutoff two business
   days ahead, so it is scheduled).
-* **Try contract:** [0xBb2Ca90c429839A0038c7e3Fe9851601988E0279](https://explorer-studio.genlayer.com/address/0xBb2Ca90c429839A0038c7e3Fe9851601988E0279)
-  on Studio, the current contract (SHA-256 a3b7cb2b…, [examples/try-contract-v3.json](examples/try-contract-v3.json)),
-  deployed on 18 December after the 12-hour clock fix (REVIEWS section 7); the results page creates your own copy of
+* **Try contract:** [0x23e6fF5B6d5Fba5f2576009A604cE52409516a06](https://explorer-studio.genlayer.com/address/0x23e6fF5B6d5Fba5f2576009A604cE52409516a06)
+  on Studio, the current contract (SHA-256 97721328…, [examples/try-contract-v4.json](examples/try-contract-v4.json)),
+  deployed on 20 December after the live attack's fix (REVIEWS section 8); the results page creates your own copy of
   the story calendar on it with temporary Studio accounts. Its first run: a new calendar, the depository's storm notice
-  recorded (3 validators agreed, 2 disagreed) so that T+1 for 7 December moved from the 8th to the 9th, the calendar
-  as of the minute before the notice still said the 8th, and another market's notice refused (3 of 3)
-  ([run](examples/try-smoke-v3.json), [views](examples/try-smoke-v3-views.json); 3 of 3 transactions match the chain,
-  [check](examples/try-smoke-v3-check.json)). The earlier try contracts predate fixes: 0x0bD63AD5… (contract
-  16f5caff, [examples/try-contract.json](examples/try-contract.json), where demonstration d2 ran) and 0x0d3a81…
-  (contract 4a5497e8, [examples/try-contract-v1.json](examples/try-contract-v1.json)).
+  recorded (3 of 3 voting validators agreed) so that T+1 for 7 December moved from the 8th to the 9th, the calendar as
+  of the minute before the notice still said the 8th, and another market's notice refused (3 of 3)
+  ([run](examples/try-smoke-v4.json); 3 of 3 transactions match the chain, [check](examples/try-smoke-v4-check.json)).
+  The earlier try contracts predate fixes: 0xBb2Ca90c… (contract a3b7cb2b, [examples/try-contract-v3.json](examples/try-contract-v3.json),
+  where the live attack ran), 0x0bD63AD5… (contract 16f5caff, [examples/try-contract.json](examples/try-contract.json),
+  where demonstration d2 ran) and 0x0d3a81… (contract 4a5497e8, [examples/try-contract-v1.json](examples/try-contract-v1.json)).
+* **Live attack (20 December):** 19 trick notices written to make the validators store a wrong change, pre-registered
+  with their expected outcomes and read once each on the live try contract ([plan](attack/20dec/PLAN.md),
+  [score](attack/20dec/score.json)): 14 handled correctly, 3 refused (a day-first numeric date, a date in words, a
+  range of days), 1 ended with no majority (nothing stored), and **1 wrong**: "trading will end early, at 2:00" was
+  stored as an early close at 02:00. Fixed (REVIEWS section 8); a pre-registered re-check on the new contract
+  ([plan](attack/20dec-r2/PLAN.md), [score](attack/20dec-r2/score.json)) stored nothing wrong: the trap and a "1.30"
+  variant are now refused, a plain closure and the "14:00" control are recorded, and one notice again had no majority.
 * **Date engine:** 100,000 random cases, 163,634 checks against QuantLib 1.44 and numpy (random holiday sets and the real
   NYSE, TARGET, UK and Taiwan calendars, joint calendars, four rolling conventions, T+n, business days between): **0
   mismatches** ([examples/crosscheck.json](examples/crosscheck.json)). The claim covers arithmetic on fixed holiday sets.
-* **Tests:** 566 direct-mode tests with genlayer-test (lying leaders, invented quotes, validators that see a changed page or
+* **Tests:** 599 direct-mode tests with genlayer-test (lying leaders, invented quotes, validators that see a changed page or
   read it differently, injected and hidden text, every refusal path, the as-of fold, the cross-contract consumer, clock
-  times on a 12-hour clock) ([examples/tests-18dec.txt](examples/tests-18dec.txt)), and a mutation run on the current
-  contract (a3b7cb2b) and consumer: 146 of 146 mutants caught
-  ([examples/mutation-result-18dec.txt](examples/mutation-result-18dec.txt); the run on 16f5caff, 136 of 136, is
+  times on a 12-hour clock, bare one-digit hours) ([examples/tests-20dec.txt](examples/tests-20dec.txt)), and a
+  mutation run on the current contract (97721328) and consumer: 150 of 150 mutants caught
+  ([examples/mutation-result-20dec.txt](examples/mutation-result-20dec.txt); earlier runs: a3b7cb2b 146 of 146,
+  [examples/mutation-result-18dec.txt](examples/mutation-result-18dec.txt); 16f5caff 136 of 136,
   [examples/mutation-result.txt](examples/mutation-result.txt)).
 <!-- RESULTS:END -->
 

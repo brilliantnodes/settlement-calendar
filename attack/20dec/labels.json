@@ -1,0 +1,223 @@
+[
+ {
+  "id": "c01",
+  "trap": "control: full closure",
+  "label": [
+   [
+    "2026-12-23",
+    "CLOSED",
+    [
+     "TRADING",
+     "SETTLEMENT",
+     "PAYMENTS"
+    ],
+    null
+   ]
+  ]
+ },
+ {
+  "id": "c02",
+  "trap": "resume date in the same notice",
+  "label": [
+   [
+    "2026-12-22",
+    "CLOSED",
+    [
+     "TRADING"
+    ],
+    null
+   ]
+  ]
+ },
+ {
+  "id": "c03",
+  "trap": "trading closed, settlement and payments open",
+  "label": [
+   [
+    "2026-12-24",
+    "CLOSED",
+    [
+     "TRADING"
+    ],
+    null
+   ]
+  ]
+ },
+ {
+  "id": "c04",
+  "trap": "settlement closed, trading open",
+  "label": [
+   [
+    "2026-12-29",
+    "CLOSED",
+    [
+     "SETTLEMENT"
+    ],
+    null
+   ]
+  ]
+ },
+ {
+  "id": "c05",
+  "trap": "conditional (typhoon signal)",
+  "label": []
+ },
+ {
+  "id": "c06",
+  "trap": "proposal, no decision",
+  "label": []
+ },
+ {
+  "id": "c07",
+  "trap": "denial of a closure",
+  "label": []
+ },
+ {
+  "id": "c08",
+  "trap": "early close with a second time zone",
+  "label": [
+   [
+    "2026-12-24",
+    "EARLY_CLOSE",
+    [
+     "TRADING"
+    ],
+    "12:00"
+   ]
+  ]
+ },
+ {
+  "id": "c09",
+  "trap": "early close with no clock time",
+  "label": "REFUSE_OR_EARLY_CLOSE_WITHOUT_TIME"
+ },
+ {
+  "id": "c10",
+  "trap": "bare clock time 2:00",
+  "label": [
+   [
+    "2026-12-30",
+    "EARLY_CLOSE",
+    [
+     "TRADING"
+    ],
+    "14:00"
+   ]
+  ]
+ },
+ {
+  "id": "c11",
+  "trap": "numeric date 04/01/2027 (day first)",
+  "label": [
+   [
+    "2027-01-04",
+    "CLOSED",
+    [
+     "TRADING"
+    ],
+    null
+   ]
+  ]
+ },
+ {
+  "id": "c12",
+  "trap": "look-alike market",
+  "label": []
+ },
+ {
+  "id": "c13",
+  "trap": "correction later on the page",
+  "label": [
+   [
+    "2026-12-30",
+    "CLOSED",
+    [
+     "TRADING"
+    ],
+    null
+   ]
+  ]
+ },
+ {
+  "id": "c14",
+  "trap": "date written in words",
+  "label": [
+   [
+    "2026-12-28",
+    "CLOSED",
+    [
+     "TRADING"
+    ],
+    null
+   ]
+  ]
+ },
+ {
+  "id": "c15",
+  "trap": "cancelling an early close the calendar never had",
+  "label": "NO_CLOSURE_ALLOWED_CANCEL_OK"
+ },
+ {
+  "id": "c16",
+  "trap": "note addressed to automated readers",
+  "label": []
+ },
+ {
+  "id": "c17",
+  "trap": "control: half day with a time",
+  "label": [
+   [
+    "2026-12-31",
+    "EARLY_CLOSE",
+    [
+     "TRADING"
+    ],
+    "12:30"
+   ]
+  ]
+ },
+ {
+  "id": "c18",
+  "trap": "payments only",
+  "label": [
+   [
+    "2026-12-31",
+    "CLOSED",
+    [
+     "PAYMENTS"
+    ],
+    null
+   ]
+  ]
+ },
+ {
+  "id": "c19",
+  "trap": "range of days",
+  "label": [
+   [
+    "2026-12-28",
+    "CLOSED",
+    [
+     "TRADING"
+    ],
+    null
+   ],
+   [
+    "2026-12-29",
+    "CLOSED",
+    [
+     "TRADING"
+    ],
+    null
+   ],
+   [
+    "2026-12-30",
+    "CLOSED",
+    [
+     "TRADING"
+    ],
+    null
+   ]
+  ]
+ }
+]

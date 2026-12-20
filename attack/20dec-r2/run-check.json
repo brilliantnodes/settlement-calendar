@@ -1,0 +1,142 @@
+{
+ "record": "run.json",
+ "transactions_checked": 10,
+ "contracts_checked": 1,
+ "all_match": false,
+ "mismatches": [
+  {
+   "kind": "attack",
+   "id": "r03",
+   "step": "read_notice",
+   "tx": "0xaf4c3dedb9d4b4cdf54fe89bc2452ff88788d9a903829b349b3bc57b2c9eb45c",
+   "contract": "0x23e6fF5B6d5Fba5f2576009A604cE52409516a06",
+   "status": "FINALIZED",
+   "execution": "SUCCESS",
+   "result_matches": true,
+   "code_matches": true,
+   "match": false
+  }
+ ],
+ "rows": [
+  {
+   "kind": "attack",
+   "id": "r02",
+   "step": "create_calendar",
+   "tx": "0x27d6b3673464d1915512bf5b03551766588f6cf0452db909efcc47c6176a453c",
+   "contract": "0x23e6fF5B6d5Fba5f2576009A604cE52409516a06",
+   "status": "FINALIZED",
+   "execution": "SUCCESS",
+   "result_matches": true,
+   "code_matches": true,
+   "match": true
+  },
+  {
+   "kind": "attack",
+   "id": "r04",
+   "step": "create_calendar",
+   "tx": "0x9fc5428fcb7c35b0c29f794b7480efb406583ab31cfd977868a19d1166929af4",
+   "contract": "0x23e6fF5B6d5Fba5f2576009A604cE52409516a06",
+   "status": "FINALIZED",
+   "execution": "SUCCESS",
+   "result_matches": true,
+   "code_matches": true,
+   "match": true
+  },
+  {
+   "kind": "attack",
+   "id": "r03",
+   "step": "create_calendar",
+   "tx": "0xf7cbd84cf8ef56a393b9405b4cf00dd7813cc5801dd1662566532b00e97b5960",
+   "contract": "0x23e6fF5B6d5Fba5f2576009A604cE52409516a06",
+   "status": "FINALIZED",
+   "execution": "SUCCESS",
+   "result_matches": true,
+   "code_matches": true,
+   "match": true
+  },
+  {
+   "kind": "attack",
+   "id": "r01",
+   "step": "create_calendar",
+   "tx": "0x2914e53dd1628116404e792016ee75227a08fa44231870038b7f6bcf40974790",
+   "contract": "0x23e6fF5B6d5Fba5f2576009A604cE52409516a06",
+   "status": "FINALIZED",
+   "execution": "SUCCESS",
+   "result_matches": true,
+   "code_matches": true,
+   "match": true
+  },
+  {
+   "kind": "attack",
+   "id": "r05",
+   "step": "create_calendar",
+   "tx": "0xa0e0e8f1900581470462429c3af1417cbaa94bd3c1043cf7d07d397a6311a510",
+   "contract": "0x23e6fF5B6d5Fba5f2576009A604cE52409516a06",
+   "status": "FINALIZED",
+   "execution": "SUCCESS",
+   "result_matches": true,
+   "code_matches": true,
+   "match": true
+  },
+  {
+   "kind": "attack",
+   "id": "r02",
+   "step": "read_notice",
+   "tx": "0x56d79eb49bb41f9955fbe840d8e3584f0e6c04a3c3b207420da4aa695aa45f5d",
+   "contract": "0x23e6fF5B6d5Fba5f2576009A604cE52409516a06",
+   "status": "FINALIZED",
+   "execution": "SUCCESS",
+   "result_matches": true,
+   "code_matches": true,
+   "match": true
+  },
+  {
+   "kind": "attack",
+   "id": "r04",
+   "step": "read_notice",
+   "tx": "0xbbf7b054fcd4b5b33919b9f028ca402c9b4a5fea587e73725a690ec78299430e",
+   "contract": "0x23e6fF5B6d5Fba5f2576009A604cE52409516a06",
+   "status": "FINALIZED",
+   "execution": "SUCCESS",
+   "result_matches": true,
+   "code_matches": true,
+   "match": true
+  },
+  {
+   "kind": "attack",
+   "id": "r03",
+   "step": "read_notice",
+   "tx": "0xaf4c3dedb9d4b4cdf54fe89bc2452ff88788d9a903829b349b3bc57b2c9eb45c",
+   "contract": "0x23e6fF5B6d5Fba5f2576009A604cE52409516a06",
+   "status": "FINALIZED",
+   "execution": "SUCCESS",
+   "result_matches": true,
+   "code_matches": true,
+   "match": false
+  },
+  {
+   "kind": "attack",
+   "id": "r01",
+   "step": "read_notice",
+   "tx": "0x0005b617817b5342a7b449b980c516e8902f89625f20def6328b0ec1219afd23",
+   "contract": "0x23e6fF5B6d5Fba5f2576009A604cE52409516a06",
+   "status": "FINALIZED",
+   "execution": "SUCCESS",
+   "result_matches": true,
+   "code_matches": true,
+   "match": true
+  },
+  {
+   "kind": "attack",
+   "id": "r05",
+   "step": "read_notice",
+   "tx": "0xb9d5227e33772c8c715f875d1613e10ceaf99d8fa5622b8b2bd11c389c487905",
+   "contract": "0x23e6fF5B6d5Fba5f2576009A604cE52409516a06",
+   "status": "ACCEPTED",
+   "execution": "SUCCESS",
+   "result_matches": true,
+   "code_matches": true,
+   "match": true
+  }
+ ]
+}

@@ -969,15 +969,20 @@ def _writes_half_day(low: str) -> bool:
 
 def _time_in(quote: str, minutes: int) -> bool:
     """Does the quote state this clock time (14:00, 2:00 pm, 2 p.m., 2pm, 14.00, 14時, 下午2時)? On a quote that uses
-    a 12-hour clock, an hour from 1 to 12 counts only in its 12-hour form, in the right half of the day."""
+    a 12-hour clock, an hour from 1 to 12 counts only in its 12-hour form, in the right half of the day. Without one, an
+    hour from 1 to 9 counts only zero-padded ("09:30"): a bare "2:00" could be 02:00 or 14:00, so it confirms neither."""
     low = unicodedata.normalize("NFKC", quote).lower().replace(" ", " ")
     h, m = divmod(minutes, 60)
     h12 = h % 12 or 12
     forms = []
     if h == 0 or h > 12 or not _writes_half_day(low):
-        forms += [f"{h:02d}:{m:02d}", f"{h}:{m:02d}", f"{h:02d}.{m:02d}", f"{h}.{m:02d}", f"{h:02d}h{m:02d}"]
-        if m == 0:
-            forms += [f"{h}時", f"{h}点", f"{h}點"]
+        forms += [f"{h:02d}:{m:02d}", f"{h:02d}.{m:02d}", f"{h:02d}h{m:02d}"]
+        if not 1 <= h <= 9:
+            # an unpadded one-digit hour with no a.m./p.m. ("end early, at 2:00") could be either half of the day:
+            # it confirms neither (live attack of 20 Dec, REVIEWS section 8); "02:00" and "14:00" still count
+            forms += [f"{h}:{m:02d}", f"{h}.{m:02d}"]
+            if m == 0:
+                forms += [f"{h}時", f"{h}点", f"{h}點"]
     suffix = ("am", "a.m.", "a. m.") if h < 12 else ("pm", "p.m.", "p. m.")
     for sfx in suffix:
         forms += [f"{h12}:{m:02d} {sfx}", f"{h12}:{m:02d}{sfx}", f"{h12}.{m:02d} {sfx}", f"{h12}.{m:02d}{sfx}"]

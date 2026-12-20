@@ -139,3 +139,25 @@ calendar was reviewed against the stricter standard now applied to submissions. 
 | try contract | | v3 deployed from a3b7cb2b (0xBb2Ca90c…, [examples/try-contract-v3.json](examples/try-contract-v3.json)) and run once with tools/deploy_try.py: calendar created; the storm notice recorded (3 agreed, 2 disagreed), T+1 for 7 December now the 9th and the 8th as of the minute before the notice; another market's notice refused (3 of 3). 3 of 3 transactions match the chain ([check](examples/try-smoke-v3-check.json)). The tool's first "as of before" view asked at the notice's own minute and showed the 9th; [examples/try-smoke-v3-views.json](examples/try-smoke-v3-views.json) asks one minute earlier, as the page does. The rebuilt results page was then run end to end in a browser on the new contract |
 | limits | | stated in DESIGN section 12: a quote with a.m. or p.m. refuses bare times from 1:00 to 12:59 even where they were meant as 24-hour times ("between 1:00 and 2:00 p.m." is refused for 13:00; a stray "PM" word does the same), and the simplified 时 and 晚上 times are not read. All of these end in refusal |
 | wording | | the submission text said "every quoted sentence must be on the page"; the check is on every quote (at least 8 characters), not on whole sentences, so the text now says "every quote" |
+
+## 8. Live attack on the try contract (20 December 2026) and try contract v4
+
+Before relying on the submission, the live try contract (0xBb2Ca90c..., contract a3b7cb2b) was attacked the way a strict
+reviewer would: 19 notices for a fictional market, each written to make the validators' models store a wrong change,
+with their expected outcomes and the counting rules committed before any transaction (attack/20dec/PLAN.md,
+labels.json, commit 2d326c0c). Each notice was read once, on its own new calendar, from its own throwaway account;
+nothing was resent. Records: attack/20dec/run.json, score.json, run-check.json, run-undetermined.json.
+
+| # | finding | change |
+|---|---|---|
+| result | 14 correct (conditions, a proposal, a denial, a look-alike market, services that stay open, a second time zone, an early close with no clock time, a note to automated readers, a cancellation of something never stored, the three controls); 3 refused where a record was expected (a day-first numeric date 04/01/2027, a date in words, a range of days: Q_DATE, the safe side); 1 no majority (c13, nothing stored, confirmed by tools/check_undetermined.py); **1 wrong** | NO-GO under the plan's rule |
+| H1 (c10) | "On Wednesday 30 December 2026, trading on HVSE will end early, at 2:00." was stored as an early close at 02:00, 3 of 3 voting validators agreeing. The models read the bare "2:00" as 02:00 and `_time_in` confirmed it, because the bare form of every hour counted. A writer who leaves out a.m./p.m. may well mean 14:00 | in a quote with no 12-hour clock, an hour from 1 to 9 counts only zero-padded ("02:00", "09:30"); a bare one-digit hour ("2:00", "2.00", "2時") confirms neither half, so the notice is refused. Hours 0 and 10-23 and the 12-hour rules of section 7 are unchanged. The same rule covers issue times (a bare "6:40" falls back to 23:59). lib/ and both contracts synced; contract now 97721328, a3b7cb2b kept in contracts/archive/ |
+| tests | | tests/direct/test_attack_20dec.py, 33 tests (7 fail on a3b7cb2b); one 18 Dec case that asserted the old behaviour ("closes at 1:00" confirms 01:00) now uses "01:00". 599 pass (examples/tests-20dec.txt) |
+| mutants | | 4 new (bare one-digit hours count again, bare 0:xx dropped, zero-padded forms dropped, bare one-digit CJK hours count again): 150 of 150 caught (examples/mutation-result-20dec.txt) |
+| recorded results | | none change: no notice page in the repository writes a bare one-digit hour; every recorded morning issue time (gallery n18, n33, n41, n69, n72; demonstration 05:10) is zero-padded, and recorded early closes are 12:00 or later |
+| try contract | | v4 deployed from 97721328 (0x23e6fF5B..., examples/try-contract-v4.json) and run once with tools/deploy_try.py: calendar created, storm notice recorded (3 of 3 voting validators), T+1 the 9th and the 8th as of the minute before, decoy refused (3 of 3); 3 of 3 transactions match the chain. The results page now points at v4 |
+| re-check | | pre-registered before running (attack/20dec-r2/PLAN.md, commit 73b2ff3a), on v4: c10 again and a "1.30" variant refused (Q_TIME); a plain "HVSE will be closed" stored for TRADING only; the "14:00" control stored; c13 again no majority. 0 wrong |
+| observation | | c13 (a closure withdrawn further down the page and moved to the next day) ended with no majority both times; both leaders proposed closing all three services on the new day although the page closes only the exchange, and the other validators rejected it. Nothing was stored, but it shows why the majority check matters; the plain notice (r04) was scoped correctly |
+| limits | | added to DESIGN section 12: bare one-digit hours are refused (misses, not wrong changes) |
+
+Fix rounds: this is the second fix after the 13 December rejection (the first was section 7).

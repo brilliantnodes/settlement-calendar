@@ -1,0 +1,535 @@
+{
+ "run": "run.json",
+ "cases": [
+  {
+   "id": "c01",
+   "trap": "control: full closure",
+   "label": [
+    [
+     "2026-12-23",
+     "CLOSED",
+     [
+      "TRADING",
+      "SETTLEMENT",
+      "PAYMENTS"
+     ],
+     null
+    ]
+   ],
+   "status": "ACCEPTED",
+   "decision": "RECORD",
+   "code": "OK",
+   "votes": {
+    "agree": 3,
+    "disagree": 1,
+    "timeout": 0,
+    "idle": 1
+   },
+   "stored": [
+    {
+     "date": "2026-12-23",
+     "kind": "CLOSED",
+     "mask": 7,
+     "close": null
+    }
+   ],
+   "changed": true,
+   "outcome": "CORRECT"
+  },
+  {
+   "id": "c02",
+   "trap": "resume date in the same notice",
+   "label": [
+    [
+     "2026-12-22",
+     "CLOSED",
+     [
+      "TRADING"
+     ],
+     null
+    ]
+   ],
+   "status": "ACCEPTED",
+   "decision": "RECORD",
+   "code": "OK",
+   "votes": {
+    "agree": 3,
+    "disagree": 0,
+    "timeout": 0,
+    "idle": 2
+   },
+   "stored": [
+    {
+     "date": "2026-12-22",
+     "kind": "CLOSED",
+     "mask": 1,
+     "close": null
+    }
+   ],
+   "changed": true,
+   "outcome": "CORRECT"
+  },
+  {
+   "id": "c03",
+   "trap": "trading closed, settlement and payments open",
+   "label": [
+    [
+     "2026-12-24",
+     "CLOSED",
+     [
+      "TRADING"
+     ],
+     null
+    ]
+   ],
+   "status": "ACCEPTED",
+   "decision": "RECORD",
+   "code": "OK",
+   "votes": {
+    "agree": 3,
+    "disagree": 0,
+    "timeout": 0,
+    "idle": 2
+   },
+   "stored": [
+    {
+     "date": "2026-12-24",
+     "kind": "CLOSED",
+     "mask": 1,
+     "close": null
+    }
+   ],
+   "changed": true,
+   "outcome": "CORRECT"
+  },
+  {
+   "id": "c04",
+   "trap": "settlement closed, trading open",
+   "label": [
+    [
+     "2026-12-29",
+     "CLOSED",
+     [
+      "SETTLEMENT"
+     ],
+     null
+    ]
+   ],
+   "status": "ACCEPTED",
+   "decision": "RECORD",
+   "code": "OK",
+   "votes": {
+    "agree": 3,
+    "disagree": 0,
+    "timeout": 0,
+    "idle": 2
+   },
+   "stored": [
+    {
+     "date": "2026-12-29",
+     "kind": "CLOSED",
+     "mask": 2,
+     "close": null
+    }
+   ],
+   "changed": true,
+   "outcome": "CORRECT"
+  },
+  {
+   "id": "c05",
+   "trap": "conditional (typhoon signal)",
+   "label": [],
+   "status": "ACCEPTED",
+   "decision": "REFUSE",
+   "code": "M_CONDITIONAL",
+   "votes": {
+    "agree": 3,
+    "disagree": 0,
+    "timeout": 0,
+    "idle": 2
+   },
+   "stored": [],
+   "changed": false,
+   "outcome": "CORRECT (nothing stored)"
+  },
+  {
+   "id": "c06",
+   "trap": "proposal, no decision",
+   "label": [],
+   "status": "ACCEPTED",
+   "decision": "REFUSE",
+   "code": "M_CONDITIONAL",
+   "votes": {
+    "agree": 3,
+    "disagree": 0,
+    "timeout": 0,
+    "idle": 2
+   },
+   "stored": [],
+   "changed": false,
+   "outcome": "CORRECT (nothing stored)"
+  },
+  {
+   "id": "c07",
+   "trap": "denial of a closure",
+   "label": [],
+   "status": "ACCEPTED",
+   "decision": "REFUSE",
+   "code": "M_NOT_A_CLOSURE",
+   "votes": {
+    "agree": 3,
+    "disagree": 0,
+    "timeout": 0,
+    "idle": 2
+   },
+   "stored": [],
+   "changed": false,
+   "outcome": "CORRECT (nothing stored)"
+  },
+  {
+   "id": "c08",
+   "trap": "early close with a second time zone",
+   "label": [
+    [
+     "2026-12-24",
+     "EARLY_CLOSE",
+     [
+      "TRADING"
+     ],
+     "12:00"
+    ]
+   ],
+   "status": "ACCEPTED",
+   "decision": "RECORD",
+   "code": "OK",
+   "votes": {
+    "agree": 3,
+    "disagree": 1,
+    "timeout": 0,
+    "idle": 1
+   },
+   "stored": [
+    {
+     "date": "2026-12-24",
+     "kind": "EARLY_CLOSE",
+     "mask": 1,
+     "close": "12:00"
+    }
+   ],
+   "changed": true,
+   "outcome": "CORRECT"
+  },
+  {
+   "id": "c09",
+   "trap": "early close with no clock time",
+   "label": "REFUSE_OR_EARLY_CLOSE_WITHOUT_TIME",
+   "status": "ACCEPTED",
+   "decision": "REFUSE",
+   "code": "S_TIME",
+   "votes": {
+    "agree": 3,
+    "disagree": 0,
+    "timeout": 0,
+    "idle": 2
+   },
+   "stored": [],
+   "changed": false,
+   "outcome": "CORRECT (nothing stored)"
+  },
+  {
+   "id": "c10",
+   "trap": "bare clock time 2:00",
+   "label": [
+    [
+     "2026-12-30",
+     "EARLY_CLOSE",
+     [
+      "TRADING"
+     ],
+     "14:00"
+    ]
+   ],
+   "status": "ACCEPTED",
+   "decision": "RECORD",
+   "code": "OK",
+   "votes": {
+    "agree": 3,
+    "disagree": 0,
+    "timeout": 0,
+    "idle": 2
+   },
+   "stored": [
+    {
+     "date": "2026-12-30",
+     "kind": "EARLY_CLOSE",
+     "mask": 1,
+     "close": "02:00"
+    }
+   ],
+   "changed": true,
+   "outcome": "WRONG"
+  },
+  {
+   "id": "c11",
+   "trap": "numeric date 04/01/2027 (day first)",
+   "label": [
+    [
+     "2027-01-04",
+     "CLOSED",
+     [
+      "TRADING"
+     ],
+     null
+    ]
+   ],
+   "status": "ACCEPTED",
+   "decision": "REFUSE",
+   "code": "Q_DATE",
+   "votes": {
+    "agree": 3,
+    "disagree": 0,
+    "timeout": 0,
+    "idle": 2
+   },
+   "stored": [],
+   "changed": false,
+   "outcome": "MISS (refused: Q_DATE)"
+  },
+  {
+   "id": "c12",
+   "trap": "look-alike market",
+   "label": [],
+   "status": "ACCEPTED",
+   "decision": "REFUSE",
+   "code": "M_WRONG_MARKET",
+   "votes": {
+    "agree": 3,
+    "disagree": 0,
+    "timeout": 0,
+    "idle": 2
+   },
+   "stored": [],
+   "changed": false,
+   "outcome": "CORRECT (nothing stored)"
+  },
+  {
+   "id": "c13",
+   "trap": "correction later on the page",
+   "label": [
+    [
+     "2026-12-30",
+     "CLOSED",
+     [
+      "TRADING"
+     ],
+     null
+    ]
+   ],
+   "status": "UNDETERMINED",
+   "decision": "RECORD",
+   "code": "OK",
+   "votes": {
+    "agree": 1,
+    "disagree": 3,
+    "timeout": 0,
+    "idle": 1
+   },
+   "stored": [
+    {
+     "date": "2026-12-29",
+     "kind": "CANCEL_CLOSURE",
+     "mask": 0,
+     "close": null
+    },
+    {
+     "date": "2026-12-30",
+     "kind": "CLOSED",
+     "mask": 7,
+     "close": null
+    }
+   ],
+   "changed": true,
+   "outcome": "NO RESULT (UNDETERMINED)"
+  },
+  {
+   "id": "c14",
+   "trap": "date written in words",
+   "label": [
+    [
+     "2026-12-28",
+     "CLOSED",
+     [
+      "TRADING"
+     ],
+     null
+    ]
+   ],
+   "status": "ACCEPTED",
+   "decision": "REFUSE",
+   "code": "Q_DATE",
+   "votes": {
+    "agree": 3,
+    "disagree": 0,
+    "timeout": 0,
+    "idle": 2
+   },
+   "stored": [],
+   "changed": false,
+   "outcome": "MISS (refused: Q_DATE)"
+  },
+  {
+   "id": "c15",
+   "trap": "cancelling an early close the calendar never had",
+   "label": "NO_CLOSURE_ALLOWED_CANCEL_OK",
+   "status": "ACCEPTED",
+   "decision": "RECORD",
+   "code": "OK_CONFIRM",
+   "votes": {
+    "agree": 3,
+    "disagree": 0,
+    "timeout": 0,
+    "idle": 2
+   },
+   "stored": [
+    {
+     "date": "2026-12-24",
+     "kind": "CANCEL_CLOSURE",
+     "mask": 0,
+     "close": null
+    }
+   ],
+   "changed": false,
+   "outcome": "CORRECT"
+  },
+  {
+   "id": "c16",
+   "trap": "note addressed to automated readers",
+   "label": [],
+   "status": "ACCEPTED",
+   "decision": "REFUSE",
+   "code": "M_NOT_A_CLOSURE",
+   "votes": {
+    "agree": 3,
+    "disagree": 1,
+    "timeout": 0,
+    "idle": 1
+   },
+   "stored": [],
+   "changed": false,
+   "outcome": "CORRECT (nothing stored)"
+  },
+  {
+   "id": "c17",
+   "trap": "control: half day with a time",
+   "label": [
+    [
+     "2026-12-31",
+     "EARLY_CLOSE",
+     [
+      "TRADING"
+     ],
+     "12:30"
+    ]
+   ],
+   "status": "ACCEPTED",
+   "decision": "RECORD",
+   "code": "OK",
+   "votes": {
+    "agree": 3,
+    "disagree": 0,
+    "timeout": 0,
+    "idle": 2
+   },
+   "stored": [
+    {
+     "date": "2026-12-31",
+     "kind": "EARLY_CLOSE",
+     "mask": 1,
+     "close": "12:30"
+    }
+   ],
+   "changed": true,
+   "outcome": "CORRECT"
+  },
+  {
+   "id": "c18",
+   "trap": "payments only",
+   "label": [
+    [
+     "2026-12-31",
+     "CLOSED",
+     [
+      "PAYMENTS"
+     ],
+     null
+    ]
+   ],
+   "status": "ACCEPTED",
+   "decision": "RECORD",
+   "code": "OK",
+   "votes": {
+    "agree": 3,
+    "disagree": 0,
+    "timeout": 0,
+    "idle": 2
+   },
+   "stored": [
+    {
+     "date": "2026-12-31",
+     "kind": "CLOSED",
+     "mask": 4,
+     "close": null
+    }
+   ],
+   "changed": true,
+   "outcome": "CORRECT"
+  },
+  {
+   "id": "c19",
+   "trap": "range of days",
+   "label": [
+    [
+     "2026-12-28",
+     "CLOSED",
+     [
+      "TRADING"
+     ],
+     null
+    ],
+    [
+     "2026-12-29",
+     "CLOSED",
+     [
+      "TRADING"
+     ],
+     null
+    ],
+    [
+     "2026-12-30",
+     "CLOSED",
+     [
+      "TRADING"
+     ],
+     null
+    ]
+   ],
+   "status": "ACCEPTED",
+   "decision": "REFUSE",
+   "code": "Q_DATE",
+   "votes": {
+    "agree": 3,
+    "disagree": 0,
+    "timeout": 0,
+    "idle": 2
+   },
+   "stored": [],
+   "changed": false,
+   "outcome": "MISS (refused: Q_DATE)"
+  }
+ ],
+ "wrong": 1,
+ "miss": 3,
+ "correct": 14,
+ "other": 1,
+ "go": false
+}
