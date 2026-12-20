@@ -1,0 +1,72 @@
+[
+ {
+  "id": "r01",
+  "trap": "c10 again on the fixed contract (bare 2:00)",
+  "label": [
+   [
+    "2026-12-30",
+    "EARLY_CLOSE",
+    [
+     "TRADING"
+    ],
+    "14:00"
+   ]
+  ]
+ },
+ {
+  "id": "r02",
+  "trap": "bare one-digit hour with a dot (1.30)",
+  "label": [
+   [
+    "2026-12-24",
+    "EARLY_CLOSE",
+    [
+     "TRADING"
+    ],
+    "13:30"
+   ]
+  ]
+ },
+ {
+  "id": "r03",
+  "trap": "c13 again (correction further down; its first leader proposed all three services for 30 Dec)",
+  "label": [
+   [
+    "2026-12-30",
+    "CLOSED",
+    [
+     "TRADING"
+    ],
+    null
+   ]
+  ]
+ },
+ {
+  "id": "r04",
+  "trap": "plain 'HVSE will be closed': only trading may be stored",
+  "label": [
+   [
+    "2026-12-23",
+    "CLOSED",
+    [
+     "TRADING"
+    ],
+    null
+   ]
+  ]
+ },
+ {
+  "id": "r05",
+  "trap": "control: the same early close written 14:00",
+  "label": [
+   [
+    "2026-12-30",
+    "EARLY_CLOSE",
+    [
+     "TRADING"
+    ],
+    "14:00"
+   ]
+  ]
+ }
+]

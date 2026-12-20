@@ -1,8 +1,11 @@
 #!/usr/bin/env python3
 """Run the pre-registered live attack of attack/20dec/PLAN.md on the try contract, once, and score it.
 
-    LIVE_KEY_DIR=<your key folder> python tools/attack_20dec.py run <commit>     # the pre-registration commit
-    python tools/attack_20dec.py score                                           # WRONG / MISS per PLAN.md
+    LIVE_KEY_DIR=<your key folder> python tools/attack_20dec.py run <commit> [folder] [contract]   # pre-registration commit
+    python tools/attack_20dec.py score [folder]                                                   # WRONG / MISS per PLAN.md
+
+folder defaults to 20dec (attack/20dec), contract to the try contract it attacked (v3); the re-check after the fix is
+"run <commit> 20dec-r2 <v4 address>".
 
 Each notice is read once on its own new calendar from its own throwaway account; nothing is ever resent.
 Writes attack/20dec/run.json (every transaction, in tools/live.py's row format) and attack/20dec/score.json.
@@ -20,11 +23,12 @@ from studio import log, utc  # noqa: E402
 ROOT = L.ROOT
 D = ROOT / "attack" / "20dec"
 TRY = "0xBb2Ca90c429839A0038c7e3Fe9851601988E0279"
+FOLDER = "20dec"
 BITS = {"TRADING": 1, "SETTLEMENT": 2, "PAYMENTS": 4}
 
 
 def cfg_for(commit):
-    prefix = f"https://raw.githubusercontent.com/brilliantnodes/settlement-calendar/{commit}/attack/20dec/"
+    prefix = f"https://raw.githubusercontent.com/brilliantnodes/settlement-calendar/{commit}/attack/{FOLDER}/"
     return prefix, {"name": "Harbour Vale market (fictional, attack 20 Dec)",
                     "market_names": ["Harbour Vale Stock Exchange", "HVSE", "Harbour Vale Clearing House", "HVCH", "HVPay"],
                     "utc_offset_min": 480, "weekend": [5, 6], "base": [{"date": "2026-12-25"}, {"date": "2027-01-01"}],
@@ -38,7 +42,7 @@ def run(commit):
     labels = json.loads((D / "labels.json").read_text())
     prefix, cfg = cfg_for(commit)
     roles = [c["id"] for c in labels]
-    S.make_accounts("sc-attack-20dec", roles, fund=50)
+    S.make_accounts("sc-attack-" + FOLDER, roles, fund=50)
     rec = L.Record(out, {"kind": "attack-20dec", "contract": TRY, "commit": commit, "prefix": prefix, "config": cfg,
                          "code_sha256": L.sha_file(L.CODE["sc"])})
 
@@ -123,6 +127,10 @@ def score():
 
 if __name__ == "__main__":
     if sys.argv[1] == "run":
+        if len(sys.argv) > 3:
+            FOLDER, D, TRY = sys.argv[3], ROOT / "attack" / sys.argv[3], sys.argv[4]
         run(sys.argv[2])
     else:
+        if len(sys.argv) > 2:
+            FOLDER, D = sys.argv[2], ROOT / "attack" / sys.argv[2]
         score()
